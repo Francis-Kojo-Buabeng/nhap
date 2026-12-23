@@ -1,0 +1,138 @@
+================================================================================
+N-HAP (NHAP) - ONLINE & OFFLINE RESEARCH REPORT AND 22-SCREEN UI/UX TEARDOWN
+================================================================================
+Platform: National Health Access Platform (NHAP - Ghana)
+Research Basis:
+  - Academic Literature: Springer 2025 Chapter (Gyening, Ahene et al.)
+  - Ghanaian Health-Tech Press & Public Releases
+  - Reverse-Engineered UI/UX Teardown of 22 Actual Mobile Application Screens
+
+--------------------------------------------------------------------------------
+1. EXECUTIVE SUMMARY & PLATFORM CONTEXT
+--------------------------------------------------------------------------------
+The National Health Access Platform (NHAP) was designed to bridge healthcare
+access gaps in Ghana by connecting patients, community health workers (CHPS),
+and hospitals through a mobile directory, appointment booking system, patient
+referral tool, remote tele-consultation chat, and emergency SOS locator.
+
+While NHAP's feature breadth is strong, real-world usability and operational
+reliability suffer from key architectural gaps:
+  1. Unreliable Offline Operation: Live Google Maps tiles and facility queries
+     degrade or fail in low-connectivity rural areas despite offline UI badges.
+  2. Open-Loop Referrals: Clinicians can submit patient referrals, but there is
+     no closed-loop hospital acceptance, redirection, or outcome tracking.
+  3. Static Facility Readiness: Patients cannot see real-time bed counts,
+     equipment outages, or estimated NHIS out-of-pocket co-pays before travel.
+  4. Inconsistent Department Naming: Ward names differ between the Physician
+     Directory sidebar and the Department Roster grid.
+  5. Booking vs. Roster Disconnect: Patients can attempt to book appointments on
+     dates flagged by the hospital calendar as having zero physicians on duty.
+
+--------------------------------------------------------------------------------
+2. COMPLETE 22-SCREEN REVERSE-ENGINEERED UI/UX TEARDOWN
+--------------------------------------------------------------------------------
+
+[Group A: Onboarding, Authentication & Home Hub (Screens #1–#6)]
+- Screen #1 (splashScreen.jpeg): Branded NHAP splash screen with medical cross
+  emblem and transition into authentication/home flow.
+- Screen #2 (loginScreen.jpeg): Phone/email credential login with password field,
+  "Forgot Password", and navigation to registration.
+- Screen #3 (signUpScreen.jpeg): User registration capturing full name, phone
+  number, email, role/account details, and password.
+- Screen #4 (homeScreen.jpeg): Main dashboard with greeting header, SOS emergency
+  shortcut, quick-access service tiles (Hospitals, Doctors, Bookings, Referrals,
+  Knowledge Packs), and featured nearby facilities.
+- Screen #5 (drawerMenuScreen.jpeg): Side navigation drawer exposing Profile,
+  My Bookings, Referrals, Chats/Consultations, Knowledge Packs, Settings, and Logout.
+- Screen #6 (profileScreen.jpeg): User profile view/edit screen with personal
+  contact details and account management.
+
+[Group B: Hospital Discovery, About & Reviews (Screens #7–#10)]
+- Screen #7 (hospitalsListScreen.jpeg): Searchable list of healthcare facilities
+  with facility name, location/region, rating stars, and quick navigation.
+- Screen #8 (hospitalAboutScreen.jpeg): Facility overview displaying description,
+  location coordinates/address, contact phone number, and user reviews.
+- Screen #9 (rateHospitalModal.jpeg): Star-rating (1–5) and text review submission
+  dialog for patient feedback on hospitals.
+- Screen #10 (privateChatListScreen.jpeg): Conversation inbox listing active
+  1-on-1 patient-clinician consultation threads ("No chats yet" empty state).
+
+[Group C: Appointments & Patient Referrals (Screens #11–#14)]
+- Screen #11 (bookAppointmentScreen.jpeg): Appointment scheduling form with
+  department/service selection, preferred date/time picker, and reason for visit.
+- Screen #12 (myBookingsScreen.jpeg): Tabbed/list view of patient's upcoming and
+  past hospital bookings with status badges.
+- Screen #13 (referPatientScreen.jpeg): Clinical referral form capturing patient
+  demographics, clinical summary/notes, urgency level, and target facility.
+- Screen #14 (myReferralsScreen.jpeg): List of submitted referrals showing target
+  hospital, date, and basic submission status (lacks receiving hospital feedback).
+
+[Group D: Physicians, Departments & 1-on-1 Tele-Consultation (Screens #15–#17)]
+- Screen #15 (docsInVariousDeptScreen.jpeg): Split-pane physician directory with a
+  vertical left sidebar of departments (OPD, Dental, Pharmacy, Lab, Childrens
+  Ward, Male Ward, Female Ward, Theatre, NICU, Eye) and doctor cards on the right.
+- Screen #16 (docsProfileScreen.jpeg): Clinician profile showing photo, name
+  ("Dr. Faustina Eshun"), specialty, hospital affiliation, rating, and two
+  primary action buttons: "Book" and "Message Doctor".
+- Screen #17 (messageDoctorScreen.jpeg): Full 1-on-1 telemedicine chat interface:
+  * Top App Bar: Back arrow, clinician avatar, name ("Faustina Eshun"),
+    Block/Restrict user icon (circle-slash), and Video Consultation icon (camera+).
+  * Chat Canvas: Asynchronous message thread.
+  * Bottom Input Bar: Microphone icon (voice messages), pill-shaped text input
+    ("Type a message..."), and circular send button.
+
+[Group E: Hospital-Internal 3-Card Hub, Day Services & Shift Matrix (Screens #18–#21)]
+- Screen #18 (hospitalViewScreen.jpeg): Tapping any hospital opens a 3-card hub
+  ("Welcome" — e.g., KNUST Hospital):
+  * Card 1: "Physicians — Tap to explore"
+  * Card 2: "Hospital Services — Tap"
+  * Card 3: "Hospital Calendar — Tap"
+  * Contextual Bottom Bar: "Refer", "About", "Bookings" scoped to that hospital.
+- Screen #19 (hospitalAvailableServicesScreen.jpeg): Hospital services grouped by
+  day of the week ("Monday", "Tuesday", etc.) in 3-column icon grids (e.g.,
+  Consultation services, Vaccination, Cancer education, dental prophylaxis, BEDS,
+  Pediatric Respiratory Care) with clock icons underneath.
+- Screen #20 (hospitalShiftScheduleScreen.jpeg): Facility-wide monthly physician
+  shift calendar ("November 2026 — KNUST Hospital"):
+  * Prominent red alert banner: "Warning: No physicians available on days 4, 5,
+    11, 12, 18, 19, 25, 26".
+  * 8-Code Shift Legend: WD (Whole Day), MS (Morning Shift), AS (Afternoon Shift),
+    NS (Night Shift), OF (Day Off), HO (Holiday), LV (Leave), NA (Not Available).
+  * Matrix grid mapping physicians (Dr. MARK, Dr. DZOMEKU) across calendar dates.
+- Screen #21 (viewHospitalDepartmentalScheduleScreen.jpeg): "View Department
+  Roster" 2-column visual card grid (Obstetrics, Oncology, Pediatrics, Emergency,
+  Child Health department, OPD) leading to unit-specific shift schedules.
+
+[Group F: Emergency SOS Map & First-Aid Hub (Screen #22)]
+- Screen #22 (findHospitalOnEmergencyScreen.jpeg): Unified Emergency SOS screen:
+  * Top Red Header: Cloud offline/sync indicator icon + 3 emergency dispatch
+    pills: Police (blue), Fire (amber), Ambulance (red).
+  * Map Overlay: "Search for nearest Hospital" bar, live map centered on user's
+    GPS coordinates ("Current Location: 6.6731718, -1.56232"), hospital pins
+    (e.g., Emena Community Hospital), and floating green hospital-plus button.
+  * Middle Section: Horizontal "Knowledge Packs" cards ("Health Conditions:
+    Hypertension", "Injuries: Sprains and Strains", "See More").
+  * Bottom Bar: "Describe the emergency..." text box with red microphone icon
+    (voice emergency description) and red send button.
+
+--------------------------------------------------------------------------------
+3. PARITY & UPGRADE RESOLUTION SUMMARY (3-PERSON TEAM, 14–16 WEEKS)
+--------------------------------------------------------------------------------
+Our upgraded platform retains the patient-facing features across Screens #1–#22
+while resolving the architectural limitations that a patient-only app can fix:
+  - Firestore offline persistence (local cache) + Haversine distance ranking +
+    $0-cost flutter_map (OpenStreetMap, bundled regional tiles) + free external
+    Google Maps navigation links.
+  - Full 1-on-1 Doctor Consultations (text + short voice notes stored in
+    Firestore + Jitsi Meet video rooms + clinician block controls) with private
+    clinician phone protection.
+  - Unified facility_departments catalog, day-of-week service schedules with
+    actual clinic hours & NHIS co-pay visibility, and automated zero-physician
+    booking protection.
+  - Referrals: the clinician-only "Refer" screens are removed from the patient
+    app, and "My Referrals" becomes a read-only list in My Care showing
+    referrals issued to the patient (Call Desk, Navigate, prefilled Book
+    Visit; cached offline). Patient-created referrals and closed-loop
+    CHPS-to-Hospital referral tracking need a clinician side and are left as
+    future work. Referral data in the prototype is seeded demo data.
+================================================================================

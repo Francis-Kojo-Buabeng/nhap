@@ -1,0 +1,434 @@
+================================================================================
+UPGRADED NATIONAL HEALTH ACCESS PLATFORM (NHAP GHANA)
+PATIENT-SIDE MOBILE APP ARCHITECTURE, FIREBASE SCHEMA & TEAM EXECUTION PLAN
+================================================================================
+Version: 5.4 (Final — Consolidated Team Audit + Patient-Only Flutter/Firebase)
+Team Scope: 3 Flutter Developers | 14–16 Weeks Delivery Roadmap
+Target Stack:
+  - Mobile App: Flutter + flutter_map (OpenStreetMap) + Jitsi Meet SDK
+  - Backend-as-a-Service: Firebase Spark plan (Email/Password & Guest Auth, Cloud
+    Firestore with Offline Persistence, Firebase Cloud Messaging). No Cloud
+    Storage, Cloud Functions or phone-SMS sign-in (not available on Spark).
+  - Native Intents: Direct Dialer (112, 193/191/192 & Facility Desks), WhatsApp Deep
+    Links (wa.me), External Google Maps Navigation URLs (google.com/maps/dir)
+
+--------------------------------------------------------------------------------
+1. FINALIZED PRODUCT SCOPE & WHAT IS NEW OVER THE OLD SYSTEM
+--------------------------------------------------------------------------------
+Scope Summary:
+  - 100% Patient-Facing Mobile Application: Separates patient experience from
+    clinician/admin portals—no web admin portal, no custom Java/Spring Boot
+    server overhead, and no clinician referral submission module (matching
+    original NHAP rules where patients cannot initiate medical referrals).
+    Patients CAN view referrals issued to them (read-only "My Referrals" list
+    inside My Care, with Call Desk, Navigate and prefilled Book Visit actions).
+  - Zero-Server Firebase Stack: Frees all 3 developers to focus on building a
+    fast, stress-free, offline-resilient mobile experience on Firebase's $0 Spark
+    Free Tier.
+  - Seeded Ghana Dummy Dataset: Firestore is pre-populated via a 1-click seed
+    script with realistic Ghanaian facilities (e.g., Prestea Government Hospital,
+    KNUST Hospital, Effia Nkwanta Regional Hospital, local CHPS compounds),
+    distinct hospital photos, plain-English department labels, services,
+    physicians, 8-code shift calendars, First-Aid Knowledge Packs, and a small
+    set of demo referrals (all labelled as demo data).
+  - First-Aid Audio Packs (knowledge_packs): English and Twi only for this
+    release. Audio in Ga, Ewe, Dagbani and Hausa is deferred to future work.
+
+What Is New & Why This Design Approach Matters Over the Old NHAP App:
+  - Stronger, Offline-Ready Guest Experience: Builds on the original NHAP app's
+    guest browsing by making emergency SOS (193/191/192), nearest-hospital
+    ranking, shift rosters, and English/Twi First-Aid audio packs work 100%
+    offline in 1–2 taps—upgrading seamlessly to Email/Password login only when
+    booking an appointment or messaging a doctor.
+  - Stress-Free Information Architecture: Replaces nested 3-card hubs, side
+    drawers, floating SOS overlays that block home content, arbitrary bright
+    gradients, and system emojis with a flat 4-tab navigation shell (Home, SOS,
+    My Care, Profile) and a single Unified 4-Tab Hospital Detail page, cutting
+    emergency/booking actions down to 1–2 taps.
+  - Conventional Semantic Color System: Anchored in NHAP Emerald (#0B8468) with
+    strict semantic colors (Green = Open/On Duty, Red = SOS/Closed/Alert,
+    Amber = Pending/Co-Pay, Blue = Scheduled, Slate = Off-Duty) so anxious
+    patients read clinical status at a glance without guesswork.
+  - True Offline Resilience & NHIS Transparency: Uses Firestore offline disk
+    persistence + Haversine distance ranking + OpenStreetMap (`flutter_map`),
+    while showing live unit readiness, clinic hours, estimated NHIS co-pay, and
+    blocking bookings on dates with zero physicians on duty.
+
+--------------------------------------------------------------------------------
+2. CONSOLIDATED TEAM AUDIT GUARDRAILS (UI/UX ACCEPTANCE CRITERIA)
+--------------------------------------------------------------------------------
+To resolve every usability flaw identified across our team's evaluations of the
+original NHAP app, all 3 developers must enforce these 10 engineering rules:
+
+1. Branded Splash & Skippable Onboarding:
+   - Replace the plain splash screen with a crisp NHAP Emerald (#0B8468) launch
+     screen followed by a 3-slide first-run onboarding tour with a prominent
+     "Skip" button (never blocking urgent/returning users).
+2. Non-Intrusive SOS Placement:
+   - Remove floating SOS buttons that cover Home screen cards; place SOS in its
+     own dedicated bottom tab + a clean top quick-access banner on Home.
+3. Strict Android/iOS System Bar Clearance (`SafeArea`):
+   - Every screen and bottom navigation bar MUST respect `SafeArea(bottom: true)`
+     so bottom tabs and action buttons never sit behind Android's 3-button or
+     gesture navigation bar, and standard back-navigation exits smoothly.
+4. Clear Active Tab & Labeled Profile Icon:
+   - Use Material 3 `NavigationBar` with filled vs. outlined icons AND visible
+     text labels ("Home", "SOS", "My Care", "Profile")—replacing bare,
+     unlabeled circle profile icons.
+5. Distinct Hospital Imagery & Complete About Pages:
+   - Every seeded hospital must have its own distinct facility photo (`photoUrl`),
+     untruncated About description, verified address, emergency contacts, and
+     custom vector/photo banners for each department section.
+6. Zero Medical Jargon or Typos (Plain-English Dictionary):
+   - Never display raw medical abbreviations alone (e.g., use "ENT — Ear, Nose &
+     Throat Care", "OPD — General Outpatient Clinic", "Obstetrics — Maternity &
+     Childbirth") and spell-check all seed data.
+7. Wired Physician Info Actions:
+   - Every physician card and info icon must open a full Doctor Profile Bottom
+     Sheet (credentials, specialty, facility, today's shift status, and direct
+     "Book Visit" / "Message Doctor" buttons)—zero dead icons.
+8. Explicit Cancel & Save Controls on Profile Forms:
+   - Every edit screen (including Edit Profile) must display a clear "Cancel"
+     button alongside "Save Changes" so users can exit edits safely.
+9. Patient-Dedicated Auth & Self-Service Booking:
+   - Separate patient accounts from clinician logins; allow self-service
+     patient appointment booking while removing the clinician-only "Refer"
+     screens. Referrals issued to the patient are shown read-only in My Care.
+10. Clean Care & Consultation Experience (Replacing Cluttered Forum):
+    - Replace the cluttered legacy forum view with our structured 1-on-1
+      "Message Doctor" tele-consult inbox and categorized First-Aid Knowledge
+      Packs (with optional moderated Health Q&A cards if added later).
+
+--------------------------------------------------------------------------------
+3. 100% PATIENT FEATURE PARITY & OPERATIONAL UPGRADES
+--------------------------------------------------------------------------------
+A. PRESERVED NHAP PATIENT CAPABILITIES (100% PARITY):
+   1. Emergency & SOS Hub:
+      - 1-tap national emergency dispatch: Police (191), Fire (192), Ambulance (193),
+        plus unified Ghana Emergency (112).
+      - Interactive nearest-hospital map, live GPS coordinates display,
+        "Describe the emergency..." text + voice input bar, and categorized
+        First-Aid Knowledge Packs (Health Conditions, Injuries, Maternal, etc.).
+   2. Hospital Directory, Day-of-Week Services & Shift Calendars:
+      - Physician directory grouped by department + interactive clinician profiles.
+      - Hospital Services grouped by day of the week (Monday–Sunday) with clinic hours.
+      - Facility-wide & departmental shift schedules supporting all 8 NHAP shift
+        codes: [WD: Whole Day, MS: Morning Shift, AS: Afternoon Shift,
+        NS: Night Shift, OF: Day Off, HO: Holiday, LV: Leave, NA: Not Available].
+      - Automated red warning banner: "Warning: No physicians available on days..."
+   3. Full 1-on-1 Tele-Consultation ("Message Doctor"):
+      - Private 1-on-1 doctor-patient messaging without exposing clinician
+        personal phone numbers.
+      - Text messages, short voice notes (mic recording + audio playback, stored
+        compressed inside the Firestore message document), in-app Video
+        Consultation (camera-plus icon via Jitsi Meet SDK), and read-only
+        handling of clinician Block/Restrict states (block icon).
+   4. Patient Appointments & Facility Reviews:
+      - Slot-based appointment booking, hospital star ratings/reviews, and
+        1-tap Call/WhatsApp links to hospital desks.
+   5. Referrals (READ-ONLY for patients):
+      - NHAP patients cannot create referrals, so there is no "Refer" button.
+        The old "My Referrals" screen is replaced by a read-only Referrals list
+        in My Care showing referrals issued to the patient (destination
+        facility, department, urgency, status) with Call Desk, Navigate and
+        Book Visit (facility + department prefilled; roster guard and co-pay
+        preview still apply). Cached offline with a "last updated" label.
+      - Referral creation and closed-loop tracking need a clinician side and
+        remain future work.
+
+B. PATIENT-SIDE UPGRADES LAYERED ON TOP:
+   1. True Offline-First Resilience ($0 Map Cost):
+      - Cloud Firestore offline disk persistence (`persistenceEnabled: true`) +
+        on-device Haversine distance ranking so SOS nearest-hospital search and
+        bundled Knowledge Packs (English + Twi audio)
+        work reliably with zero internet (eliminating slow hospital loading).
+      - Zero-cost in-app map using `flutter_map` (OpenStreetMap with package
+        `userAgentPackageName`) + free external Google Maps URL deep links
+        (`https://www.google.com/maps/dir/?api=1&destination=lat,lng`) for
+        turn-by-turn navigation.
+   2. Smart Booking & Zero-Physician Guardrail:
+      - Cross-references the hospital's shift schedule during appointment booking
+        to warn/block patients from selecting dates with zero physicians on duty,
+        and displays estimated NHIS out-of-pocket co-pay (`estimatedCopayGhs`)
+        before confirmation.
+   3. Upgraded Guest-to-Account Flow:
+      - Preserves NHAP's Guest browsing (`signInAnonymously()`) while making SOS,
+        maps, facility search, and Knowledge Packs work offline and within 1–2
+        taps—upgrading smoothly to Email & Password (`signInWithEmailAndPassword` /
+        `createUserWithEmailAndPassword`) when booking an appointment, messaging
+        a doctor, or saving a profile.
+
+--------------------------------------------------------------------------------
+4. STRESS-FREE UI/UX DESIGN SYSTEM & NAVIGATION ARCHITECTURE
+--------------------------------------------------------------------------------
+A. BRAND & CONVENTIONAL SEMANTIC COLOR PALETTE:
+   - Primary Brand Color (NHAP Emerald Green): #0B8468 (Soft Tint: #E6F4F0)
+       Meaning: Identity, Care & Safe Primary Actions (Splash/App bars, primary
+       CTAs like "Book" / "Message Doctor", active nav tabs, verified pins).
+   - Success / Operational Green: #16A34A (Tint: #DCFCE7)
+       Meaning: Open, On Duty, Confirmed, Active ("Open Now", "On Duty Today",
+       "Whole Day (WD)", "Booking Confirmed", "NHIS Covered").
+   - Danger / Critical Red: #DC2626 (Tint: #FEE2E2)
+       Meaning: Emergency SOS, Alert, Closed/Unavailable (SOS tab, Ambulance 193,
+       "Warning: No physicians available" banner, "Closed / Equipment Down",
+       "Blocked / Unavailable").
+   - Warning / Caution Amber: #D97706 (Tint: #FEF3C7)
+       Meaning: Pending, Limited Hours, Co-Pay Notice ("Booking Pending",
+       "Afternoon Shift (AS)", "Leave (LV)", "Partial NHIS Co-Pay").
+   - Info / Schedule Blue: #2563EB (Tint: #DBEAFE)
+       Meaning: Scheduled, Informational, Police 191 ("Morning Shift (MS)",
+       "Upcoming Appointment", First-Aid Knowledge Pack headers).
+   - Neutral / Off-Duty Slate: #64748B (Tint: #F1F5F9)
+       Meaning: Off Duty, Inactive, Secondary Metadata ("Day Off (OF)",
+       "Not Available (NA)", past appointments, distance/address subtitles).
+   - Calm Surface & Ink Hierarchy:
+       Page Canvas: #F8FAFC | Elevated Cards: #FFFFFF | Primary Ink: #0F172A.
+   - Iconography & Ergonomics:
+       Crisp vector medical icons (Lucide / Material Symbols — zero system
+       emojis), minimum 48dp touch targets, and clear sans-serif typography.
+
+B. FLAT 4-TAB MOBILE NAVIGATION (ELIMINATING DEEP SCREEN MAZES):
+   1. Home (Discover & Care):
+      - Non-overlapping top SOS / Nearest Emergency quick-access banner.
+      - 4 clear, labeled quick-action cards: Find Hospital, Talk to a Doctor,
+        Book Visit, First-Aid Guides.
+      - Nearby Facilities list with distinct hospital thumbnails, live status
+        ("Open · 24/7"), distance, "NHIS Accepted" badge, and 1-tap Call / Book.
+   2. SOS (Emergency Hub):
+      - 1-tap national dispatch pills: Ambulance (193), Police (191), Fire (192),
+        plus Ghana Emergency (112) (all stored as editable data).
+      - Offline-ready nearest emergency map (`flutter_map` + OpenStreetMap) +
+        ranked Nearest ER bottom sheet (distance, active trauma/maternity
+        capabilities, 1-tap Call & Navigate).
+      - Guided emergency category chips (Trauma/Bleeding, Maternal/Labor,
+        Child Fever, Bites/Poison) + "Describe the emergency..." text/voice bar
+        surfacing matching First-Aid Knowledge Packs with English or Twi audio.
+   3. My Care (Consults, Bookings & Referrals):
+      - Clean 3-segment switcher:
+        * Appointments: Upcoming & past visits with NHIS co-pay summary & status.
+        * Doctor Chats: 1-on-1 Message Doctor threads (text bubbles, waveform
+          voice-note player, 1-tap Jitsi video call banner, block state).
+        * Referrals (read-only): referrals issued to the patient, as cards with
+          destination facility, department, urgency, status and a plain-English
+          reason; tap for a detail sheet. Actions: Call Desk, Navigate, and
+          Book Visit (prefilled). Works offline from cached data.
+   4. Profile & Offline Packs:
+      - Guest-to-Email/Password sign-in & registration, structured profile card,
+        Edit Profile screen with explicit "Cancel" and "Save" buttons, NHIS
+        number/status info, offline region cache sync status, and bundled
+        First-Aid audio pack status (English, Twi).
+
+C. UNIFIED HOSPITAL DETAIL PAGE (REPLACING NHAP'S 3-CARD HUB + SUB-MENUS):
+   - Sticky Hospital Header: Distinct facility photo banner, name, facility
+     level, distance, NHIS badge, and 1-tap Call Desk, WhatsApp, and Navigate.
+   - 4 Clean Swipeable Tabs:
+     1. Services & Hours: Grouped cleanly by day ("Today" default + Mon–Sun
+        filter) with plain-English department icons/banners, clinic hours,
+        live operational status, and NHIS co-pay.
+     2. Doctors & Shifts: Filterable by plain-English department; surfaces
+        "On Duty Today" clinicians first, wired info icon -> Doctor Profile
+        Sheet, 1-tap "Full Month Calendar" view (with the automated red
+        zero-physician warning banner), and direct Message / Book buttons.
+     3. Book Appointment: 3-step bottom-sheet flow (Select Department/Doctor ->
+        Pick Date & Slot with zero-physician dates automatically blocked/warned
+        -> Confirm with estimated NHIS co-pay preview).
+     4. About & Reviews: Full untruncated hospital description, facility photo,
+        verified address, emergency contacts, capabilities, and patient ratings.
+
+--------------------------------------------------------------------------------
+5. CLOUD FIRESTORE COLLECTIONS & MEDIA SCHEMA
+--------------------------------------------------------------------------------
+1. users/{patientUid}
+   - fullName: string
+   - email: string
+   - phoneNumber: string (optional, for clinic callbacks)
+   - nhisNumber: string (optional)
+   - preferredLanguage: string ("en" | "tw"; selects knowledge_packs audio)
+   - fcmToken: string
+   - createdAt: timestamp
+
+2. facilities/{facilityId}
+   - name: string (e.g., "Prestea Government Hospital", "KNUST Hospital")
+   - photoUrl: string (distinct facility image URL)
+   - aboutFullText: string (complete, untruncated facility overview)
+   - level: string ("DISTRICT_HOSPITAL" | "UNIVERSITY_HOSPITAL" | "REGIONAL_HOSPITAL" | "CHPS")
+   - region: string
+   - district: string
+   - address: string
+   - latitude: double
+   - longitude: double
+   - deskPhone: string
+   - whatsappPhone: string
+   - emergencyPhone: string
+   - nhisAccredited: boolean
+   - has24hrEmergency: boolean
+   - hasAmbulance: boolean
+   - availableBeds: int
+   - operationalStatus: string ("OPEN" | "LIMITED" | "EQUIPMENT_DOWN" | "CLOSED")
+   - averageRating: double
+   - reviewCount: int
+   - departments: array<map> (e.g., [{"code": "OPD", "label": "General Outpatient Clinic", "iconKey": "stethoscope"}])
+   - updatedAt: timestamp
+
+   Subcollection: facilities/{facilityId}/service_schedules/{scheduleId}
+   - departmentName: string (plain-English label, e.g., "Maternity & Childbirth")
+   - serviceName: string
+   - iconKey: string
+   - dayOfWeek: int (1 = Monday .. 7 = Sunday)
+   - startTime: string ("08:00")
+   - endTime: string ("16:00")
+   - nhisCovered: boolean
+   - estimatedCopayGhs: double
+   - operationalStatus: string ("OPEN" | "LIMITED" | "EQUIPMENT_DOWN" | "CLOSED")
+
+   Subcollection: facilities/{facilityId}/reviews/{reviewId}
+   - patientUid: string
+   - patientName: string
+   - rating: int (1..5)
+   - comment: string
+   - createdAt: timestamp
+
+3. clinicians/{clinicianId}
+   - facilityId: string
+   - facilityName: string
+   - departmentName: string (plain-English label)
+   - fullName: string (e.g., "Dr. Faustina Eshun")
+   - specialty: string (plain-English description)
+   - bio: string (shown when tapping the doctor info icon)
+   - avatarUrl: string
+   - acceptingTeleconsults: boolean
+   - averageRating: double
+
+   Subcollection: clinicians/{clinicianId}/shifts/{yyyy-MM}
+   - monthKey: string (e.g., "2026-11")
+   - dailyCodes: map<string, string> (e.g., {"01": "MS", "02": "MS", "04": "OF"})
+     // Codes: WD, MS, AS, NS, OF, HO, LV, NA
+
+4. appointments/{appointmentId}
+   - bookingReference: string (e.g., "NHAP-8492")
+   - patientUid: string
+   - facilityId: string
+   - facilityName: string
+   - clinicianId: string (optional)
+   - clinicianName: string (optional)
+   - departmentName: string
+   - appointmentDate: string ("YYYY-MM-DD")
+   - timeSlot: string ("09:00 AM - 09:30 AM")
+   - reason: string
+   - estimatedCopayGhs: double
+   - status: string ("PENDING" | "CONFIRMED" | "COMPLETED" | "CANCELLED")
+   - createdAt: timestamp
+
+5. consultation_threads/{threadId}
+   - patientUid: string
+   - patientName: string
+   - clinicianId: string
+   - clinicianName: string
+   - clinicianAvatarUrl: string
+   - facilityId: string
+   - facilityName: string
+   - jitsiRoomName: string
+   - isBlockedByClinician: boolean
+   - lastMessagePreview: string
+   - lastMessageAt: timestamp
+
+   Subcollection: consultation_threads/{threadId}/messages/{messageId}
+   - senderUid: string
+   - senderType: string ("PATIENT" | "CLINICIAN")
+   - msgType: string ("TEXT" | "VOICE_NOTE" | "VIDEO_CALL_INVITE")
+   - bodyText: string
+   - voiceNoteData: string (short, compressed voice note stored inline as base64;
+                     kept small to stay under the Firestore 1 MiB document limit)
+   - mediaDurationSec: int
+   - isRead: boolean
+   - createdAt: timestamp
+
+6. knowledge_packs/{packId}
+   - category: string ("Health Conditions" | "Injuries" | "Maternal & Child" | "Bites & Poisoning")
+   - title: string (e.g., "High Blood Pressure (Hypertension)", "Sprains and Strains")
+   - summary: string
+   - steps: array<string>
+   - audioAssets: map<string, string> (bundled asset paths, e.g.,
+                  {"en": "assets/audio/<packId>_en.mp3",
+                   "tw": "assets/audio/<packId>_tw.mp3"})
+
+7. referrals/{referralId}   (READ-ONLY for patients; written by the seed script)
+   - patientUid: string
+   - referringFacilityId: string
+   - referringFacilityName: string
+   - destinationFacilityId: string
+   - destinationFacilityName: string
+   - departmentName: string (plain-English label)
+   - urgency: string ("ROUTINE" | "URGENT" | "EMERGENCY")
+   - reasonPlain: string (short plain-English reason)
+   - status: string ("ISSUED" | "ACCEPTED" | "COMPLETED" | "EXPIRED")
+   - createdAt: timestamp
+   - updatedAt: timestamp
+   Security rule: allow read only if resource.data.patientUid == request.auth.uid;
+   allow write: if false (no client writes).
+   Index: patientUid ASC + createdAt DESC.
+
+Media on the Spark plan (no Cloud Storage):
+  - First-aid audio (English and Twi): compressed and bundled in the app assets.
+  - Voice notes: short, compressed, stored inside the message document.
+  - Facility photos: bundled assets or external image URLs in `photoUrl`.
+  - If the team later moves to a paid plan, voice notes and audio can move to
+    Cloud Storage.
+
+--------------------------------------------------------------------------------
+6. FLUTTER FOLDER STRUCTURE & 3-DEVELOPER TEAM SPLIT (14–16 WEEKS)
+--------------------------------------------------------------------------------
+Clean Folder Structure (lib/):
+  lib/
+   ├── core/
+   │    ├── theme/        (app_colors.dart, app_theme.dart — #0B8468 + semantics)
+   │    ├── router/       (go_router 4-tab SafeArea shell + onboarding/routes)
+   │    └── utils/        (haversine_calculator.dart, intent_launchers.dart)
+   ├── domain/
+   │    ├── models/       (Facility, ServiceSchedule, Clinician, MonthShiftRoster,
+   │    │                  Appointment, ConsultationThread, ChatMessage, KnowledgePack,
+   │    │                  Referral)
+   │    └── repositories/ (FacilityRepository, RosterRepository, BookingRepository,
+   │                       ConsultationRepository, EmergencyRepository, AuthRepository,
+   │                       ReferralRepository)
+   ├── data/
+   │    ├── firebase/     (Firestore repository implementations with
+   │    │                  offline persistence enabled)
+   │    └── seed/         (firestore_seeder.dart — 1-click Ghana dummy dataset)
+   └── features/
+        ├── onboarding/   (Branded splash + 3-slide skippable onboarding tour)
+        ├── auth/         (Guest anonymous entry + Patient Email/Password screens)
+        ├── home/         (Discovery feed, facility cards, search & NHIS filters)
+        ├── sos/          (191/192/193 dialers, flutter_map, triage, Knowledge Packs)
+        ├── hospital/     (Unified 4-tab Hospital Detail, Doctor Info Sheet, Shifts)
+        ├── booking/      (3-step Appointment Booking + NHIS co-pay preview)
+        ├── consultation/ (Message Doctor chat, voice recorder/player, Jitsi SDK)
+        ├── referrals/    (Read-only My Care Referrals list, detail sheet,
+        │                  prefilled booking hand-off)
+        └── profile/      (Patient profile, Edit Profile w/ Cancel, offline packs)
+
+3-Developer Ownership Split:
+  - Developer 1 (Firebase Setup, Seeding, SOS Map & Offline Engine):
+      Firebase project setup, Firestore security rules, 1-click Ghana dummy
+      dataset seeder (with distinct facility photos & plain-English labels, and
+      5-8 demo referrals), referrals security rules + index + emulator rule
+      tests, offline facility caching + Haversine distance ranking,
+      `flutter_map` (OpenStreetMap, bundled regional tiles) + external Google
+      Maps navigation links, 112/191/192/193 dialers (stored as editable data),
+      and First-Aid Knowledge Packs (text + bundled English and Twi audio).
+  - Developer 2 (Design System, Onboarding, Home & Unified Hospital Detail UI):
+      NHAP Emerald (#0B8468) + Conventional Semantic Color theme & UI kit,
+      branded Splash + skippable 3-slide Onboarding, 4-tab SafeArea GoRouter shell,
+      Home discovery feed, Unified 4-Tab Hospital Detail screen (Day-of-Week
+      Services & Hours, Doctors & 8-Code Shift Calendar + wired Doctor Info
+      Sheet + automated red zero-physician warning banner, full About & Reviews,
+      1-tap Call/WhatsApp launchers).
+  - Developer 3 (Patient Auth, Bookings, `Message Doctor` & Profile):
+      Guest-to-Email/Password auth & password reset, 3-step Appointment Booking
+      (with zero-physician date blocking & NHIS co-pay preview), My Care
+      Appointments list, My Care read-only Referrals list + detail sheet +
+      prefilled booking hand-off (ReferralRepository), real-time `Message
+      Doctor` chat (Firestore text, short Firestore-stored voice-note
+      recorder/player, Jitsi Video SDK, block state), and Profile / Edit
+      Profile (with Cancel/Save) + offline English/Twi audio pack status.
+================================================================================
