@@ -26,6 +26,7 @@ class MonthShiftRoster {
     required this.clinicianId,
     required this.monthKey,
     required Map<String, ShiftCode> dailyCodes,
+    required this.updatedAt,
   }) : dailyCodes = Map.unmodifiable(dailyCodes);
 
   factory MonthShiftRoster.fromMap(
@@ -37,6 +38,7 @@ class MonthShiftRoster {
       clinicianId: clinicianId,
       monthKey: reader.string('monthKey'),
       dailyCodes: reader.enumMap('dailyCodes', ShiftCode.values),
+      updatedAt: reader.date('updatedAt'),
     );
   }
 
@@ -49,11 +51,15 @@ class MonthShiftRoster {
   /// Keyed by two-digit day of the month, for example "04".
   final Map<String, ShiftCode> dailyCodes;
 
+  /// Shown as "last updated".
+  final DateTime updatedAt;
+
   /// The schema fields only, without the document ID.
   Map<String, dynamic> toMap() => {
     'monthKey': monthKey,
     'dailyCodes': dailyCodes.map(
       (key, value) => MapEntry(key, value.wireValue),
     ),
+    'updatedAt': updatedAt,
   };
 }

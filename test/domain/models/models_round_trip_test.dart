@@ -157,6 +157,7 @@ void main() {
     'avatarUrl': 'assets/images/eshun.jpg',
     'acceptingTeleconsults': true,
     'averageRating': 4.8,
+    'updatedAt': _updated,
   }, (map) => Clinician.fromMap(map, id: 'clinician1').toMap());
 
   _testModel(
@@ -173,6 +174,7 @@ void main() {
         '07': 'LV',
         '08': 'NA',
       },
+      'updatedAt': _updated,
     },
     (map) => MonthShiftRoster.fromMap(map, clinicianId: 'clinician1').toMap(),
   );
@@ -219,6 +221,7 @@ void main() {
       'en': 'assets/audio/fever_en.mp3',
       'tw': 'assets/audio/fever_tw.mp3',
     },
+    'updatedAt': _updated,
   }, (map) => KnowledgePack.fromMap(map, id: 'fever').toMap());
 
   _testModel('Referral', {
@@ -271,6 +274,7 @@ void main() {
         MonthShiftRoster.fromMap({
           'monthKey': '2026-11',
           'dailyCodes': <String, String>{},
+          'updatedAt': _updated,
         }, clinicianId: 'clinician1').clinicianId,
         'clinician1',
       );

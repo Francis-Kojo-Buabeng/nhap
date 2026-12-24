@@ -13,6 +13,7 @@ class Clinician {
     required this.avatarUrl,
     required this.acceptingTeleconsults,
     required this.averageRating,
+    required this.updatedAt,
   });
 
   factory Clinician.fromMap(Map<String, dynamic> map, {required String id}) {
@@ -28,6 +29,7 @@ class Clinician {
       avatarUrl: reader.string('avatarUrl'),
       acceptingTeleconsults: reader.boolean('acceptingTeleconsults'),
       averageRating: reader.decimal('averageRating'),
+      updatedAt: reader.date('updatedAt'),
     );
   }
 
@@ -43,6 +45,9 @@ class Clinician {
   final bool acceptingTeleconsults;
   final double averageRating;
 
+  /// Shown as "last updated".
+  final DateTime updatedAt;
+
   /// The schema fields only, without the document ID.
   Map<String, dynamic> toMap() => {
     'facilityId': facilityId,
@@ -54,5 +59,6 @@ class Clinician {
     'avatarUrl': avatarUrl,
     'acceptingTeleconsults': acceptingTeleconsults,
     'averageRating': averageRating,
+    'updatedAt': updatedAt,
   };
 }

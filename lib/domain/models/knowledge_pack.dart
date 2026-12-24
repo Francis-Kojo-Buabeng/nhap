@@ -22,6 +22,7 @@ class KnowledgePack {
     required this.summary,
     required List<String> steps,
     required Map<String, String> audioAssets,
+    required this.updatedAt,
   }) : steps = List.unmodifiable(steps),
        audioAssets = Map.unmodifiable(audioAssets);
 
@@ -37,6 +38,7 @@ class KnowledgePack {
       summary: reader.string('summary'),
       steps: reader.stringList('steps'),
       audioAssets: reader.stringMap('audioAssets'),
+      updatedAt: reader.date('updatedAt'),
     );
   }
 
@@ -50,6 +52,10 @@ class KnowledgePack {
   /// Bundled asset path by language code. A missing code means no audio file.
   final Map<String, String> audioAssets;
 
+  /// Shown as "last updated", and used to pick the newer of the bundled and
+  /// saved copies.
+  final DateTime updatedAt;
+
   /// The schema fields only, without the document ID.
   Map<String, dynamic> toMap() => {
     'category': category.wireValue,
@@ -57,5 +63,6 @@ class KnowledgePack {
     'summary': summary,
     'steps': steps,
     'audioAssets': audioAssets,
+    'updatedAt': updatedAt,
   };
 }

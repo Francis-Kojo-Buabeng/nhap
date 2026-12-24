@@ -315,12 +315,14 @@ C. UNIFIED HOSPITAL DETAIL PAGE (REPLACING NHAP'S 3-CARD HUB + SUB-MENUS):
    - avatarUrl: string
    - acceptingTeleconsults: boolean
    - averageRating: double
+   - updatedAt: timestamp
 
    Subcollection: clinicians/{clinicianId}/shifts/{yyyy-MM}
    - monthKey: string (e.g., "2026-11")
    - dailyCodes: map<string, string> (e.g., {"01": "MS", "02": "MS", "04": "OF"})
      // Codes: WD, MS, AS, NS, OF, HO, LV, NA
      // The seed creates the current month and the next two, from the run date.
+   - updatedAt: timestamp
 
 4. appointments/{appointmentId}
    - bookingReference: string (e.g., "NHAP-8492")
@@ -374,6 +376,7 @@ C. UNIFIED HOSPITAL DETAIL PAGE (REPLACING NHAP'S 3-CARD HUB + SUB-MENUS):
    - audioAssets: map<string, string> (bundled asset paths, e.g.,
                   {"en": "assets/audio/<packId>_en.mp3",
                    "tw": "assets/audio/<packId>_tw.mp3"})
+   - updatedAt: timestamp (the app uses the newer of the bundled and saved copies)
 
 7. referrals/{referralId}   (READ-ONLY for patients; written by the admin seed script)
    - patientUid: string
