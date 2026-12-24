@@ -6,7 +6,12 @@
 | `source/architecture_and_schema.txt` | Architecture, Firestore schema (including `referrals`), folder structure, team split. **Source of truth for the code.** |
 | `source/evaluation.txt` | The 22-screen audit findings and suggestions. |
 | `source/research_report.txt` | Research summary and screen teardown. |
-| `ai-task-plan.md` | Ordered tasks to build the app with an AI coding assistant, with a prompt and a definition of done for each. |
+| `ICM_GUIDE.md` | **New to the project? Start here.** Explains how the tasks and docs are organised. |
+| `BUILD_PLAN.md` | Index of the ordered build tasks, with owners and weeks. |
+| `tasks/` | One file per task: status, what to read, prompt and definition of done. `tasks/CONTEXT.md` says how to run one. |
+| `design/` | The approved screens. **Source of truth for how the app looks.** Building a screen? Read [design/README.md](design/README.md) first. |
+| [Live design source](https://claude.ai/artifact/AshJST8WHxD7PQhirjEBf1) | The same screens with exact text, sizes and behaviour. |
+| `design.md` | The design brief behind those screens. |
 | `ai-use-log.md` | Create this. One line per significant AI-assisted change (see below). |
 
 ## Suggested repo layout
@@ -23,7 +28,7 @@ nhap/
     emulator_tests/          # rules tests
   assets/
     tiles/                   # bundled regional map tiles
-    audio/                   # first-aid audio, six languages
+    audio/                   # first-aid audio, English and Twi
   .github/workflows/ci.yml   # analyze + test on every push
 ```
 
