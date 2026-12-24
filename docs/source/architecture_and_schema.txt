@@ -261,7 +261,7 @@ C. UNIFIED HOSPITAL DETAIL PAGE (REPLACING NHAP'S 3-CARD HUB + SUB-MENUS):
    - phoneNumber: string (optional, for clinic callbacks)
    - nhisNumber: string (optional)
    - preferredLanguage: string ("en" | "tw"; selects knowledge_packs audio)
-   - fcmToken: string
+   - fcmToken: string (optional, absent until notifications are allowed)
    - createdAt: timestamp
 
 2. facilities/{facilityId}
@@ -360,9 +360,9 @@ C. UNIFIED HOSPITAL DETAIL PAGE (REPLACING NHAP'S 3-CARD HUB + SUB-MENUS):
    - senderType: string ("PATIENT" | "CLINICIAN")
    - msgType: string ("TEXT" | "VOICE_NOTE" | "VIDEO_CALL_INVITE")
    - bodyText: string
-   - voiceNoteData: string (short, compressed voice note stored inline as base64;
+   - voiceNoteData: string (voice notes only; short, compressed, stored inline as base64;
                      kept small to stay under the Firestore 1 MiB document limit)
-   - mediaDurationSec: int
+   - mediaDurationSec: int (voice notes only)
    - isRead: boolean
    - createdAt: timestamp
 
@@ -427,7 +427,7 @@ Clean Folder Structure (lib/):
    ├── domain/
    │    ├── models/       (Facility, ServiceSchedule, Clinician, MonthShiftRoster,
    │    │                  Appointment, ConsultationThread, ChatMessage, KnowledgePack,
-   │    │                  Referral)
+   │    │                  Referral, EmergencyNumber, FacilityReview, UserProfile)
    │    └── repositories/ (FacilityRepository, RosterRepository, BookingRepository,
    │                       ConsultationRepository, EmergencyRepository, AuthRepository,
    │                       ReferralRepository)
