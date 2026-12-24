@@ -22,7 +22,7 @@ Target weeks come from the proposal schedule.
 | 9 | [Message Doctor](tasks/09-message-doctor.md) | D3 | 9 to 11 |
 | 9b | [My Care appointments](tasks/09b-my-care-appointments.md) | D3 | 9 to 10 |
 | 10 | [Referrals, read-only](tasks/10-referrals-read-only.md) | D3 with D1 rules | 10 to 11 |
-| 10b | [Community forum](tasks/10b-community-forum.md) | to be agreed | only if core tasks are done |
+| 10b | [Community forum](tasks/10b-community-forum.md) | to be agreed | required, after the core tasks |
 | 11 | [Quota test](tasks/11-quota-test.md) | to be agreed | 11 to 14 |
 | 12 | [Sync test](tasks/12-sync-test.md) | to be agreed | 11 to 14 |
 | 13 | [Speed test](tasks/13-speed-test.md) | to be agreed | 11 to 14 |
