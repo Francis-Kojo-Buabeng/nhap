@@ -132,6 +132,7 @@ void main() {
     'nhisCovered': true,
     'estimatedCostGhs': 50.0,
     'operationalStatus': 'LIMITED',
+    'updatedAt': _updated,
   }, (map) => ServiceSchedule.fromMap(map, id: 'schedule1').toMap());
 
   _testModel(

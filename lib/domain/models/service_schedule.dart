@@ -15,6 +15,7 @@ class ServiceSchedule {
     required this.nhisCovered,
     required this.estimatedCostGhs,
     required this.operationalStatus,
+    required this.updatedAt,
   });
 
   factory ServiceSchedule.fromMap(
@@ -36,6 +37,7 @@ class ServiceSchedule {
         'operationalStatus',
         OperationalStatus.values,
       ),
+      updatedAt: reader.date('updatedAt'),
     );
   }
 
@@ -59,6 +61,10 @@ class ServiceSchedule {
   final double estimatedCostGhs;
   final OperationalStatus operationalStatus;
 
+  /// Shown as "last updated". Schedules are saved separately from their facility,
+  /// so the facility's own date cannot stand in for this one.
+  final DateTime updatedAt;
+
   /// The schema fields only, without the document ID.
   Map<String, dynamic> toMap() => {
     'departmentName': departmentName,
@@ -70,5 +76,6 @@ class ServiceSchedule {
     'nhisCovered': nhisCovered,
     'estimatedCostGhs': estimatedCostGhs,
     'operationalStatus': operationalStatus.wireValue,
+    'updatedAt': updatedAt,
   };
 }

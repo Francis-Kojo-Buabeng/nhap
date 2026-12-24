@@ -297,6 +297,7 @@ C. UNIFIED HOSPITAL DETAIL PAGE (REPLACING NHAP'S 3-CARD HUB + SUB-MENUS):
    - nhisCovered: boolean
    - estimatedCostGhs: double (cost without NHIS cover; shown when not covered)
    - operationalStatus: string ("OPEN" | "LIMITED" | "EQUIPMENT_DOWN" | "CLOSED")
+   - updatedAt: timestamp
 
    Subcollection: facilities/{facilityId}/reviews/{reviewId}
    - patientUid: string (reviewId is the same value: one review per patient)
