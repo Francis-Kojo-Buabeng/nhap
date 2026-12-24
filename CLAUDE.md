@@ -17,9 +17,10 @@ Source of truth for scope: `docs/source/` (read `architecture_and_schema.txt` an
 - Only test users and demo data until the checklist in `docs/DEPLOYMENT.md` is complete. There is no hospital or doctor side yet, so booking, chat, video and referrals are for test users only.
 - With no Cloud Functions, the app cannot send push notifications by itself. For demos, send them from the Firebase console or from an admin script on a team laptop. Never put server keys in the app.
 - Patient app only. No clinician or admin app, no web portal.
-- Auth: email and password plus anonymous guest sign-in, linked to an account on upgrade (credential linking). Never lose guest data on upgrade. If the email already has an account, linking fails: ask the person to sign in to it, and keep the choices saved on the device. Guests create no personal Firestore documents.
+- **Everything a patient can do in the old NHAP app must be in this one** (team decision), improved where needed. The only exception is "Refer a patient", which the old app blocks for patients.
+- Auth: email and password, Google, and anonymous guest sign-in, linked to an account on upgrade (credential linking). Never lose guest data on upgrade. If the email already has an account, linking fails: ask the person to sign in to it, and keep the choices saved on the device. From Google, save only the name and email. Guests create no personal Firestore documents.
 - **Referrals are read-only for patients.** There is no "Refer" button and no patient writes to `referrals`. Documents are written by the admin seed script only.
-- No diagnosis, symptom checker, prescription, or ML triage. Emergency category buttons only link to first-aid guides and the nearest facility.
+- No diagnosis, symptom checker, prescription, or ML triage. Emergency category buttons only link to first-aid guides and the nearest facility. The "Describe the emergency" box only matches keywords on the phone to suggest a guide; never save, send or log its text.
 - Do NOT bulk-download OpenStreetMap tiles. Use small bundled regional tiles with attribution.
 - All facility data (beds, status, costs, rosters, referrals) is invented for the prototype. **Do not show "demo", "sample" or "simulated" anywhere in the app** (team decision: the supervisor knows, and no real data has been provided). Keep "last updated" labels. The proposal and `docs/DEPLOYMENT.md` record that the data is invented.
 - **Never show an "NHIS co-pay".** The NHIA says there is no co-payment for covered services. Show "NHIS covered", or "Not covered by NHIS, estimated cost" with the amount.
@@ -51,7 +52,7 @@ Video calls: the public meet.jit.si server needs a signed-in moderator to start 
   - Guests: save the choice on the device. Signed-in users: also save it to `users.preferredLanguage`. Keep a guest's choice on sign-up.
   - Unknown or unavailable saved value: use English. Missing Twi file: show a short notice with "Play in English".
   - Audio is bundled and must play offline. Never generate or invent audio; list any missing files.
-- The community forum is in the screen designs but has no schema yet. Add its collections to section 5 of the architecture file before coding it, and build it after the core features.
+- The community forum is required, because the old app has it, but it has no schema yet. Add its collections to section 5 of the architecture file before coding it, and build it after the core features.
 
 ## UI rules (from the audit)
 

@@ -2,7 +2,7 @@
 title: "Task 10b: Community forum"
 status: todo
 owner: to be agreed
-weeks: only if core tasks are done
+weeks: required, after the core tasks
 ---
 
 # Task 10b: Community forum
@@ -18,6 +18,7 @@ Agree the forum collections, add them to section 5 of the architecture file, and
   - [Forum](../design/Forum.png), `Forum.dc.html`
   - [Question and replies](../design/Question%20and%20replies.png), `ForumThread.dc.html`
   - [Ask a question](../design/Ask%20a%20question.png), `ForumAsk.dc.html`
+  - [Report a post sheet](../design/Report%20a%20post%20sheet.png), `ReportPost.dc.html`
 
 ## Prompt
 

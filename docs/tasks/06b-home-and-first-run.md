@@ -17,10 +17,11 @@ weeks: 5 to 7
   - [Home](../design/Home.png), `Main.dc.html`
   - [Home with no data](../design/Home%20with%20no%20data.png), `OfflineHome.dc.html`
   - [Hospital list](../design/Hospital%20list.png), `HospitalList.dc.html`
+  - [Search results](../design/Search%20results.png), `SearchResults.dc.html`
 
 ## Prompt
 
-Build the splash, the skippable 3-slide onboarding, the guest welcome screen, the Home tab (emergency banner, quick actions, nearby hospitals) and the hospital list with search and an NHIS filter. Read hospitals through FacilityRepository, using a fake one until Task 5 is merged. Opening the app must not wait for sign-in or the network. Show the offline notice and 'last updated' labels.
+Build the splash, the skippable 3-slide onboarding, the guest welcome screen, the Home tab (emergency banner, quick actions, nearby hospitals) and the hospital list with an NHIS filter, a star rating on each hospital, and search by name, town, district or region. Home search also finds doctors, through RosterRepository.searchClinicians, and shows hospitals and doctors under separate headings. Add a "Doctors near you" row from the nearest hospitals, and hide it when no doctors are saved. Work out "Open 24 hours" and "Closes 4:00 pm" from facility.openingHours in a pure Dart function with unit tests. Read hospitals through FacilityRepository, using a fake one until Task 5 is merged. Opening the app must not wait for sign-in or the network. Show the offline notice and 'last updated' labels.
 
 ## Done when
 

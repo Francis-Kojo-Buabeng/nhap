@@ -2,12 +2,12 @@
 UPGRADED NATIONAL HEALTH ACCESS PLATFORM (NHAP GHANA)
 PATIENT-SIDE MOBILE APP ARCHITECTURE, FIREBASE SCHEMA & TEAM EXECUTION PLAN
 ================================================================================
-Version: 5.5 (Audit corrections: NHIS wording, offline first launch, booking and
-security rules, admin seed script)
+Version: 5.6 (Old-app comparison: guide kinds, warnings and sources, facility
+opening hours and capabilities, staff role titles)
 Team Scope: 3 Flutter Developers | 14–16 Weeks Delivery Roadmap
 Target Stack:
   - Mobile App: Flutter + flutter_map (OpenStreetMap) + Jitsi Meet SDK
-  - Backend-as-a-Service: Firebase Spark plan (Email/Password & Guest Auth, Cloud
+  - Backend-as-a-Service: Firebase Spark plan (Email/Password, Google & Guest Auth, Cloud
     Firestore with Offline Persistence, Firebase Cloud Messaging). No Cloud
     Storage, Cloud Functions or phone-SMS sign-in (not available on Spark).
     Spark is for design and testing. Deployment moves to the paid Blaze plan:
@@ -100,7 +100,7 @@ original NHAP app, all 3 developers must enforce these 10 engineering rules:
 10. Clean Care & Consultation Experience (Replacing Cluttered Forum):
     - Replace the cluttered legacy forum view with our structured 1-on-1
       "Message Doctor" tele-consult inbox and categorized First-Aid Knowledge
-      Packs (with optional moderated Health Q&A cards if added later).
+      Packs. The forum itself is kept, with every post checked before it appears.
 
 --------------------------------------------------------------------------------
 3. 100% PATIENT FEATURE PARITY & OPERATIONAL UPGRADES
@@ -170,6 +170,9 @@ B. PATIENT-SIDE UPGRADES LAYERED ON TOP:
         taps—upgrading smoothly to Email & Password (`signInWithEmailAndPassword` /
         `createUserWithEmailAndPassword`) when booking an appointment, messaging
         a doctor, or saving a profile.
+      - Google sign-in is offered beside email and password. A guest is linked to
+        a new Google account. If that Google account is already registered, the
+        app signs in to it. Only the name and email are saved.
       - If the email already has an account, linking fails. The person signs in
         to that account instead, and choices saved on the device are kept.
         Guests create no personal Firestore documents, so none are left behind.
@@ -218,8 +221,13 @@ B. FLAT 4-TAB MOBILE NAVIGATION (ELIMINATING DEEP SCREEN MAZES):
         ranked Nearest ER bottom sheet (distance, active trauma/maternity
         capabilities, 1-tap Call & Navigate).
       - Guided emergency category chips (Trauma/Bleeding, Maternal/Labor,
-        Child Fever, Bites/Poison) + "Describe the emergency..." text/voice bar
+        Child Fever, Bites/Poison, Choking) + "Describe the emergency..." text/voice bar
         surfacing matching First-Aid Knowledge Packs with English or Twi audio.
+        The match is by keyword on the phone. The text is never saved or sent.
+      - One library screen with two headings: Emergency steps, most urgent first,
+        and Health information. One guide screen: the red warning box, with a
+        Call 193 button, is above the steps in emergency guides and below them
+        in information guides. Every guide shows its sources and last updated.
    3. My Care (Consults, Bookings & Referrals):
       - Clean 3-segment switcher:
         * Appointments: Upcoming & past visits with NHIS cover or cost & status.
@@ -230,7 +238,7 @@ B. FLAT 4-TAB MOBILE NAVIGATION (ELIMINATING DEEP SCREEN MAZES):
           reason; tap for a detail sheet. Actions: Call Desk, Navigate, and
           Book Visit (prefilled). Works offline from cached data.
    4. Profile & Offline Packs:
-      - Guest-to-Email/Password sign-in & registration, structured profile card,
+      - Guest-to-Email/Password or Google sign-in & registration, structured profile card,
         Edit Profile screen with explicit "Cancel" and "Save" buttons, NHIS
         number/status info, offline region cache sync status, and bundled
         First-Aid audio pack status (English, Twi).
@@ -261,14 +269,16 @@ C. UNIFIED HOSPITAL DETAIL PAGE (REPLACING NHAP'S 3-CARD HUB + SUB-MENUS):
    - phoneNumber: string (optional, for clinic callbacks)
    - nhisNumber: string (optional)
    - preferredLanguage: string ("en" | "tw"; selects knowledge_packs audio)
-   - fcmToken: string
+   - fcmToken: string (optional, absent until notifications are allowed)
    - createdAt: timestamp
 
 2. facilities/{facilityId}
    - name: string (e.g., "Prestea Government Hospital", "KNUST Hospital")
    - photoUrl: string (distinct facility image URL)
    - aboutFullText: string (complete, untruncated facility overview)
-   - level: string ("DISTRICT_HOSPITAL" | "UNIVERSITY_HOSPITAL" | "REGIONAL_HOSPITAL" | "CHPS")
+   - level: string ("DISTRICT_HOSPITAL" | "UNIVERSITY_HOSPITAL" | "REGIONAL_HOSPITAL" |
+                    "COMMUNITY_HOSPITAL" | "POLYCLINIC" | "HEALTH_CENTRE" | "CHPS" | "OTHER")
+     // The app reads an unknown level as OTHER, so the facility still shows.
    - region: string
    - district: string
    - address: string
@@ -285,6 +295,11 @@ C. UNIFIED HOSPITAL DETAIL PAGE (REPLACING NHAP'S 3-CARD HUB + SUB-MENUS):
    - averageRating: double
    - reviewCount: int
    - departments: array<map> (e.g., [{"code": "OPD", "label": "General Outpatient Clinic", "iconKey": "stethoscope"}])
+   - capabilities: array<string> (plain-English extras, e.g., ["Trauma", "Laboratory"];
+                   do not repeat has24hrEmergency or hasAmbulance)
+   - openingHours: array<map> (e.g., [{"dayOfWeek": 1, "startTime": "08:00", "endTime": "16:00"}])
+     // dayOfWeek 1 = Monday .. 7 = Sunday. No entry = closed that day.
+     // "00:00" to "24:00" = open all day. Split hours that pass midnight over two days.
    - updatedAt: timestamp
 
    Subcollection: facilities/{facilityId}/service_schedules/{scheduleId}
@@ -297,6 +312,7 @@ C. UNIFIED HOSPITAL DETAIL PAGE (REPLACING NHAP'S 3-CARD HUB + SUB-MENUS):
    - nhisCovered: boolean
    - estimatedCostGhs: double (cost without NHIS cover; shown when not covered)
    - operationalStatus: string ("OPEN" | "LIMITED" | "EQUIPMENT_DOWN" | "CLOSED")
+   - updatedAt: timestamp
 
    Subcollection: facilities/{facilityId}/reviews/{reviewId}
    - patientUid: string (reviewId is the same value: one review per patient)
@@ -309,18 +325,20 @@ C. UNIFIED HOSPITAL DETAIL PAGE (REPLACING NHAP'S 3-CARD HUB + SUB-MENUS):
    - facilityId: string
    - facilityName: string
    - departmentName: string (plain-English label)
-   - fullName: string (e.g., "Dr. Faustina Eshun")
+   - fullName: string (e.g., "Dr. Faustina Eshun"; use "Dr." only for doctors)
+   - roleTitle: string (plain English, e.g., "Medical officer", "Physician assistant"; never "PA")
    - specialty: string (plain-English description)
    - bio: string (shown when tapping the doctor info icon)
    - avatarUrl: string
    - acceptingTeleconsults: boolean
-   - averageRating: double
+   - updatedAt: timestamp
 
    Subcollection: clinicians/{clinicianId}/shifts/{yyyy-MM}
    - monthKey: string (e.g., "2026-11")
    - dailyCodes: map<string, string> (e.g., {"01": "MS", "02": "MS", "04": "OF"})
      // Codes: WD, MS, AS, NS, OF, HO, LV, NA
      // The seed creates the current month and the next two, from the run date.
+   - updatedAt: timestamp
 
 4. appointments/{appointmentId}
    - bookingReference: string (e.g., "NHAP-8492")
@@ -360,20 +378,29 @@ C. UNIFIED HOSPITAL DETAIL PAGE (REPLACING NHAP'S 3-CARD HUB + SUB-MENUS):
    - senderType: string ("PATIENT" | "CLINICIAN")
    - msgType: string ("TEXT" | "VOICE_NOTE" | "VIDEO_CALL_INVITE")
    - bodyText: string
-   - voiceNoteData: string (short, compressed voice note stored inline as base64;
+   - voiceNoteData: string (voice notes only; short, compressed, stored inline as base64;
                      kept small to stay under the Firestore 1 MiB document limit)
-   - mediaDurationSec: int
+   - mediaDurationSec: int (voice notes only)
    - isRead: boolean
    - createdAt: timestamp
 
 6. knowledge_packs/{packId}
-   - category: string ("Health Conditions" | "Injuries" | "Maternal & Child" | "Bites & Poisoning")
+   - kind: string ("EMERGENCY" | "INFORMATION"; the two headings in the library)
+   - sortOrder: int (lowest first within a kind; most urgent at the top)
+   - category: string ("Health Conditions" | "Injuries" | "Maternal & Child" |
+                       "Bites & Poisoning" | "Breathing & Allergies" |
+                       "Emergency Procedures" | "Mental Health" |
+                       "Infectious Diseases" | "Climate Conditions"; shown under the title)
    - title: string (e.g., "High Blood Pressure (Hypertension)", "Sprains and Strains")
    - summary: string
-   - steps: array<string>
+   - steps: array<map> (e.g., [{"title": "Press", "text": "Press hard on the wound with a clean cloth."}])
+   - warningText: string (when to get medical help; shown in the red box)
+   - sources: array<map> (e.g., [{"name": "...", "url": "https://..."}])
+   - keywords: array<string> (lower-case words matched by the "Describe the emergency" box)
    - audioAssets: map<string, string> (bundled asset paths, e.g.,
                   {"en": "assets/audio/<packId>_en.mp3",
                    "tw": "assets/audio/<packId>_tw.mp3"})
+   - updatedAt: timestamp (the app uses the newer of the bundled and saved copies)
 
 7. referrals/{referralId}   (READ-ONLY for patients; written by the admin seed script)
    - patientUid: string
@@ -402,7 +429,7 @@ Bundled data (assets/data/): facilities.json, knowledge_packs.json and
 emergency_numbers.json. The admin seed script reads the same files, so the app
 and Firestore start from one source.
 
-Account deletion (needs internet): confirm the password, then delete messages,
+Account deletion (needs internet): confirm with the password or Google, then delete messages,
 threads, appointments, reviews and the users document, then the sign-in account.
 Firestore does not delete messages with their thread. Patients cannot delete
 referrals, so the admin script removes them; on Blaze a Cloud Function does all
@@ -427,7 +454,7 @@ Clean Folder Structure (lib/):
    ├── domain/
    │    ├── models/       (Facility, ServiceSchedule, Clinician, MonthShiftRoster,
    │    │                  Appointment, ConsultationThread, ChatMessage, KnowledgePack,
-   │    │                  Referral)
+   │    │                  Referral, EmergencyNumber, FacilityReview, UserProfile)
    │    └── repositories/ (FacilityRepository, RosterRepository, BookingRepository,
    │                       ConsultationRepository, EmergencyRepository, AuthRepository,
    │                       ReferralRepository)
@@ -437,7 +464,7 @@ Clean Folder Structure (lib/):
    │    └── bundled/      (reads assets/data/ for a first launch with no internet)
    └── features/
         ├── onboarding/   (Branded splash + 3-slide skippable onboarding tour)
-        ├── auth/         (Guest anonymous entry + Patient Email/Password screens)
+        ├── auth/         (Guest anonymous entry + Patient Email/Password + Google)
         ├── home/         (Discovery feed, facility cards, search & NHIS filters)
         ├── sos/          (191/192/193 dialers, flutter_map, triage, Knowledge Packs)
         ├── hospital/     (Unified 4-tab Hospital Detail, Doctor Info Sheet, Shifts)
@@ -470,7 +497,7 @@ Outside lib/:
       Sheet + automated red zero-physician warning banner, full About & Reviews,
       1-tap Call/WhatsApp launchers).
   - Developer 3 (Patient Auth, Bookings, `Message Doctor` & Profile):
-      Guest-to-Email/Password auth & password reset, 3-step Appointment Booking
+      Guest-to-Email/Password and Google auth & password reset, 3-step Appointment Booking
       (with zero-physician date blocking & NHIS cover or cost preview), My Care
       Appointments list, My Care read-only Referrals list + detail sheet +
       prefilled booking hand-off (ReferralRepository), real-time `Message
