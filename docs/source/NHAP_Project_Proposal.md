@@ -199,7 +199,7 @@ The proposed app is a patient-only mobile app. A visitor can open it as a guest 
 |**Feature**|**Description**|
 |---|---|
 |SOS tab|One-tap dialling of emergency numbers, a nearest-facility list with distance and<br>capabilities, a map, guided emergency categories (bleeding or trauma, labour,<br>child with fever, bites or poison) and a “Describe the emergency” box that<br>suggests matchingfirst-aidguides.|
-|First-aid guides with audio|Step-by-step guides grouped by health conditions, injuries, maternal and child<br>care, and bites and poisoning, with audio in English and Twi.|
+|First-aid guides with audio|Step-by-step guides in two groups, emergency steps and health information, with<br>warning signs, sources and audio in English and Twi.|
 |Home tab|A banner for the nearest emergency facility, four quick actions (Find Hospital,<br>Talk to a Doctor, Book Visit, First-Aid Guides) and a list of nearby facilities<br>withphotos, status and distance.|
 |Hospital page|Services and hours by day, doctors and shifts, a three-step booking flow, and<br>About and Reviews with the full description, address and ratings.|
 |Shift calendar|Monthly calendar with eight codes: WD whole day, MS morning, AS<br>afternoon, NS night, OF day off, HO holiday, LV leave, NA not available, plus<br>a red warningfor days with nophysician.|
@@ -222,7 +222,7 @@ While checking our design notes against current documentation, we found several 
 |---|---|---|
 |Offline maps|The OpenStreetMap tile server states that<br>offline use is not permitted and that bulk<br>downloading and building tile archives are<br>prohibited (_OpenStreetMap Foundation, n.d._).<br>flutter_map also warns that many tile servers<br>forbid bulk downloads and points to bundled<br>tiles as an option(_flutter_map, n.d._).|We will not download tiles from the<br>OpenStreetMap server. We will make<br>small regional tile files ourselves from<br>OpenStreetMap data and bundle them<br>in the app, with the required<br>attribution.|
 |Voice notes and<br>audio files|Firebase’s pricing page lists Cloud Storage as<br>not available on the Spark plan (_Firebase, n.d.-_<br>_a_).|First-aid audio is compressed and<br>bundled in the app. Voice notes are<br>kept short, compressed and stored<br>inside the Firestore message<br>document. If the team later moves to a<br>paid plan, they can move to Cloud<br>Storage.|
-|Phone-number<br>sign-in|Phone authentication is not available on Spark<br>(_Firebase, n.d.-a_).|Email and password sign-in, plus<br>anonymous guest sign-in that is later<br>linked to an account.|
+|Phone-number<br>sign-in|Phone authentication is not available on Spark<br>(_Firebase, n.d.-a_).|Email and password or Google sign-in,<br>plus anonymous guest sign-in that is<br>later linked to an account.|
 |Emergency<br>numbers|A 2020 report says Ghana merged the police,<br>fire and ambulance lines into 112 and that 191,<br>192 and 193 were no longer effective (_Modern_<br>_Ghana, 2020_). A 2025 commentary says Ghana<br>still operates 191, 192 and 193 (_Ahlijah, 2025_).|The app will show 112 and the three<br>separate numbers, stored as editable<br>data. We will confirm the current<br>numbers with the Ghana Health<br>Service or the National Ambulance<br>Service in Stage 1.|
 |On-device triage<br>model|An earlier plan included a machine-learning<br>model to rate symptom urgency. It needs<br>clinical training data and careful safety review<br>that we do not have.|Dropped. We use fixed emergency<br>category buttons that link to first-aid<br>guides and to the nearest facility. The<br>appdoes not diagnose.|
 |Referrals|NHAP patient accounts cannot create referrals,<br>and the original referral screens are for<br>clinicians.|Patient-created referrals are out of<br>scope, as in NHAP. The app includes a<br>read-only list of referrals issued to the<br>patient. Clinician-side creation and<br>closed-looptrackingare future work.|
@@ -280,7 +280,7 @@ We will build the Flutter app with Firestore offline persistence turned on, so d
 
 ## **Stage 4: Accounts, booking and consultation** 
 
-We will add anonymous guest sign-in and email and password accounts. When a guest creates an account, we will link the two with Firebase’s credential linking, so that saved data stays with the person. If the email already belongs to an account, the person will be asked to sign in to it instead. Booking will be a three-step flow that checks the shift roster, shows NHIS cover or the estimated cost, and sends a booking request. Message Doctor will use Firestore for text and short voice notes and the Jitsi Flutter SDK for video calls ( _Jitsi Meet Flutter SDK, n.d._ ). We will add a read-only Referrals segment to My Care. Each referral can open the booking flow with the destination facility and department already filled in, and the roster check and cost preview still apply. 
+We will add anonymous guest sign-in, email and password accounts, and Google sign-in. When a guest creates an account, we will link the two with Firebase’s credential linking, so that saved data stays with the person. If the email already belongs to an account, the person will be asked to sign in to it instead. Booking will be a three-step flow that checks the shift roster, shows NHIS cover or the estimated cost, and sends a booking request. Message Doctor will use Firestore for text and short voice notes and the Jitsi Flutter SDK for video calls ( _Jitsi Meet Flutter SDK, n.d._ ). We will add a read-only Referrals segment to My Care. Each referral can open the booking flow with the destination facility and department already filled in, and the roster check and cost preview still apply. 
 
 ## **Stage 5: Security rules, synchronisation and quota** 
 
@@ -366,7 +366,7 @@ Table 5 lists the main Firestore collections. The facility collection includes �
 |clinicians|Facility, department, name, specialty, short bio, picture, whether they accept<br>tele-consults, rating. Shifts for each month use the eight shift codes.|
 |appointments|Booking reference, patient, facility, department, doctor, date, time slot, reason,<br>NHIS cover, estimated cost and status (pending, confirmed, completed, cancelled).|
 |consultation_threads|Patient, clinician, facility, video room name, blocked flag, last message<br>preview, and a messages sub-collection with text, voice note or video call<br>invite.|
-|knowledge_packs|Category, title, summary, steps and links to the bundled audio for each<br>language.|
+|knowledge_packs|Kind, category, title, summary, steps, warning signs, sources, search<br>keywords and links to the bundled audio for each<br>language.|
 |referrals|Patient, referring facility, destination facility, department, urgency (routine,<br>urgent, emergency), plain-English reason, status (issued, accepted, completed,<br>expired), created and updated times. Read-onlyforpatients.|
 |app_config|Emergency numbers, so they can be corrected without a new app version. Read-only<br>for patients.|
 
@@ -379,7 +379,7 @@ Table 5 lists the main Firestore collections. The facility collection includes �
 |Flutter and Dart|Builds the mobile appfrom one code base.|
 |go_router|Handles the four-tab navigation and the onboardingscreens.|
 |Cloud Firestore with offline persistence|Stores app data and keeps a local copy that works without<br>internet.|
-|Firebase Authentication|Email andpassword sign-in and anonymousguest sign-in.|
+|Firebase Authentication|Email and password, Google and anonymous guest sign-in.|
 |Firebase Cloud Messaging|Receives test notifications sent by the team. Automatic ones, such as a booking<br>being confirmed, need the paid plan.|
 |Firestore securityrules|Decide who can read and write each document.|
 |flutter_map with bundled regional tiles|Shows the map without a network. Map data is from<br>OpenStreetMap, with attribution.|
@@ -479,7 +479,7 @@ This project covers the design and testing stage. Before real patients use the a
 |3.2|Offlinepersistence, distance rankingandguest state|
 |3.3|Bundled regional maptiles and first-aid audio|
 |4.0|**Accounts, booking and consultation**|
-|4.1|Anonymous and email sign-in with account linking|
+|4.1|Anonymous, email and Google sign-in with account linking|
 |4.2|Booking requests with roster check and cost preview|
 |4.3|Message Doctor: text, voice notes, video, blocked state|
 |4.4|Read-onlyreferrals in MyCare(list, detail,prefilled booking)|

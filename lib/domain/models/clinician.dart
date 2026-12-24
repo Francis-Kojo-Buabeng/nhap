@@ -8,11 +8,11 @@ class Clinician {
     required this.facilityName,
     required this.departmentName,
     required this.fullName,
+    required this.roleTitle,
     required this.specialty,
     required this.bio,
     required this.avatarUrl,
     required this.acceptingTeleconsults,
-    required this.averageRating,
     required this.updatedAt,
   });
 
@@ -24,11 +24,11 @@ class Clinician {
       facilityName: reader.string('facilityName'),
       departmentName: reader.string('departmentName'),
       fullName: reader.string('fullName'),
+      roleTitle: reader.string('roleTitle'),
       specialty: reader.string('specialty'),
       bio: reader.string('bio'),
       avatarUrl: reader.string('avatarUrl'),
       acceptingTeleconsults: reader.boolean('acceptingTeleconsults'),
-      averageRating: reader.decimal('averageRating'),
       updatedAt: reader.date('updatedAt'),
     );
   }
@@ -39,11 +39,14 @@ class Clinician {
   final String facilityName;
   final String departmentName;
   final String fullName;
+
+  /// Plain-English job title, for example "Physician assistant". Never a code
+  /// such as "PA".
+  final String roleTitle;
   final String specialty;
   final String bio;
   final String avatarUrl;
   final bool acceptingTeleconsults;
-  final double averageRating;
 
   /// Shown as "last updated".
   final DateTime updatedAt;
@@ -54,11 +57,11 @@ class Clinician {
     'facilityName': facilityName,
     'departmentName': departmentName,
     'fullName': fullName,
+    'roleTitle': roleTitle,
     'specialty': specialty,
     'bio': bio,
     'avatarUrl': avatarUrl,
     'acceptingTeleconsults': acceptingTeleconsults,
-    'averageRating': averageRating,
     'updatedAt': updatedAt,
   };
 }

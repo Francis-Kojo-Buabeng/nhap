@@ -38,8 +38,10 @@ class MapReader {
     _ => _fail(key),
   };
 
-  T enumValue<T extends WireEnum>(String key, List<T> values) =>
-      _parseEnum(key, string(key), values);
+  /// An unknown value is an error, unless [orElse] says what to use instead.
+  /// A missing value is always an error.
+  T enumValue<T extends WireEnum>(String key, List<T> values, {T? orElse}) =>
+      _parseEnum(key, string(key), values, orElse: orElse);
 
   List<String> stringList(String key) => _required(
     key,
@@ -61,11 +63,16 @@ class MapReader {
         key,
       ).map((name, value) => MapEntry(name, _parseEnum(key, value, values)));
 
-  T _parseEnum<T extends WireEnum>(String key, String raw, List<T> values) {
+  T _parseEnum<T extends WireEnum>(
+    String key,
+    String raw,
+    List<T> values, {
+    T? orElse,
+  }) {
     for (final value in values) {
       if (value.wireValue == raw) return value;
     }
-    return _fail(key);
+    return orElse ?? _fail(key);
   }
 
   Map<String, dynamic> _stringKeyed(String key, Object? value) {

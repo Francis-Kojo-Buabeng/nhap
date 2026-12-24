@@ -9,6 +9,15 @@ abstract interface class RosterRepository {
   /// cannot be reached.
   Future<List<Clinician>> getClinicians(String facilityId);
 
+  /// Finds clinicians at any facility by name, role, specialty or department.
+  ///
+  /// Firestore cannot search inside text, so this matches on the device, using
+  /// saved clinicians first. Returns at most [limit].
+  ///
+  /// Throws a `DataUnavailableException` if nothing is saved and the server
+  /// cannot be reached.
+  Future<List<Clinician>> searchClinicians(String query, {int limit = 20});
+
   /// Returns one clinician, or null if the ID is unknown.
   ///
   /// Throws a `DataUnavailableException` if nothing is saved and the server

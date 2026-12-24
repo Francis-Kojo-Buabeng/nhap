@@ -84,6 +84,11 @@ final _facility = <String, dynamic>{
       'iconKey': 'stethoscope',
     },
   ],
+  'capabilities': ['Trauma', 'Laboratory'],
+  'openingHours': [
+    {'dayOfWeek': 1, 'startTime': '08:00', 'endTime': '16:00'},
+    {'dayOfWeek': 6, 'startTime': '00:00', 'endTime': '24:00'},
+  ],
   'updatedAt': _updated,
 };
 
@@ -153,11 +158,11 @@ void main() {
     'facilityName': 'KNUST Hospital',
     'departmentName': 'General Outpatient Clinic',
     'fullName': 'Dr. Faustina Eshun',
+    'roleTitle': 'Medical officer',
     'specialty': 'Family doctor',
     'bio': 'Sees adults and children.',
     'avatarUrl': 'assets/images/eshun.jpg',
     'acceptingTeleconsults': true,
-    'averageRating': 4.8,
     'updatedAt': _updated,
   }, (map) => Clinician.fromMap(map, id: 'clinician1').toMap());
 
@@ -214,10 +219,20 @@ void main() {
   );
 
   _testModel('KnowledgePack', {
+    'kind': 'EMERGENCY',
+    'sortOrder': 7,
     'category': 'Maternal & Child',
     'title': 'Child fever',
     'summary': 'What to do first.',
-    'steps': ['Step one', 'Step two'],
+    'steps': [
+      {'title': 'One', 'text': 'Step one'},
+      {'title': 'Two', 'text': 'Step two'},
+    ],
+    'warningText': 'When to get help.',
+    'sources': [
+      {'name': 'Source one', 'url': 'https://example.com/fever'},
+    ],
+    'keywords': ['fever', 'hot'],
     'audioAssets': {
       'en': 'assets/audio/fever_en.mp3',
       'tw': 'assets/audio/fever_tw.mp3',
@@ -299,6 +314,24 @@ void main() {
         ).isWaitingToSend,
         true,
       );
+    });
+  });
+
+  group('Facility level', () {
+    test('an unknown level becomes other, so the facility still shows', () {
+      final facility = Facility.fromMap({
+        ..._facility,
+        'level': 'A_NEW_LEVEL',
+      }, id: 'knust');
+
+      expect(facility.level, FacilityLevel.other);
+    });
+
+    test('every level survives a round trip', () {
+      for (final level in FacilityLevel.values) {
+        final map = {..._facility, 'level': level.wireValue};
+        expect(Facility.fromMap(map, id: 'knust').level, level);
+      }
     });
   });
 

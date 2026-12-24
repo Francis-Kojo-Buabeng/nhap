@@ -6,7 +6,14 @@ enum FacilityLevel implements WireEnum {
   districtHospital('DISTRICT_HOSPITAL'),
   universityHospital('UNIVERSITY_HOSPITAL'),
   regionalHospital('REGIONAL_HOSPITAL'),
-  chps('CHPS');
+  communityHospital('COMMUNITY_HOSPITAL'),
+  polyclinic('POLYCLINIC'),
+  healthCentre('HEALTH_CENTRE'),
+  chps('CHPS'),
+
+  /// Also used for a value this version of the app does not know, so a new kind
+  /// of facility never disappears from the hospital list or SOS.
+  other('OTHER');
 
   const FacilityLevel(this.wireValue);
 
@@ -44,6 +51,39 @@ class FacilityDepartment {
   };
 }
 
+/// One entry in [Facility.openingHours].
+class OpeningHours {
+  const OpeningHours({
+    required this.dayOfWeek,
+    required this.startTime,
+    required this.endTime,
+  });
+
+  factory OpeningHours.fromMap(Map<String, dynamic> map) {
+    final reader = MapReader(map, 'OpeningHours');
+    return OpeningHours(
+      dayOfWeek: reader.integer('dayOfWeek'),
+      startTime: reader.string('startTime'),
+      endTime: reader.string('endTime'),
+    );
+  }
+
+  /// 1 = Monday to 7 = Sunday, the same as [DateTime.weekday].
+  final int dayOfWeek;
+
+  /// 24-hour "HH:mm".
+  final String startTime;
+
+  /// 24-hour "HH:mm". "00:00" to "24:00" means open all day.
+  final String endTime;
+
+  Map<String, dynamic> toMap() => {
+    'dayOfWeek': dayOfWeek,
+    'startTime': startTime,
+    'endTime': endTime,
+  };
+}
+
 /// A hospital or clinic: `facilities/{facilityId}`.
 class Facility {
   Facility({
@@ -68,8 +108,12 @@ class Facility {
     required this.averageRating,
     required this.reviewCount,
     required List<FacilityDepartment> departments,
+    required List<String> capabilities,
+    required List<OpeningHours> openingHours,
     required this.updatedAt,
-  }) : departments = List.unmodifiable(departments);
+  }) : departments = List.unmodifiable(departments),
+       capabilities = List.unmodifiable(capabilities),
+       openingHours = List.unmodifiable(openingHours);
 
   factory Facility.fromMap(Map<String, dynamic> map, {required String id}) {
     final reader = MapReader(map, 'Facility');
@@ -78,7 +122,11 @@ class Facility {
       name: reader.string('name'),
       photoUrl: reader.string('photoUrl'),
       aboutFullText: reader.string('aboutFullText'),
-      level: reader.enumValue('level', FacilityLevel.values),
+      level: reader.enumValue(
+        'level',
+        FacilityLevel.values,
+        orElse: FacilityLevel.other,
+      ),
       region: reader.string('region'),
       district: reader.string('district'),
       address: reader.string('address'),
@@ -100,6 +148,11 @@ class Facility {
       departments: reader
           .mapList('departments')
           .map(FacilityDepartment.fromMap)
+          .toList(),
+      capabilities: reader.stringList('capabilities'),
+      openingHours: reader
+          .mapList('openingHours')
+          .map(OpeningHours.fromMap)
           .toList(),
       updatedAt: reader.date('updatedAt'),
     );
@@ -128,6 +181,14 @@ class Facility {
   final int reviewCount;
   final List<FacilityDepartment> departments;
 
+  /// Plain-English extras such as "Trauma". Does not repeat [has24hrEmergency]
+  /// or [hasAmbulance].
+  final List<String> capabilities;
+
+  /// A day with no entry is closed. Used for "Closes 4:00 pm" without loading
+  /// the service schedules, so it works on a first launch with no internet.
+  final List<OpeningHours> openingHours;
+
   /// Shown as "last updated", and used to pick the newer of the bundled and
   /// saved copies.
   final DateTime updatedAt;
@@ -154,6 +215,8 @@ class Facility {
     'averageRating': averageRating,
     'reviewCount': reviewCount,
     'departments': [for (final item in departments) item.toMap()],
+    'capabilities': capabilities,
+    'openingHours': [for (final item in openingHours) item.toMap()],
     'updatedAt': updatedAt,
   };
 }
