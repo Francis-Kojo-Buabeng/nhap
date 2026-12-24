@@ -9,7 +9,7 @@ weeks: 11 to 14
 
 ## Prompt
 
-signed APK, README, final docs sync.
+signed APK for test users, README, final docs sync. This is a prototype release. For a public release, complete docs/DEPLOYMENT.md first.
 
 ## Done when
 

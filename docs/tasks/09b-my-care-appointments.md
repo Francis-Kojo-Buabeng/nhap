@@ -15,7 +15,7 @@ weeks: 9 to 10
 
 ## Prompt
 
-Build the Appointments segment of My Care: upcoming and past visits with status, co-pay and booking reference, read through BookingRepository with a limit.
+Build the Appointments segment of My Care: upcoming and past visits with status, NHIS cover or estimated cost, and booking reference, read through BookingRepository with a limit. Show "Waiting to send" until the server has the booking, and let the patient cancel.
 
 ## Done when
 

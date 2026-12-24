@@ -24,7 +24,7 @@ weeks: 10 to 11
 
 ## Prompt
 
-Add the Referrals segment to My Care. Build ReferralRepository (query by patientUid, ordered by createdAt descending, with a limit), a card list (destination, department, urgency, status, plain-English reason, last updated), a detail sheet with Call Desk and Navigate, and a Book Visit action that opens the booking flow with facility and department prefilled; roster guard and co-pay preview must still apply. No create or edit UI anywhere. Add widget tests and add referral cases to the emulator tests.
+Add the Referrals segment to My Care. Build ReferralRepository (query by patientUid, ordered by createdAt descending, with a limit), a card list (destination, department, urgency, status, plain-English reason, last updated), a detail sheet with Call Desk and Navigate, and a Book Visit action that opens the booking flow with facility and department prefilled; roster guard and cost preview must still apply. No create, edit or delete UI anywhere. Add widget tests and add referral cases to the emulator tests.
 
 ## Done when
 

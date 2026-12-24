@@ -12,8 +12,6 @@ class ProfileScreen extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text('Profile', style: TextStyle(fontFamily: 'Archivo', fontSize: 24)),
-            SizedBox(height: 8),
-            Text('Demo data', style: TextStyle(fontFamily: 'SourceSans3')),
           ],
         ),
       ),

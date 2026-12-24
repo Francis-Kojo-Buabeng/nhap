@@ -96,8 +96,8 @@ Finding 3: Booking Doesn't Talk to the Doctor Shift Calendar
 
 Finding 4: Missing Practical Info Before Traveling
   - What happens now: Patients cannot see whether a clinic is open right now,
-    whether a department/machine is down, or how much co-pay they might owe
-    with NHIS. Also, the clock icons under services don't show actual hours.
+    whether a department/machine is down, or whether NHIS covers a service and
+    what it may cost if not. Also, the clock icons under services don't show actual hours.
   - Why it matters: Traveling to a hospital only to find a unit closed or
     unaffordable is a major frustration.
 
@@ -130,18 +130,18 @@ Suggestion 2: Upgrade Guest Mode & Make SOS 100% Offline-Ready
 Suggestion 3: Use NHAP Emerald Green + Clear Semantic Status Colors
   - Keep NHAP's Emerald Green (#0B8468) as our main brand identity, and pair
     it strictly with colors every user instinctively understands:
-    * Green (#16A34A)  = Open Now / On Duty / Confirmed / NHIS Covered
-    * Red (#DC2626)    = Emergency SOS / Closed / No Physicians Available Alert
-    * Amber (#D97706)  = Pending / Limited Hours / NHIS Co-Pay Notice
-    * Blue (#2563EB)   = Scheduled Shift / Upcoming Visit / Info Guides
-    * Slate (#64748B)  = Off Duty / Past Visit
+    * Green (#15803D)  = Open Now / On Duty / Confirmed / NHIS Covered
+    * Red (#B91C1C)    = Emergency SOS / Closed / No Physicians Available Alert
+    * Amber (#92400E)  = Pending / Limited Hours / Cost Notice
+    * Blue (#1D4ED8)   = Scheduled Shift / Upcoming Visit / Info Guides
+    * Slate (#475569)  = Off Duty / Past Visit
   - Replace system emojis with clean medical vector icons.
 
 Suggestion 4: Connect the Shift Calendar to Appointment Booking & Show Readiness
   - Automatically block/warn on dates in the booking picker where the shift
     roster shows zero doctors available.
   - Show live unit status ("Open Now", "Equipment Down"), actual clinic hours
-    for each day of the week, and estimated NHIS co-pay before booking.
+    for each day of the week, and NHIS cover or estimated cost before booking.
   - Show "Who's On Duty Today" first, with the full 8-code monthly calendar one
     tap away.
 

@@ -6,7 +6,7 @@ FRAME: Android phone, 390 x 844.
 
 STYLE
 - Primary emerald #0B8468, soft tint #E2F2EC, page background #F1F5F4, cards #FFFFFF, text #0F172A, secondary text #475569, input outline #94A3B8.
-- Status: open/on duty #15803D, emergency/closed #B91C1C, pending/co-pay #92400E, scheduled #1D4ED8. Never show status by colour alone.
+- Status: open/on duty #15803D, emergency/closed #B91C1C, pending/cost notice #92400E, scheduled #1D4ED8. Never show status by colour alone.
 - Archivo for headings, Source Sans 3 for body text. Body 16, never below 12.
 - Flat and calm. White cards with 18 radius and no border, pill buttons with 26 radius, inputs with 16 radius. Large screen titles.
 - No gradients, emoji, flags, glass effects, stock illustrations or decorative charts.
@@ -18,13 +18,13 @@ RULES
 - Guests can browse and use SOS and first aid without signing in. Booking and messaging ask them to sign in first.
 - A patient can never book a day or unit with no doctor on duty.
 - Referrals are read-only. There is no Refer button.
-- Show NHIS acceptance and co-pay where relevant.
+- Show NHIS acceptance, and for each service "NHIS covered" or "Not covered by NHIS, estimated cost". Never "co-pay".
 - Emergency numbers: 112, Police 191, Fire 192, Ambulance 193.
 - Staff shift codes: WD whole day, MS morning, AS afternoon, NS night, OF day off, HO holiday, LV leave, NA not available.
 - Language choice applies only to first-aid audio. Menus and written text stay in English.
 - Audio languages, always in this order: English and Twi are available. Ga, Ewe, Dagbani and Hausa are disabled and labelled "Coming soon".
 - If Twi audio is missing, show a short notice with "Play in English".
-- Use plain English and sentence case. All data is sample data and labelled as demo data. Do not invent medical advice: use the text I give or clear placeholders.
+- Use plain English and sentence case. All data is sample data, but no screen says so. Do not invent medical advice: use the text I give or clear placeholders.
 
 SAMPLE DATA
 - Hospitals: KNUST Hospital (1.2 km, NHIS), Ayeduase CHPS Compound (2.0 km, NHIS), Emena Community Hospital (no NHIS), Effia Nkwanta (trauma, maternity), Prestea.
