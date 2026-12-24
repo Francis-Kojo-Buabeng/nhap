@@ -4,6 +4,13 @@ Offline-first patient mobile app for Ghana: emergency access and facility readin
 A standalone student prototype that re-engineers the patient side of the National Health Access Platform (NHAP).
 Source of truth for scope: `docs/source/` (read `architecture_and_schema.txt` and `NHAP_Project_Proposal.md` before any large task). Source of truth for how screens look: `docs/design/`.
 
+## Where to go
+
+- Building a task: read `docs/tasks/CONTEXT.md`, then only that task's file in `docs/tasks/`.
+- Choosing a task: `docs/BUILD_PLAN.md`. Status: `git grep "^status:" -- "docs/tasks/[0-9]*"`.
+- Building or changing any screen: read `docs/design/README.md` first. It links the live design source to use alongside the PNGs.
+- Anything else in the docs: `docs/README.md`.
+
 ## Non-negotiable constraints
 
 - Firebase **Spark (free) plan only**. Do NOT use Cloud Functions, Cloud Storage, or phone/SMS auth.

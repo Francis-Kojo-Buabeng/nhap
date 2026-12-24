@@ -1,0 +1,22 @@
+---
+title: "Task 9b: My Care appointments"
+status: todo
+owner: D3
+weeks: 9 to 10
+---
+
+# Task 9b: My Care appointments
+
+## Inputs
+
+- [Architecture and schema](../source/architecture_and_schema.txt): section 4B.3 (My Care); section 5.4 (`appointments`)
+- Screens to match, as image and source file ([how to read the source](../design/README.md)):
+  - [Visits](../design/Visits.png), `MyCare.dc.html`
+
+## Prompt
+
+Build the Appointments segment of My Care: upcoming and past visits with status, co-pay and booking reference, read through BookingRepository with a limit.
+
+## Done when
+
+A new booking appears in the list, including when made offline.
