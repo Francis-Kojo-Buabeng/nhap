@@ -20,8 +20,8 @@ weeks: 5 to 7
 
 ## Prompt
 
-Build the splash, the skippable 3-slide onboarding, the guest welcome screen, the Home tab (emergency banner, quick actions, nearby hospitals) and the hospital list with search and an NHIS filter. Read hospitals through FacilityRepository, using a fake one until Task 5 is merged. Show the offline notice and 'last updated' labels.
+Build the splash, the skippable 3-slide onboarding, the guest welcome screen, the Home tab (emergency banner, quick actions, nearby hospitals) and the hospital list with search and an NHIS filter. Read hospitals through FacilityRepository, using a fake one until Task 5 is merged. Opening the app must not wait for sign-in or the network. Show the offline notice and 'last updated' labels.
 
 ## Done when
 
-A new user can reach a hospital or SOS without an account, and Home still shows saved hospitals in airplane mode.
+A new user can reach a hospital or SOS without an account, and Home still shows hospitals in airplane mode, including on the first launch after a fresh install.

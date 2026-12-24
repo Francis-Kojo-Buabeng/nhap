@@ -22,7 +22,7 @@ reliability suffer from key architectural gaps:
   2. Open-Loop Referrals: Clinicians can submit patient referrals, but there is
      no closed-loop hospital acceptance, redirection, or outcome tracking.
   3. Static Facility Readiness: Patients cannot see real-time bed counts,
-     equipment outages, or estimated NHIS out-of-pocket co-pays before travel.
+     equipment outages, or NHIS cover and estimated costs before travel.
   4. Inconsistent Department Naming: Ward names differ between the Physician
      Directory sidebar and the Department Roster grid.
   5. Booking vs. Roster Disconnect: Patients can attempt to book appointments on
@@ -127,7 +127,7 @@ while resolving the architectural limitations that a patient-only app can fix:
     Firestore + Jitsi Meet video rooms + clinician block controls) with private
     clinician phone protection.
   - Unified facility_departments catalog, day-of-week service schedules with
-    actual clinic hours & NHIS co-pay visibility, and automated zero-physician
+    actual clinic hours & NHIS cover or cost visibility, and automated zero-physician
     booking protection.
   - Referrals: the clinician-only "Refer" screens are removed from the patient
     app, and "My Referrals" becomes a read-only list in My Care showing

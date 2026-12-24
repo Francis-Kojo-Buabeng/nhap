@@ -2,13 +2,14 @@
 
 | Path | What it is |
 |---|---|
-| `source/NHAP_Project_Proposal.md` | The project proposal. **This is still the original version.** It does not yet contain the read-only referrals edits. Apply them (see "Proposal edits still to apply") before relying on it. |
+| `source/NHAP_Project_Proposal.md` | The project proposal. Not submitted yet. Keep it in step with the architecture file. |
 | `source/architecture_and_schema.txt` | Architecture, Firestore schema (including `referrals`), folder structure, team split. **Source of truth for the code.** |
 | `source/evaluation.txt` | The 22-screen audit findings and suggestions. |
 | `source/research_report.txt` | Research summary and screen teardown. |
 | `ICM_GUIDE.md` | **New to the project? Start here.** Explains how the tasks and docs are organised. |
 | `BUILD_PLAN.md` | Index of the ordered build tasks, with owners and weeks. |
 | `tasks/` | One file per task: status, what to read, prompt and definition of done. `tasks/CONTEXT.md` says how to run one. |
+| `DEPLOYMENT.md` | What must change before real patients use the app, including the move to the paid Firebase plan. |
 | `design/` | The approved screens. **Source of truth for how the app looks.** Building a screen? Read [design/README.md](design/README.md) first. |
 | [Live design source](https://claude.ai/artifact/AshJST8WHxD7PQhirjEBf1) | The same screens with exact text, sizes and behaviour. |
 | `design.md` | The design brief behind those screens. |
@@ -26,7 +27,10 @@ nhap/
     firestore.rules
     firestore.indexes.json
     emulator_tests/          # rules tests
+  tools/
+    seed/                    # admin seed script, never part of the app
   assets/
+    data/                    # facilities, guides and emergency numbers for a first launch offline
     tiles/                   # bundled regional map tiles
     audio/                   # first-aid audio, English and Twi
   .github/workflows/ci.yml   # analyze + test on every push
@@ -39,7 +43,3 @@ nhap/
 ```
 
 Keep it honest and short. It supports the disclosure your university may require.
-
-## Proposal edits still to apply
-
-Objective 5, scope (covers and does not cover), Table 1 row 12, Table 2 (My Care row plus Referrals row), Table 3 (Referrals row), project limitations, Stages 2, 4 and 5, Table 4 (two new rows), functional requirements (View my referrals), stakeholders (Doctor row), Table 5 (`referrals`), team roles, WBS 4.4 and deliverables. Exact wording was given earlier in the chat.

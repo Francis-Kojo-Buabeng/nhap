@@ -30,9 +30,7 @@ Build with Flutter widgets and the colours in `lib/core/theme`. Do not copy the 
 
 ## Known differences
 
-Found on 2026-12-24, from reading four of the 55 source files. Others may exist.
+Checked on 2026-12-24 against the source of all 60 screens.
 
-- **`Picker open.png` is the wrong image.** It is identical to `Paused, Twi.png`. Use `AudioPicker.dc.html` until it is exported again with the sheet open.
 - **`Sign in to book.png` and `Sign in, referral.png` are identical on purpose.** Only the links differ, so build one shared screen.
-- **The back button on those two sign-in screens is 44 px.** Use at least 48.
-- **The audio panel's tint in the source is `#E6F4F0`.** Use the app's soft tint, `#E2F2EC`.
+- **General outpatient is shown as "Not covered by NHIS".** The amounts are invented. Check this with the supervisor before writing the seed data.

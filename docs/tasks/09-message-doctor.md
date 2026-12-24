@@ -9,7 +9,7 @@ weeks: 9 to 11
 
 ## Before starting
 
-Test that a Jitsi call can actually be started. The public meet.jit.si server needs a signed-in moderator.
+Test that a Jitsi call can actually be started. The public meet.jit.si server needs a signed-in moderator. The Jitsi Flutter SDK needs Android 8 (minSdkVersion 26) or newer, so agree with the team whether to raise the app's minimum before adding it.
 
 ## Inputs
 
@@ -19,10 +19,11 @@ Test that a Jitsi call can actually be started. The public meet.jit.si server ne
   - [Message doctor](../design/Message%20doctor.png), `Chat.dc.html`
   - [Closed chat](../design/Closed%20chat.png), `ChatBlocked.dc.html`
   - [Video call](../design/Video%20call.png), `VideoCall.dc.html`
+  - [Health information consent](../design/Health%20information%20consent.png), `HealthConsent.dc.html` (shared with Task 7)
 
 ## Prompt
 
-Build My Care > Doctor Chats using ConsultationRepository: thread list, chat with text, short voice notes (record, compress, store as base64 in the message document, with a hard size cap well under the 1 MiB Firestore limit), a Jitsi video call button using jitsiRoomName, and a read-only state when isBlockedByClinician is true. Never show a clinician's phone number. Provide a small script that posts simulated doctor replies for tests.
+Build My Care > Doctor Chats using ConsultationRepository: thread list, chat with text, short voice notes (record, compress, store as base64 in the message document, with a hard size cap well under the 1 MiB Firestore limit), a Jitsi video call button using jitsiRoomName, and a read-only state when isBlockedByClinician is true. Never show a clinician's phone number. Tell people to call 112 or 193 in an emergency, and ask for consent before the first message. Create threads with the ID {patientUid}_{clinicianId}. Provide a small script that posts simulated doctor replies for tests.
 
 ## Done when
 
