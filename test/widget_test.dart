@@ -1,17 +1,63 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nhap/main.dart';
 
-void main() {
-  testWidgets('App launches and shows bottom navigation bar',
-      (WidgetTester tester) async {
-    await tester.pumpWidget(const ProviderScope(child: NhapApp()));
-    await tester.pumpAndSettle();
+Future<void> _pumpApp(WidgetTester tester) async {
+  await tester.pumpWidget(const ProviderScope(child: NhapApp()));
+  await tester.pumpAndSettle();
+}
 
-    // All four tab labels are present in the navigation bar.
-    expect(find.text('Home'), findsAtLeast(1));
-    expect(find.text('SOS'), findsAtLeast(1));
-    expect(find.text('My Care'), findsAtLeast(1));
-    expect(find.text('Profile'), findsAtLeast(1));
+Finder _tab(String label) =>
+    find.descendant(of: find.byType(NavigationBar), matching: find.text(label));
+
+Finder _title(String title) =>
+    find.descendant(of: find.byType(AppBar), matching: find.text(title));
+
+void main() {
+  testWidgets('opens on Home with four tabs', (tester) async {
+    await _pumpApp(tester);
+
+    expect(_title('Home'), findsOneWidget);
+    for (final label in ['Home', 'SOS', 'My Care', 'Profile']) {
+      expect(_tab(label), findsOneWidget);
+    }
+  });
+
+  for (final (label, title) in [
+    ('SOS', 'Emergency'),
+    ('My Care', 'My Care'),
+    ('Profile', 'Profile'),
+  ]) {
+    testWidgets('the $label tab opens its screen', (tester) async {
+      await _pumpApp(tester);
+
+      await tester.tap(_tab(label));
+      await tester.pumpAndSettle();
+
+      expect(_title(title), findsOneWidget);
+    });
+  }
+
+  testWidgets('tabs are labelled, readable and at least 48dp', (tester) async {
+    final semantics = tester.ensureSemantics();
+    await _pumpApp(tester);
+
+    await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+    await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+    await expectLater(tester, meetsGuideline(textContrastGuideline));
+    semantics.dispose();
+  });
+
+  testWidgets('fits a small phone with large text', (tester) async {
+    tester.view.physicalSize = const Size(320, 568);
+    tester.view.devicePixelRatio = 1;
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.view.reset);
+    addTearDown(tester.platformDispatcher.clearAllTestValues);
+
+    await _pumpApp(tester);
+
+    expect(tester.takeException(), isNull);
   });
 }

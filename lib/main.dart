@@ -7,15 +7,15 @@ void main() {
   runApp(const ProviderScope(child: NhapApp()));
 }
 
-class NhapApp extends StatelessWidget {
+class NhapApp extends ConsumerWidget {
   const NhapApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return MaterialApp.router(
       title: 'NHAP',
       theme: AppTheme.light,
-      routerConfig: appRouter,
+      routerConfig: ref.watch(appRouterProvider),
       debugShowCheckedModeBanner: false,
     );
   }
