@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:nhap/domain/models/chat_message.dart';
 import 'package:nhap/domain/models/clinician.dart';
 import 'package:nhap/domain/models/consultation_thread.dart';
@@ -37,15 +39,22 @@ abstract interface class ConsultationRepository {
 
   Future<void> sendText(ConsultationThread thread, String bodyText);
 
-  /// Sends a short recording as base64 text.
+  /// Sends a short recording, given as compressed [audio] bytes.
   ///
-  /// Throws an [ArgumentError] if it is too large for the 1 MiB Firestore
-  /// document limit.
+  /// How the audio is stored is up to the repository. Throws an
+  /// [ArgumentError] if it is too large to send.
   Future<void> sendVoiceNote(
     ConsultationThread thread, {
-    required String voiceNoteData,
+    required Uint8List audio,
     required int mediaDurationSec,
   });
+
+  /// Returns the compressed audio of a voice note, ready to play.
+  ///
+  /// Use this instead of reading `voiceNoteData`, so screens do not depend on
+  /// where the audio is stored. Throws an [ArgumentError] if [message] is not a
+  /// voice note, and a `DataUnavailableException` if the audio cannot be read.
+  Future<Uint8List> loadVoiceNote(String threadId, ChatMessage message);
 
   /// Invites the clinician to the thread's Jitsi room.
   Future<void> sendVideoCallInvite(ConsultationThread thread);

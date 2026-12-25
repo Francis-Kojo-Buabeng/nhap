@@ -13,7 +13,7 @@ weeks: 3 to 4
 
 ## Prompt
 
-From section 5 of the architecture file, generate immutable Dart models with fromMap/toMap for Facility, ServiceSchedule, Clinician, MonthShiftRoster, Appointment, ConsultationThread, ChatMessage, KnowledgePack, Referral and EmergencyNumber. Then write abstract repository interfaces: FacilityRepository, RosterRepository, BookingRepository, ConsultationRepository, EmergencyRepository, AuthRepository, ReferralRepository. Field names must match the schema exactly. Add round-trip unit tests for every model.
+From section 5 of the architecture file, generate immutable Dart models with fromMap/toMap for Facility, ServiceSchedule, Clinician, MonthShiftRoster, Appointment, ConsultationThread, ChatMessage, KnowledgePack, Referral and EmergencyNumber. Then write abstract repository interfaces: FacilityRepository, RosterRepository, BookingRepository, ConsultationRepository, EmergencyRepository, AuthRepository, ProfileRepository, AccountDeletionRepository, ReferralRepository. Field names must match the schema exactly. Add round-trip unit tests for every model.
 
 ## Done when
 

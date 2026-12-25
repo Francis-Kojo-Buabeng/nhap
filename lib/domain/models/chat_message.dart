@@ -69,7 +69,8 @@ class ChatMessage {
   /// Empty for voice notes.
   final String bodyText;
 
-  /// Compressed audio as base64. Only for voice notes.
+  /// Compressed audio as base64. Only for voice notes. Screens should call
+  /// `ConsultationRepository.loadVoiceNote` instead of reading this.
   final String? voiceNoteData;
 
   /// Only for voice notes.
