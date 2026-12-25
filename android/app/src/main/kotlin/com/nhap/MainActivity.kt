@@ -1,4 +1,4 @@
-package com.nhap.nhap
+package com.nhap
 
 import io.flutter.embedding.android.FlutterActivity
 
