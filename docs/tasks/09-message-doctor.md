@@ -25,7 +25,7 @@ Test that a Jitsi call can actually be started. The public meet.jit.si server ne
 
 ## Prompt
 
-Build My Care > Doctor Chats using ConsultationRepository: thread list with a "New chat" button that opens the list of doctors who accept messages, chat with text, short voice notes (record, compress, store as base64 in the message document, with a hard size cap well under the 1 MiB Firestore limit), a Jitsi video call button using jitsiRoomName, and a read-only state when isBlockedByClinician is true. Never show a clinician's phone number. Tell people to call 112 or 193 in an emergency, and ask for consent before the first message. Create threads with the ID {patientUid}_{clinicianId}. Provide a small script that posts simulated doctor replies for tests.
+Build My Care > Doctor Chats using ConsultationRepository: thread list with a "New chat" button that opens the list of doctors who accept messages, chat with text, short voice notes (record, compress, store as base64 in the message document inside the repository so screens only handle audio bytes, with a hard size cap well under the 1 MiB Firestore limit), a Jitsi video call button using jitsiRoomName, and a read-only state when isBlockedByClinician is true. Never show a clinician's phone number. Tell people to call 112 or 193 in an emergency, and ask for consent before the first message. Create threads with the ID {patientUid}_{clinicianId}. Provide a small script that posts simulated doctor replies for tests.
 
 ## Done when
 

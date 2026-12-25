@@ -7,13 +7,8 @@ class SosScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Emergency')),
-      body: const Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text('SOS', style: TextStyle(fontFamily: 'Archivo', fontSize: 24)),
-          ],
-        ),
+      body: Center(
+        child: Text('SOS', style: Theme.of(context).textTheme.headlineSmall),
       ),
     );
   }

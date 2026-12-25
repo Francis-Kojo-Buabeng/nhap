@@ -7,12 +7,10 @@ class MyCareScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('My Care')),
-      body: const Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text('My Care', style: TextStyle(fontFamily: 'Archivo', fontSize: 24)),
-          ],
+      body: Center(
+        child: Text(
+          'My Care',
+          style: Theme.of(context).textTheme.headlineSmall,
         ),
       ),
     );

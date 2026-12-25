@@ -1,5 +1,3 @@
-import 'package:nhap/domain/models/user_profile.dart';
-
 /// A way to sign in to an account.
 enum SignInMethod { password, google }
 
@@ -24,7 +22,7 @@ class AuthUser {
   final Set<SignInMethod> signInMethods;
 }
 
-/// Why an [AuthRepository] call failed.
+/// Why signing in, or confirming who the person is, failed.
 enum AuthFailure {
   /// Ask the person to sign in to the existing account instead.
   emailAlreadyInUse,
@@ -45,10 +43,13 @@ class AuthException implements Exception {
   String toString() => 'AuthException: ${failure.name}';
 }
 
-/// Sign-in and the patient's own profile.
+/// Signing in and out.
 ///
-/// Sign-in methods and [deleteAccount] need internet and throw an
-/// [AuthException] when they fail. Startup and SOS must never wait for them.
+/// Sign-in methods need internet and throw an [AuthException] when they fail.
+/// Startup and SOS must never wait for them.
+///
+/// For the profile use `ProfileRepository`, and to delete the account use
+/// `AccountDeletionRepository`.
 abstract interface class AuthRepository {
   /// The current user, or null when nobody is signed in.
   AuthUser? get currentUser;
@@ -96,24 +97,4 @@ abstract interface class AuthRepository {
   Future<void> sendPasswordReset(String email);
 
   Future<void> signOut();
-
-  /// Watches the profile, saved data first. Emits null if there is none.
-  Stream<UserProfile?> watchProfile(String uid);
-
-  /// Saves the whole profile without waiting for the server.
-  ///
-  /// Optional fields that are null are removed from the document. This does not
-  /// change the sign-in email.
-  Future<void> saveProfile(UserProfile profile);
-
-  /// Permanently deletes the signed-in patient's data, then the account.
-  ///
-  /// Confirms who the person is first: with [password], or with the Google
-  /// screen if [password] is null. Closing that screen deletes nothing and
-  /// returns false. Returns true once everything is deleted.
-  ///
-  /// Deletes messages before their threads, then
-  /// appointments, reviews and the profile. Referrals are read-only for
-  /// patients, so the admin script removes those.
-  Future<bool> deleteAccount({String? password});
 }

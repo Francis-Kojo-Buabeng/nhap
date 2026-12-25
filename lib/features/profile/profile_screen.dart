@@ -7,12 +7,10 @@ class ProfileScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Profile')),
-      body: const Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text('Profile', style: TextStyle(fontFamily: 'Archivo', fontSize: 24)),
-          ],
+      body: Center(
+        child: Text(
+          'Profile',
+          style: Theme.of(context).textTheme.headlineSmall,
         ),
       ),
     );

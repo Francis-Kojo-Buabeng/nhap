@@ -1,17 +1,44 @@
-# nhap
+# NHAP Patient App
 
-A new Flutter project.
+An offline-first mobile app for patients in Ghana: emergency help and hospital information that work without internet. It is a student prototype that re-engineers the patient side of the National Health Access Platform. All facility data is invented.
 
-## Getting Started
+Built with Flutter, Riverpod and go_router, with Firebase (Spark plan) to follow.
 
-This project is a starting point for a Flutter application.
+## Run it
 
-A few resources to get you started if this is your first Flutter project:
+You need Flutter 3.44.2, the version CI uses.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+```
+flutter pub get
+flutter run
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Check your work
+
+CI runs these on every pull request, and all must pass:
+
+```
+dart format lib test
+flutter analyze --fatal-infos
+dart run custom_lint
+flutter test
+```
+
+## How the code is organised
+
+| Folder | Holds | May depend on |
+|---|---|---|
+| `lib/domain/` | Models and repository interfaces | Dart only |
+| `lib/data/` (not built yet) | Firestore and bundled-data implementations | `domain` |
+| `lib/features/` | Screens and widgets | `domain`, `core` |
+| `lib/core/` | Theme, router, shared helpers | Flutter; the router also imports screens |
+
+Screens never call Firebase directly. `test/architecture_test.dart` fails if `domain` or `features` break these rules.
+
+## Contributing
+
+1. Pick a task from the [build plan](docs/BUILD_PLAN.md) and follow [how to run a task](docs/tasks/CONTEXT.md).
+2. Work on a branch, one task per branch, and open a pull request.
+3. A second person reviews it before it is merged.
+
+Project rules are in [CLAUDE.md](CLAUDE.md), and all other documents are listed in [docs/README.md](docs/README.md).

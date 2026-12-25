@@ -7,13 +7,8 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Home')),
-      body: const Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text('Home', style: TextStyle(fontFamily: 'Archivo', fontSize: 24)),
-          ],
-        ),
+      body: Center(
+        child: Text('Home', style: Theme.of(context).textTheme.headlineSmall),
       ),
     );
   }

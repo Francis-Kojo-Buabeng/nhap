@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 /// All brand and semantic colours for NHAP.
-/// Design file (docs/design.md) is the source of truth; these values match it.
+/// The designs in docs/design/ are the source of truth; these values match them.
 /// Define once here — never use hex literals anywhere else.
 abstract final class AppColors {
   // ── Brand ──────────────────────────────────────────────────────────────────
@@ -11,7 +11,9 @@ abstract final class AppColors {
   // ── Semantic status ────────────────────────────────────────────────────────
   static const Color onDuty = Color(0xFF15803D); // open / on duty (green)
   static const Color sos = Color(0xFFB91C1C); // SOS / closed / alert (red)
-  static const Color pending = Color(0xFF92400E); // pending / cost notice (amber)
+  static const Color pending = Color(
+    0xFF92400E,
+  ); // pending / cost notice (amber)
   static const Color scheduled = Color(0xFF1D4ED8); // scheduled / info (blue)
 
   // ── Neutral ────────────────────────────────────────────────────────────────

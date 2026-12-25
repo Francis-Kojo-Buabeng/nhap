@@ -457,6 +457,7 @@ Clean Folder Structure (lib/):
    │    │                  Referral, EmergencyNumber, FacilityReview, UserProfile)
    │    └── repositories/ (FacilityRepository, RosterRepository, BookingRepository,
    │                       ConsultationRepository, EmergencyRepository, AuthRepository,
+   │                       ProfileRepository, AccountDeletionRepository,
    │                       ReferralRepository)
    ├── data/
    │    ├── firebase/     (Firestore repository implementations with
