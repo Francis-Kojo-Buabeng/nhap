@@ -30,7 +30,9 @@ Source of truth for scope: `docs/source/` (read `architecture_and_schema.txt` an
 
 Flutter and Dart, go_router, Cloud Firestore (offline persistence on), Firebase Auth, Firebase Cloud Messaging, flutter_map with bundled tiles, geolocator plus a Haversine function, url_launcher, just_audio and a recorder package, Jitsi Meet Flutter SDK, Firebase Local Emulator Suite.
 
-State management: **Riverpod** (proposed; the team should confirm, then use it everywhere).
+State management: **Riverpod 3**, used everywhere. Its automatic retry is turned off in `main.dart`, to protect the daily quota.
+
+Stay on go_router 17 for now: version 18 uses the separate `material_ui` package, and this app uses the Material library built into Flutter.
 
 Video calls: the public meet.jit.si server needs a signed-in moderator to start a room. Test this early, before building the call screen around it.
 

@@ -4,7 +4,14 @@ import 'package:nhap/core/router/app_router.dart';
 import 'package:nhap/core/theme/app_theme.dart';
 
 void main() {
-  runApp(const ProviderScope(child: NhapApp()));
+  runApp(
+    ProviderScope(
+      // Riverpod retries failed providers by default. Offline or over the daily
+      // quota that only wastes reads, so screens offer "Try again" instead.
+      retry: (retryCount, error) => null,
+      child: const NhapApp(),
+    ),
+  );
 }
 
 class NhapApp extends ConsumerWidget {
