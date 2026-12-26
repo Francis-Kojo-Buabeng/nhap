@@ -59,6 +59,15 @@ void main() {
     _expectUnique(facilities.map((f) => f.photoUrl));
   });
 
+  test('every facility photo is bundled, is a real JPG and is small', () async {
+    for (final facility in facilities) {
+      final photo = await rootBundle.load(facility.photoUrl);
+      // Every JPG file starts with these two bytes. A renamed PNG does not.
+      expect(photo.getUint16(0), 0xFFD8, reason: facility.photoUrl);
+      expect(photo.lengthInBytes, lessThan(300 * 1024));
+    }
+  });
+
   test('every facility department comes from the shared list', () {
     final shared = {for (final d in departments) d.code: d.toMap()};
     for (final facility in facilities) {

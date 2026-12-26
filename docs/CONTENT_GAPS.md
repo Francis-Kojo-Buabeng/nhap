@@ -29,16 +29,16 @@ None is recorded yet. Each guide needs an English and a Twi file, 30 in all, nam
 
 ## Photos
 
-Each facility needs its own photo, which the team has permission to use, in `assets/images/facilities/`:
+All six facilities have a photo in `assets/images/facilities/`, supplied by the team. **The source of each photo, and permission to use it, are not recorded yet.** Fill these in before any public release:
 
-- `knust_hospital.jpg`
-- `ayeduase_chps.jpg`
-- `emena_community_hospital.jpg`
-- `effia_nkwanta_regional_hospital.jpg`
-- `prestea_government_hospital.jpg`
-- `himan_chps.jpg`
+- `knust_hospital.jpg`: source to be recorded.
+- `emena_community_hospital.jpg`: source to be recorded.
+- `himan_chps.jpg`: source to be recorded.
+- `prestea_government_hospital.jpg`: source to be recorded. It is small (535 x 383 pixels), so a larger one would look better.
+- `effia_nkwanta_regional_hospital.jpg`: has a citinewsroom.com watermark. Replace it, or get permission from Citi Newsroom.
+- `ayeduase_chps.jpg`: a drawing of a large hospital, used as a stand-in. Replace it with a real photo.
 
-A search of Wikimedia Commons found no reusable photo of any of the six, but its search was partly unavailable, so it is worth another look. Do not use a photo of a different hospital. Add the folder to `pubspec.yaml` with the first photo. Until then, screens must show a plain fallback.
+To replace one, keep the file name. Use a real JPG (not a renamed PNG), landscape, about 1200 x 800 pixels and under 300 KB. A test checks the format and size.
 
 ## Facilities
 
