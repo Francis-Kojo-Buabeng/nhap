@@ -1,0 +1,650 @@
+{
+  "knowledgePacks": [
+    {
+      "id": "heavy_bleeding",
+      "kind": "EMERGENCY",
+      "sortOrder": 1,
+      "category": "Injuries",
+      "title": "Heavy bleeding",
+      "summary": "Press and call",
+      "steps": [
+        {
+          "title": "Call",
+          "text": "Call 193 if the bleeding is heavy or will not stop."
+        },
+        {
+          "title": "Press",
+          "text": "Press hard on the wound with a clean cloth."
+        },
+        {
+          "title": "Hold",
+          "text": "Keep pressing. Add more cloth on top; do not lift the first one."
+        },
+        {
+          "title": "Rest",
+          "text": "Lay the person down and keep them warm."
+        }
+      ],
+      "warningText": "Get medical help if blood spurts, soaks through cloth, or the person feels faint.",
+      "sources": [
+        {
+          "name": "NHS: Cuts and grazes",
+          "url": "https://www.nhs.uk/conditions/cuts-and-grazes/"
+        },
+        {
+          "name": "British Red Cross: Bleeding heavily",
+          "url": "https://www.redcross.org.uk/first-aid/learn-first-aid/bleeding-heavily"
+        }
+      ],
+      "keywords": [
+        "bleed",
+        "blood",
+        "cut"
+      ],
+      "audioAssets": {},
+      "updatedAt": "2026-12-26T12:00:00Z"
+    },
+    {
+      "id": "choking",
+      "kind": "EMERGENCY",
+      "sortOrder": 2,
+      "category": "Emergency Procedures",
+      "title": "Choking",
+      "summary": "Cough, back blows, belly thrusts",
+      "steps": [
+        {
+          "title": "Cough",
+          "text": "If they can still cough, tell them to keep coughing."
+        },
+        {
+          "title": "Back",
+          "text": "If they cannot cough, speak or breathe, bend them forward. Give up to 5 firm blows between the shoulder blades with the heel of your hand."
+        },
+        {
+          "title": "Belly",
+          "text": "Still choking? Stand behind them, put a fist above the belly button and pull sharply in and up, up to 5 times. Never do this to a baby under 1 year old."
+        },
+        {
+          "title": "Call",
+          "text": "If they are still choking, call 193. Repeat the back blows and belly thrusts until they can breathe or help comes."
+        },
+        {
+          "title": "Baby",
+          "text": "For a baby under 1 year old, lay them face down along your thigh with the head low. Give up to 5 firm blows on the back."
+        }
+      ],
+      "warningText": "Get medical help if the person cannot breathe, speak or cough, or stops responding. Call 193 at once.",
+      "sources": [
+        {
+          "name": "British Red Cross: Choking",
+          "url": "https://www.redcross.org.uk/first-aid/learn-first-aid/choking"
+        }
+      ],
+      "keywords": [
+        "chok"
+      ],
+      "audioAssets": {},
+      "updatedAt": "2026-12-26T12:00:00Z"
+    },
+    {
+      "id": "severe_allergic_reaction",
+      "kind": "EMERGENCY",
+      "sortOrder": 3,
+      "category": "Breathing & Allergies",
+      "title": "Severe allergic reaction",
+      "summary": "Use the injector and call",
+      "steps": [
+        {
+          "title": "Inject",
+          "text": "If they have an adrenaline injector, use it now. Follow the instructions on its side."
+        },
+        {
+          "title": "Call",
+          "text": "Call 193 and say it is a severe allergic reaction."
+        },
+        {
+          "title": "Lie down",
+          "text": "Lay them down and raise their legs. If breathing is hard, let them sit up slowly. If pregnant, lie on the left side."
+        },
+        {
+          "title": "Stay down",
+          "text": "Do not let them stand or walk, even if they feel better."
+        },
+        {
+          "title": "Again",
+          "text": "If they are no better after 5 minutes, use a second injector if there is one."
+        }
+      ],
+      "warningText": "Get medical help if the lips, tongue or throat swell, breathing is hard, or the person faints or is confused. Call 193 at once.",
+      "sources": [
+        {
+          "name": "NHS: Anaphylaxis",
+          "url": "https://www.nhs.uk/conditions/anaphylaxis/"
+        }
+      ],
+      "keywords": [
+        "allerg",
+        "swelling"
+      ],
+      "audioAssets": {},
+      "updatedAt": "2026-12-26T12:00:00Z"
+    },
+    {
+      "id": "asthma_attack",
+      "kind": "EMERGENCY",
+      "sortOrder": 4,
+      "category": "Breathing & Allergies",
+      "title": "Asthma attack",
+      "summary": "Sit up and use the inhaler",
+      "steps": [
+        {
+          "title": "Sit up",
+          "text": "Help the person sit up straight and stay calm."
+        },
+        {
+          "title": "Inhaler",
+          "text": "Take 1 puff of the blue reliever inhaler every 30 to 60 seconds, up to 10 puffs. For another type of inhaler, follow your own asthma plan."
+        },
+        {
+          "title": "Call",
+          "text": "Call 193 if they get worse, are no better after 10 puffs, or have no inhaler."
+        },
+        {
+          "title": "Repeat",
+          "text": "If help has not come after 10 minutes and they are no better, use the inhaler again in the same way."
+        }
+      ],
+      "warningText": "Get medical help if the person is struggling to breathe, is getting worse, or has no inhaler. Call 193 at once.",
+      "sources": [
+        {
+          "name": "NHS: Asthma",
+          "url": "https://www.nhs.uk/conditions/asthma/"
+        },
+        {
+          "name": "Asthma + Lung UK: Asthma attacks",
+          "url": "https://www.asthmaandlung.org.uk/conditions/asthma/asthma-attacks"
+        }
+      ],
+      "keywords": [
+        "asthma",
+        "wheez"
+      ],
+      "audioAssets": {},
+      "updatedAt": "2026-12-26T12:00:00Z"
+    },
+    {
+      "id": "burns",
+      "kind": "EMERGENCY",
+      "sortOrder": 5,
+      "category": "Injuries",
+      "title": "Burns",
+      "summary": "Cool with water for 20 minutes",
+      "steps": [
+        {
+          "title": "Cool",
+          "text": "Hold the burn under cool running water for 20 minutes. If there is no running water, use cool bottled water or a wet towel."
+        },
+        {
+          "title": "Remove",
+          "text": "Take off clothing and jewellery near the burn. Leave anything that is stuck to it."
+        },
+        {
+          "title": "Cover",
+          "text": "When it has cooled, lay clean plastic kitchen wrap over it. Do not wrap it around."
+        },
+        {
+          "title": "Do not",
+          "text": "Do not put cream, oil or butter on it, and do not burst blisters."
+        }
+      ],
+      "warningText": "Get medical help if the burn is large or deep, is on the face or genitals, or came from chemicals or electricity.",
+      "sources": [
+        {
+          "name": "NHS: Burns and scalds",
+          "url": "https://www.nhs.uk/conditions/burns-and-scalds/"
+        }
+      ],
+      "keywords": [
+        "burn",
+        "scald"
+      ],
+      "audioAssets": {},
+      "updatedAt": "2026-12-26T12:00:00Z"
+    },
+    {
+      "id": "snake_bite_or_poisoning",
+      "kind": "EMERGENCY",
+      "sortOrder": 6,
+      "category": "Bites & Poisoning",
+      "title": "Snake bite or poisoning",
+      "summary": "What not to do",
+      "steps": [
+        {
+          "title": "Call",
+          "text": "Call 193 and go to a hospital at once."
+        },
+        {
+          "title": "Still",
+          "text": "Keep the person calm and still. Remove rings and tight items."
+        },
+        {
+          "title": "Do not",
+          "text": "Do not cut, suck or tie the bite tightly."
+        },
+        {
+          "title": "Poison",
+          "text": "If something was swallowed, do not make them vomit. Take the container."
+        }
+      ],
+      "warningText": "Get medical help for every snake bite or poisoning.",
+      "sources": [
+        {
+          "name": "NHS: Snake bites",
+          "url": "https://www.nhs.uk/conditions/snake-bites/"
+        },
+        {
+          "name": "NHS: Poisoning",
+          "url": "https://www.nhs.uk/conditions/poisoning/"
+        }
+      ],
+      "keywords": [
+        "bite",
+        "snake",
+        "poison",
+        "swallow"
+      ],
+      "audioAssets": {},
+      "updatedAt": "2026-12-26T12:00:00Z"
+    },
+    {
+      "id": "labour_has_started",
+      "kind": "EMERGENCY",
+      "sortOrder": 7,
+      "category": "Maternal & Child",
+      "title": "Labour has started",
+      "summary": "Get to a facility",
+      "steps": [
+        {
+          "title": "Call",
+          "text": "Call 193 or arrange transport to a facility now."
+        },
+        {
+          "title": "Position",
+          "text": "Let her rest on her left side."
+        },
+        {
+          "title": "Wait",
+          "text": "Do not pull the baby or press on her belly."
+        }
+      ],
+      "warningText": "Get medical help if there is bleeding, a fit, or the baby is coming. Call 193 at once.",
+      "sources": [
+        {
+          "name": "NHS: Signs that labour has begun",
+          "url": "https://www.nhs.uk/pregnancy/labour-and-birth/signs-that-labour-has-begun/"
+        },
+        {
+          "name": "Hato Hone St John: Childbirth in an emergency",
+          "url": "https://www.stjohn.org.nz/first-aid/first-aid-library/childbirth-and-miscarriage-in-an-emergency/"
+        }
+      ],
+      "keywords": [
+        "labour",
+        "labor",
+        "birth",
+        "pregnan"
+      ],
+      "audioAssets": {},
+      "updatedAt": "2026-12-26T12:00:00Z"
+    },
+    {
+      "id": "child_with_fever",
+      "kind": "EMERGENCY",
+      "sortOrder": 8,
+      "category": "Maternal & Child",
+      "title": "Child with fever",
+      "summary": "Danger signs",
+      "steps": [
+        {
+          "title": "Drink",
+          "text": "Offer breast milk or other fluids often."
+        },
+        {
+          "title": "Cool",
+          "text": "Dress the child lightly."
+        },
+        {
+          "title": "Go",
+          "text": "Take the child to a health facility to be checked."
+        }
+      ],
+      "warningText": "Get medical help if the child has a fit, cannot drink, is very sleepy, has a stiff neck or is under 3 months old.",
+      "sources": [
+        {
+          "name": "NHS: High temperature in children",
+          "url": "https://www.nhs.uk/symptoms/fever-in-children/"
+        }
+      ],
+      "keywords": [
+        "fever",
+        "hot"
+      ],
+      "audioAssets": {},
+      "updatedAt": "2026-12-26T12:00:00Z"
+    },
+    {
+      "id": "high_blood_pressure",
+      "kind": "INFORMATION",
+      "sortOrder": 1,
+      "category": "Health Conditions",
+      "title": "High blood pressure",
+      "summary": "Warning signs",
+      "steps": [
+        {
+          "title": "Sit",
+          "text": "Sit down and rest quietly."
+        },
+        {
+          "title": "Medicine",
+          "text": "Take blood pressure medicine only as your clinician prescribed it."
+        },
+        {
+          "title": "Check",
+          "text": "Have your blood pressure measured at a health facility."
+        }
+      ],
+      "warningText": "Get medical help if there is chest pain, a severe headache, weakness on one side or confusion. Call 193.",
+      "sources": [
+        {
+          "name": "World Health Organization: Hypertension",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/hypertension"
+        },
+        {
+          "name": "NHS: Symptoms of a stroke",
+          "url": "https://www.nhs.uk/conditions/stroke/symptoms/"
+        }
+      ],
+      "keywords": [
+        "blood pressure",
+        "hypertension"
+      ],
+      "audioAssets": {},
+      "updatedAt": "2026-12-26T12:00:00Z"
+    },
+    {
+      "id": "sprains_and_strains",
+      "kind": "INFORMATION",
+      "sortOrder": 2,
+      "category": "Injuries",
+      "title": "Sprains and strains",
+      "summary": "Rest, cool, wrap, raise",
+      "steps": [
+        {
+          "title": "Rest",
+          "text": "Stop using the joint. Do not walk on a painful ankle."
+        },
+        {
+          "title": "Cool",
+          "text": "Hold a cloth with ice or cold water on it for 15 to 20 minutes."
+        },
+        {
+          "title": "Wrap",
+          "text": "Bandage firmly, but not so tight that toes or fingers go numb."
+        },
+        {
+          "title": "Raise",
+          "text": "Keep the injured part higher than the chest when you can."
+        }
+      ],
+      "warningText": "Get medical help if you cannot put weight on it, it looks bent, or it feels numb.",
+      "sources": [
+        {
+          "name": "NHS: Sprains and strains",
+          "url": "https://www.nhs.uk/conditions/sprains-and-strains/"
+        }
+      ],
+      "keywords": [
+        "sprain",
+        "ankle",
+        "twist"
+      ],
+      "audioAssets": {},
+      "updatedAt": "2026-12-26T12:00:00Z"
+    },
+    {
+      "id": "diabetes",
+      "kind": "INFORMATION",
+      "sortOrder": 3,
+      "category": "Health Conditions",
+      "title": "Diabetes",
+      "summary": "Signs, tests and daily care",
+      "steps": [
+        {
+          "title": "Signs",
+          "text": "Common signs are strong thirst, passing urine often, tiredness, blurred vision and losing weight without trying."
+        },
+        {
+          "title": "Test",
+          "text": "If you have these signs, have your blood sugar tested at a health facility soon."
+        },
+        {
+          "title": "Medicine",
+          "text": "Take diabetes medicine as your clinician prescribed it, and go to your check-ups."
+        },
+        {
+          "title": "Live well",
+          "text": "Eat a healthy diet with less sugar, stay active and do not smoke."
+        },
+        {
+          "title": "Low sugar",
+          "text": "If you have diabetes and feel shaky, sweaty or dizzy, have a sugary drink or snack. Never give food or drink to someone who is unconscious."
+        }
+      ],
+      "warningText": "Get medical help if a person with diabetes is confused, very sleepy, breathing deeply, has a fit or cannot be woken. Call 193.",
+      "sources": [
+        {
+          "name": "World Health Organization: Diabetes",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/diabetes"
+        },
+        {
+          "name": "NHS: Low blood sugar",
+          "url": "https://www.nhs.uk/conditions/low-blood-sugar-hypoglycaemia/"
+        },
+        {
+          "name": "NHS: Diabetic ketoacidosis",
+          "url": "https://www.nhs.uk/conditions/diabetic-ketoacidosis/"
+        }
+      ],
+      "keywords": [
+        "diabet",
+        "sugar"
+      ],
+      "audioAssets": {},
+      "updatedAt": "2026-12-26T12:00:00Z"
+    },
+    {
+      "id": "arthritis",
+      "kind": "INFORMATION",
+      "sortOrder": 4,
+      "category": "Health Conditions",
+      "title": "Arthritis",
+      "summary": "Ease pain and keep moving",
+      "steps": [
+        {
+          "title": "Check",
+          "text": "See a clinician if a joint is painful, swollen or stiff and does not improve in a few days."
+        },
+        {
+          "title": "Move",
+          "text": "Exercise often in a gentle way, such as walking or swimming."
+        },
+        {
+          "title": "Weight",
+          "text": "Eat well and keep a healthy weight, to put less strain on your joints."
+        },
+        {
+          "title": "Avoid",
+          "text": "Do not smoke, and do not drink too much alcohol."
+        }
+      ],
+      "warningText": "Get medical help soon if one joint suddenly becomes very painful and swollen, is red or hot, or you also have a fever.",
+      "sources": [
+        {
+          "name": "NHS: Arthritis",
+          "url": "https://www.nhs.uk/conditions/arthritis/"
+        }
+      ],
+      "keywords": [
+        "arthrit",
+        "joint"
+      ],
+      "audioAssets": {},
+      "updatedAt": "2026-12-26T12:00:00Z"
+    },
+    {
+      "id": "mental_health",
+      "kind": "INFORMATION",
+      "sortOrder": 5,
+      "category": "Mental Health",
+      "title": "Mental health",
+      "summary": "Talk to someone and get support",
+      "steps": [
+        {
+          "title": "Talk",
+          "text": "Tell someone you trust how you feel. You do not have to cope alone."
+        },
+        {
+          "title": "Connect",
+          "text": "Spend time with family, friends or people around you."
+        },
+        {
+          "title": "Move",
+          "text": "Be active, for example by walking."
+        },
+        {
+          "title": "Avoid",
+          "text": "Stay away from alcohol and drugs when you are struggling."
+        },
+        {
+          "title": "Get help",
+          "text": "Visit a health facility, or call the Mental Health Authority free on 0800 678 678."
+        }
+      ],
+      "warningText": "Get medical help at once if you or someone else may be in danger. Call 193 or go to the nearest hospital, and do not stay alone.",
+      "sources": [
+        {
+          "name": "NHS: 5 steps to mental wellbeing",
+          "url": "https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/five-steps-to-mental-wellbeing/"
+        },
+        {
+          "name": "NHS: Help for suicidal thoughts",
+          "url": "https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/behaviours/help-for-suicidal-thoughts/"
+        },
+        {
+          "name": "MyJoyOnline: Mental Health Authority helpline",
+          "url": "https://www.myjoyonline.com/world-suicide-prevention-day-mental-health-authority-calls-for-compassionate-narrative/"
+        }
+      ],
+      "keywords": [
+        "suicid",
+        "depress",
+        "anxi",
+        "mental"
+      ],
+      "audioAssets": {},
+      "updatedAt": "2026-12-26T12:00:00Z"
+    },
+    {
+      "id": "infectious_diseases",
+      "kind": "INFORMATION",
+      "sortOrder": 6,
+      "category": "Infectious Diseases",
+      "title": "Infectious diseases",
+      "summary": "Malaria, cholera and staying safe",
+      "steps": [
+        {
+          "title": "Net",
+          "text": "Sleep under a mosquito net to help prevent malaria."
+        },
+        {
+          "title": "Test",
+          "text": "Fever, headache or chills may be malaria. Get tested early."
+        },
+        {
+          "title": "Water",
+          "text": "Drink safe water, and prepare and store food safely."
+        },
+        {
+          "title": "Wash",
+          "text": "Wash your hands with soap and water."
+        },
+        {
+          "title": "Drink",
+          "text": "For watery diarrhoea, start oral rehydration solution quickly and go to a health facility."
+        }
+      ],
+      "warningText": "Get medical help at once for severe watery diarrhoea, or a fever with confusion, fits, trouble breathing, yellow eyes or dark urine. Call 193.",
+      "sources": [
+        {
+          "name": "World Health Organization: Malaria",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/malaria"
+        },
+        {
+          "name": "World Health Organization: Cholera",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/cholera"
+        }
+      ],
+      "keywords": [
+        "malaria",
+        "cholera",
+        "diarrhoea",
+        "diarrhea"
+      ],
+      "audioAssets": {},
+      "updatedAt": "2026-12-26T12:00:00Z"
+    },
+    {
+      "id": "climate_conditions",
+      "kind": "INFORMATION",
+      "sortOrder": 7,
+      "category": "Climate Conditions",
+      "title": "Climate conditions",
+      "summary": "Stay safe in very hot weather",
+      "steps": [
+        {
+          "title": "Shade",
+          "text": "Stay out of the sun, and avoid hard work, at the hottest time of day."
+        },
+        {
+          "title": "Drink",
+          "text": "Drink water regularly, about 1 cup every hour."
+        },
+        {
+          "title": "Children",
+          "text": "Never leave a child in a parked car. Dress children in light, loose clothes."
+        },
+        {
+          "title": "Cool",
+          "text": "If someone is dizzy, weak or sick from heat, move them to a cool place, remove extra clothing, give water, and wet and fan their skin."
+        }
+      ],
+      "warningText": "Get medical help if they are not better after 30 minutes of cooling, or are confused, have a fit or faint. Call 193.",
+      "sources": [
+        {
+          "name": "World Health Organization: Heat and health",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/climate-change-heat-and-health"
+        },
+        {
+          "name": "NHS: Heat exhaustion and heatstroke",
+          "url": "https://www.nhs.uk/conditions/heat-exhaustion-heatstroke/"
+        }
+      ],
+      "keywords": [
+        "heat",
+        "sunstroke"
+      ],
+      "audioAssets": {},
+      "updatedAt": "2026-12-26T12:00:00Z"
+    }
+  ]
+}

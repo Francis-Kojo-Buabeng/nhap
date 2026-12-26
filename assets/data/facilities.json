@@ -1,0 +1,616 @@
+{
+  "facilities": [
+    {
+      "id": "knust_hospital",
+      "name": "KNUST Hospital",
+      "photoUrl": "assets/images/facilities/knust_hospital.jpg",
+      "aboutFullText": "The university hospital on the KNUST campus in Kumasi. It serves students, staff and nearby communities.",
+      "level": "UNIVERSITY_HOSPITAL",
+      "region": "Ashanti",
+      "district": "Oforikrom",
+      "address": "KNUST campus, Kumasi",
+      "latitude": 6.686,
+      "longitude": -1.5738,
+      "deskPhone": "0300000011",
+      "whatsappPhone": "233300000012",
+      "emergencyPhone": "0300000013",
+      "nhisAccredited": true,
+      "has24hrEmergency": true,
+      "hasAmbulance": true,
+      "availableBeds": 12,
+      "operationalStatus": "OPEN",
+      "averageRating": 4,
+      "reviewCount": 5,
+      "departments": [
+        {
+          "code": "OPD",
+          "label": "General outpatient",
+          "iconKey": "stethoscope"
+        },
+        {
+          "code": "EMERGENCY",
+          "label": "Emergency",
+          "iconKey": "emergency"
+        },
+        {
+          "code": "MATERNITY",
+          "label": "Maternity and childbirth",
+          "iconKey": "maternity"
+        },
+        {
+          "code": "CHILD_HEALTH",
+          "label": "Child health",
+          "iconKey": "child"
+        },
+        {
+          "code": "EYE",
+          "label": "Eye care",
+          "iconKey": "eye"
+        },
+        {
+          "code": "CANCER",
+          "label": "Cancer care",
+          "iconKey": "ribbon"
+        },
+        {
+          "code": "DENTAL",
+          "label": "Dental care",
+          "iconKey": "tooth"
+        },
+        {
+          "code": "PHARMACY",
+          "label": "Pharmacy",
+          "iconKey": "pill"
+        },
+        {
+          "code": "LAB",
+          "label": "Laboratory",
+          "iconKey": "flask"
+        },
+        {
+          "code": "THEATRE",
+          "label": "Operating theatre",
+          "iconKey": "surgery"
+        },
+        {
+          "code": "NICU",
+          "label": "Newborn intensive care",
+          "iconKey": "incubator"
+        },
+        {
+          "code": "CHILDRENS_WARD",
+          "label": "Children's ward",
+          "iconKey": "bed"
+        },
+        {
+          "code": "MENS_WARD",
+          "label": "Men's ward",
+          "iconKey": "bed"
+        },
+        {
+          "code": "WOMENS_WARD",
+          "label": "Women's ward",
+          "iconKey": "bed"
+        }
+      ],
+      "capabilities": [
+        "Maternity",
+        "Laboratory"
+      ],
+      "openingHours": [
+        {
+          "dayOfWeek": 1,
+          "startTime": "00:00",
+          "endTime": "24:00"
+        },
+        {
+          "dayOfWeek": 2,
+          "startTime": "00:00",
+          "endTime": "24:00"
+        },
+        {
+          "dayOfWeek": 3,
+          "startTime": "00:00",
+          "endTime": "24:00"
+        },
+        {
+          "dayOfWeek": 4,
+          "startTime": "00:00",
+          "endTime": "24:00"
+        },
+        {
+          "dayOfWeek": 5,
+          "startTime": "00:00",
+          "endTime": "24:00"
+        },
+        {
+          "dayOfWeek": 6,
+          "startTime": "00:00",
+          "endTime": "24:00"
+        },
+        {
+          "dayOfWeek": 7,
+          "startTime": "00:00",
+          "endTime": "24:00"
+        }
+      ],
+      "updatedAt": "2026-12-26T12:00:00Z"
+    },
+    {
+      "id": "ayeduase_chps",
+      "name": "Ayeduase CHPS",
+      "photoUrl": "assets/images/facilities/ayeduase_chps.jpg",
+      "aboutFullText": "A community health post in Ayeduase, close to the KNUST campus. It offers basic care, child health clinics and advice for mothers, and sends serious cases to a hospital.",
+      "level": "CHPS",
+      "region": "Ashanti",
+      "district": "Oforikrom",
+      "address": "Ayeduase, Kumasi",
+      "latitude": 6.6762,
+      "longitude": -1.5578,
+      "deskPhone": "0300000021",
+      "whatsappPhone": "233300000022",
+      "emergencyPhone": "0300000023",
+      "nhisAccredited": true,
+      "has24hrEmergency": false,
+      "hasAmbulance": false,
+      "availableBeds": 2,
+      "operationalStatus": "LIMITED",
+      "averageRating": 3.8,
+      "reviewCount": 5,
+      "departments": [
+        {
+          "code": "OPD",
+          "label": "General outpatient",
+          "iconKey": "stethoscope"
+        },
+        {
+          "code": "MATERNITY",
+          "label": "Maternity and childbirth",
+          "iconKey": "maternity"
+        },
+        {
+          "code": "CHILD_HEALTH",
+          "label": "Child health",
+          "iconKey": "child"
+        }
+      ],
+      "capabilities": [
+        "Vaccinations"
+      ],
+      "openingHours": [
+        {
+          "dayOfWeek": 1,
+          "startTime": "08:00",
+          "endTime": "16:00"
+        },
+        {
+          "dayOfWeek": 2,
+          "startTime": "08:00",
+          "endTime": "16:00"
+        },
+        {
+          "dayOfWeek": 3,
+          "startTime": "08:00",
+          "endTime": "16:00"
+        },
+        {
+          "dayOfWeek": 4,
+          "startTime": "08:00",
+          "endTime": "16:00"
+        },
+        {
+          "dayOfWeek": 5,
+          "startTime": "08:00",
+          "endTime": "16:00"
+        }
+      ],
+      "updatedAt": "2026-12-26T12:00:00Z"
+    },
+    {
+      "id": "emena_community_hospital",
+      "name": "Emena Community Hospital",
+      "photoUrl": "assets/images/facilities/emena_community_hospital.jpg",
+      "aboutFullText": "A community hospital in Emena, on the eastern side of Kumasi. It has an emergency unit that is open day and night, and general clinics on weekdays.",
+      "level": "COMMUNITY_HOSPITAL",
+      "region": "Ashanti",
+      "district": "Oforikrom",
+      "address": "Emena, Kumasi",
+      "latitude": 6.6619,
+      "longitude": -1.5354,
+      "deskPhone": "0300000031",
+      "whatsappPhone": "233300000032",
+      "emergencyPhone": "0300000033",
+      "nhisAccredited": false,
+      "has24hrEmergency": true,
+      "hasAmbulance": false,
+      "availableBeds": 6,
+      "operationalStatus": "OPEN",
+      "averageRating": 4.2,
+      "reviewCount": 5,
+      "departments": [
+        {
+          "code": "OPD",
+          "label": "General outpatient",
+          "iconKey": "stethoscope"
+        },
+        {
+          "code": "EMERGENCY",
+          "label": "Emergency",
+          "iconKey": "emergency"
+        },
+        {
+          "code": "CHILD_HEALTH",
+          "label": "Child health",
+          "iconKey": "child"
+        },
+        {
+          "code": "DENTAL",
+          "label": "Dental care",
+          "iconKey": "tooth"
+        },
+        {
+          "code": "PHARMACY",
+          "label": "Pharmacy",
+          "iconKey": "pill"
+        },
+        {
+          "code": "LAB",
+          "label": "Laboratory",
+          "iconKey": "flask"
+        }
+      ],
+      "capabilities": [
+        "Laboratory",
+        "Pharmacy"
+      ],
+      "openingHours": [
+        {
+          "dayOfWeek": 1,
+          "startTime": "00:00",
+          "endTime": "24:00"
+        },
+        {
+          "dayOfWeek": 2,
+          "startTime": "00:00",
+          "endTime": "24:00"
+        },
+        {
+          "dayOfWeek": 3,
+          "startTime": "00:00",
+          "endTime": "24:00"
+        },
+        {
+          "dayOfWeek": 4,
+          "startTime": "00:00",
+          "endTime": "24:00"
+        },
+        {
+          "dayOfWeek": 5,
+          "startTime": "00:00",
+          "endTime": "24:00"
+        },
+        {
+          "dayOfWeek": 6,
+          "startTime": "00:00",
+          "endTime": "24:00"
+        },
+        {
+          "dayOfWeek": 7,
+          "startTime": "00:00",
+          "endTime": "24:00"
+        }
+      ],
+      "updatedAt": "2026-12-26T12:00:00Z"
+    },
+    {
+      "id": "effia_nkwanta_regional_hospital",
+      "name": "Effia Nkwanta Regional Hospital",
+      "photoUrl": "assets/images/facilities/effia_nkwanta_regional_hospital.jpg",
+      "aboutFullText": "The regional hospital in Sekondi-Takoradi. It receives patients sent from smaller facilities across the Western Region and treats serious injuries day and night.",
+      "level": "REGIONAL_HOSPITAL",
+      "region": "Western",
+      "district": "Sekondi-Takoradi",
+      "address": "Sekondi, Sekondi-Takoradi",
+      "latitude": 4.9244,
+      "longitude": -1.7429,
+      "deskPhone": "0300000041",
+      "whatsappPhone": "233300000042",
+      "emergencyPhone": "0300000043",
+      "nhisAccredited": true,
+      "has24hrEmergency": true,
+      "hasAmbulance": true,
+      "availableBeds": 24,
+      "operationalStatus": "OPEN",
+      "averageRating": 3.8,
+      "reviewCount": 5,
+      "departments": [
+        {
+          "code": "OPD",
+          "label": "General outpatient",
+          "iconKey": "stethoscope"
+        },
+        {
+          "code": "EMERGENCY",
+          "label": "Emergency",
+          "iconKey": "emergency"
+        },
+        {
+          "code": "MATERNITY",
+          "label": "Maternity and childbirth",
+          "iconKey": "maternity"
+        },
+        {
+          "code": "CHILD_HEALTH",
+          "label": "Child health",
+          "iconKey": "child"
+        },
+        {
+          "code": "EYE",
+          "label": "Eye care",
+          "iconKey": "eye"
+        },
+        {
+          "code": "PHARMACY",
+          "label": "Pharmacy",
+          "iconKey": "pill"
+        },
+        {
+          "code": "LAB",
+          "label": "Laboratory",
+          "iconKey": "flask"
+        },
+        {
+          "code": "THEATRE",
+          "label": "Operating theatre",
+          "iconKey": "surgery"
+        },
+        {
+          "code": "NICU",
+          "label": "Newborn intensive care",
+          "iconKey": "incubator"
+        },
+        {
+          "code": "CHILDRENS_WARD",
+          "label": "Children's ward",
+          "iconKey": "bed"
+        },
+        {
+          "code": "MENS_WARD",
+          "label": "Men's ward",
+          "iconKey": "bed"
+        },
+        {
+          "code": "WOMENS_WARD",
+          "label": "Women's ward",
+          "iconKey": "bed"
+        }
+      ],
+      "capabilities": [
+        "Trauma",
+        "Maternity",
+        "Surgery",
+        "Laboratory"
+      ],
+      "openingHours": [
+        {
+          "dayOfWeek": 1,
+          "startTime": "00:00",
+          "endTime": "24:00"
+        },
+        {
+          "dayOfWeek": 2,
+          "startTime": "00:00",
+          "endTime": "24:00"
+        },
+        {
+          "dayOfWeek": 3,
+          "startTime": "00:00",
+          "endTime": "24:00"
+        },
+        {
+          "dayOfWeek": 4,
+          "startTime": "00:00",
+          "endTime": "24:00"
+        },
+        {
+          "dayOfWeek": 5,
+          "startTime": "00:00",
+          "endTime": "24:00"
+        },
+        {
+          "dayOfWeek": 6,
+          "startTime": "00:00",
+          "endTime": "24:00"
+        },
+        {
+          "dayOfWeek": 7,
+          "startTime": "00:00",
+          "endTime": "24:00"
+        }
+      ],
+      "updatedAt": "2026-12-26T12:00:00Z"
+    },
+    {
+      "id": "prestea_government_hospital",
+      "name": "Prestea Government Hospital",
+      "photoUrl": "assets/images/facilities/prestea_government_hospital.jpg",
+      "aboutFullText": "The government hospital in Prestea. It serves the town and the mining communities around it with emergency care, maternity care and general clinics.",
+      "level": "DISTRICT_HOSPITAL",
+      "region": "Western",
+      "district": "Prestea-Huni Valley",
+      "address": "Prestea",
+      "latitude": 5.433,
+      "longitude": -2.143,
+      "deskPhone": "0300000051",
+      "whatsappPhone": "233300000052",
+      "emergencyPhone": "0300000053",
+      "nhisAccredited": true,
+      "has24hrEmergency": true,
+      "hasAmbulance": true,
+      "availableBeds": 8,
+      "operationalStatus": "EQUIPMENT_DOWN",
+      "averageRating": 3.5,
+      "reviewCount": 4,
+      "departments": [
+        {
+          "code": "OPD",
+          "label": "General outpatient",
+          "iconKey": "stethoscope"
+        },
+        {
+          "code": "EMERGENCY",
+          "label": "Emergency",
+          "iconKey": "emergency"
+        },
+        {
+          "code": "MATERNITY",
+          "label": "Maternity and childbirth",
+          "iconKey": "maternity"
+        },
+        {
+          "code": "CHILD_HEALTH",
+          "label": "Child health",
+          "iconKey": "child"
+        },
+        {
+          "code": "PHARMACY",
+          "label": "Pharmacy",
+          "iconKey": "pill"
+        },
+        {
+          "code": "LAB",
+          "label": "Laboratory",
+          "iconKey": "flask"
+        },
+        {
+          "code": "CHILDRENS_WARD",
+          "label": "Children's ward",
+          "iconKey": "bed"
+        },
+        {
+          "code": "MENS_WARD",
+          "label": "Men's ward",
+          "iconKey": "bed"
+        },
+        {
+          "code": "WOMENS_WARD",
+          "label": "Women's ward",
+          "iconKey": "bed"
+        }
+      ],
+      "capabilities": [
+        "Maternity",
+        "Laboratory"
+      ],
+      "openingHours": [
+        {
+          "dayOfWeek": 1,
+          "startTime": "00:00",
+          "endTime": "24:00"
+        },
+        {
+          "dayOfWeek": 2,
+          "startTime": "00:00",
+          "endTime": "24:00"
+        },
+        {
+          "dayOfWeek": 3,
+          "startTime": "00:00",
+          "endTime": "24:00"
+        },
+        {
+          "dayOfWeek": 4,
+          "startTime": "00:00",
+          "endTime": "24:00"
+        },
+        {
+          "dayOfWeek": 5,
+          "startTime": "00:00",
+          "endTime": "24:00"
+        },
+        {
+          "dayOfWeek": 6,
+          "startTime": "00:00",
+          "endTime": "24:00"
+        },
+        {
+          "dayOfWeek": 7,
+          "startTime": "00:00",
+          "endTime": "24:00"
+        }
+      ],
+      "updatedAt": "2026-12-26T12:00:00Z"
+    },
+    {
+      "id": "himan_chps",
+      "name": "Himan CHPS",
+      "photoUrl": "assets/images/facilities/himan_chps.jpg",
+      "aboutFullText": "A community health post in Himan, near Prestea. It offers basic care, child health clinics and home visits, and sends serious cases to Prestea Government Hospital.",
+      "level": "CHPS",
+      "region": "Western",
+      "district": "Prestea-Huni Valley",
+      "address": "Himan, near Prestea",
+      "latitude": 5.4536,
+      "longitude": -2.1352,
+      "deskPhone": "0300000061",
+      "whatsappPhone": "233300000062",
+      "emergencyPhone": "0300000063",
+      "nhisAccredited": true,
+      "has24hrEmergency": false,
+      "hasAmbulance": false,
+      "availableBeds": 1,
+      "operationalStatus": "OPEN",
+      "averageRating": 4,
+      "reviewCount": 3,
+      "departments": [
+        {
+          "code": "OPD",
+          "label": "General outpatient",
+          "iconKey": "stethoscope"
+        },
+        {
+          "code": "MATERNITY",
+          "label": "Maternity and childbirth",
+          "iconKey": "maternity"
+        },
+        {
+          "code": "CHILD_HEALTH",
+          "label": "Child health",
+          "iconKey": "child"
+        }
+      ],
+      "capabilities": [
+        "Vaccinations",
+        "Home visits"
+      ],
+      "openingHours": [
+        {
+          "dayOfWeek": 1,
+          "startTime": "08:00",
+          "endTime": "16:00"
+        },
+        {
+          "dayOfWeek": 2,
+          "startTime": "08:00",
+          "endTime": "16:00"
+        },
+        {
+          "dayOfWeek": 3,
+          "startTime": "08:00",
+          "endTime": "16:00"
+        },
+        {
+          "dayOfWeek": 4,
+          "startTime": "08:00",
+          "endTime": "16:00"
+        },
+        {
+          "dayOfWeek": 5,
+          "startTime": "08:00",
+          "endTime": "16:00"
+        }
+      ],
+      "updatedAt": "2026-12-26T12:00:00Z"
+    }
+  ]
+}

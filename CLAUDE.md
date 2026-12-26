@@ -112,4 +112,5 @@ A task is done only when:
 - Never invent package APIs, Firebase limits or citations. If unsure, say so and check pub.dev or the official docs.
 - Do not add dependencies without saying why.
 - Explain non-obvious code briefly so a team member can defend it in the viva.
+- **Never commit without approval.** Leave every change uncommitted, docs and small fixes included. Say what changed in each file, then wait for the user to review it and approve the commit. Approval covers only the changes shown: if they change afterwards, ask again. Check the current branch right before committing.
 - Git: commit locally only. Never push; the user pushes to GitHub. After every commit, give the exact push command for the current branch, for example `git push -u origin <branch>`.
