@@ -1,0 +1,67 @@
+{
+  "knust_hospital": [
+    { "id": "outpatient_clinic", "department": "OPD", "serviceName": "Outpatient clinic", "days": [1, 2, 3, 4, 5], "startTime": "08:00", "endTime": "17:00", "nhisCovered": true, "estimatedCostGhs": 20, "operationalStatus": "OPEN" },
+    { "id": "work_school_medical", "department": "OPD", "serviceName": "Medical examination for work or school", "days": [2, 4], "startTime": "09:00", "endTime": "13:00", "nhisCovered": false, "estimatedCostGhs": 150, "operationalStatus": "OPEN" },
+    { "id": "emergency_care", "department": "EMERGENCY", "serviceName": "Emergency care", "days": [1, 2, 3, 4, 5, 6, 7], "startTime": "00:00", "endTime": "24:00", "nhisCovered": true, "estimatedCostGhs": 120, "operationalStatus": "OPEN" },
+    { "id": "childbirth_care", "department": "MATERNITY", "serviceName": "Labour and childbirth", "days": [1, 2, 3, 4, 5, 6, 7], "startTime": "00:00", "endTime": "24:00", "nhisCovered": true, "estimatedCostGhs": 400, "operationalStatus": "OPEN" },
+    { "id": "pregnancy_clinic", "department": "MATERNITY", "serviceName": "Pregnancy check-ups", "days": [1, 3, 5], "startTime": "08:00", "endTime": "14:00", "nhisCovered": true, "estimatedCostGhs": 40, "operationalStatus": "OPEN" },
+    { "id": "children_clinic", "department": "CHILD_HEALTH", "serviceName": "Children's clinic", "days": [1, 2, 3, 4, 5], "startTime": "08:00", "endTime": "14:00", "nhisCovered": true, "estimatedCostGhs": 20, "operationalStatus": "LIMITED" },
+    { "id": "eye_test", "department": "EYE", "serviceName": "Eye test", "days": [1, 2, 3, 4, 5], "startTime": "09:00", "endTime": "15:00", "nhisCovered": true, "estimatedCostGhs": 50, "operationalStatus": "OPEN" },
+    { "id": "glasses", "department": "EYE", "serviceName": "Glasses", "days": [2, 3, 4], "startTime": "09:00", "endTime": "15:00", "nhisCovered": false, "estimatedCostGhs": 350, "operationalStatus": "OPEN" },
+    { "id": "breast_cervical_cancer_clinic", "department": "CANCER", "serviceName": "Breast and cervical cancer clinic", "days": [2, 4], "startTime": "09:00", "endTime": "14:00", "nhisCovered": true, "estimatedCostGhs": 200, "operationalStatus": "OPEN" },
+    { "id": "dental_clinic", "department": "DENTAL", "serviceName": "Tooth removal and simple fillings", "days": [1, 2, 3, 4, 5], "startTime": "08:30", "endTime": "15:00", "nhisCovered": true, "estimatedCostGhs": 80, "operationalStatus": "OPEN" },
+    { "id": "dentures", "department": "DENTAL", "serviceName": "False teeth (dentures)", "days": [3], "startTime": "09:00", "endTime": "13:00", "nhisCovered": false, "estimatedCostGhs": 600, "operationalStatus": "OPEN" },
+    { "id": "pharmacy", "department": "PHARMACY", "serviceName": "Medicines on the NHIS list", "days": [1, 2, 3, 4, 5, 6, 7], "startTime": "00:00", "endTime": "24:00", "nhisCovered": true, "estimatedCostGhs": 40, "operationalStatus": "OPEN" },
+    { "id": "laboratory_tests", "department": "LAB", "serviceName": "Blood and urine tests", "days": [1, 2, 3, 4, 5, 6], "startTime": "07:30", "endTime": "18:00", "nhisCovered": true, "estimatedCostGhs": 60, "operationalStatus": "OPEN" },
+    { "id": "planned_operations", "department": "THEATRE", "serviceName": "Planned operations", "days": [1, 3, 5], "startTime": "08:00", "endTime": "16:00", "nhisCovered": true, "estimatedCostGhs": 1500, "operationalStatus": "OPEN" },
+    { "id": "newborn_care", "department": "NICU", "serviceName": "Care for sick and early babies", "days": [1, 2, 3, 4, 5, 6, 7], "startTime": "00:00", "endTime": "24:00", "nhisCovered": true, "estimatedCostGhs": 500, "operationalStatus": "LIMITED" },
+    { "id": "childrens_ward", "department": "CHILDRENS_WARD", "serviceName": "Overnight care for children", "days": [1, 2, 3, 4, 5, 6, 7], "startTime": "00:00", "endTime": "24:00", "nhisCovered": true, "estimatedCostGhs": 150, "operationalStatus": "OPEN" },
+    { "id": "mens_ward", "department": "MENS_WARD", "serviceName": "Overnight care for men", "days": [1, 2, 3, 4, 5, 6, 7], "startTime": "00:00", "endTime": "24:00", "nhisCovered": true, "estimatedCostGhs": 150, "operationalStatus": "OPEN" },
+    { "id": "womens_ward", "department": "WOMENS_WARD", "serviceName": "Overnight care for women", "days": [1, 2, 3, 4, 5, 6, 7], "startTime": "00:00", "endTime": "24:00", "nhisCovered": true, "estimatedCostGhs": 150, "operationalStatus": "OPEN" }
+  ],
+  "ayeduase_chps": [
+    { "id": "outpatient_clinic", "department": "OPD", "serviceName": "Clinic for common illnesses", "days": [1, 2, 3, 4, 5], "startTime": "08:00", "endTime": "16:00", "nhisCovered": true, "estimatedCostGhs": 10, "operationalStatus": "OPEN" },
+    { "id": "pregnancy_clinic", "department": "MATERNITY", "serviceName": "Pregnancy check-ups", "days": [2, 4], "startTime": "08:00", "endTime": "13:00", "nhisCovered": true, "estimatedCostGhs": 20, "operationalStatus": "LIMITED" },
+    { "id": "children_clinic", "department": "CHILD_HEALTH", "serviceName": "Children's clinic", "days": [1, 3, 5], "startTime": "08:00", "endTime": "14:00", "nhisCovered": true, "estimatedCostGhs": 10, "operationalStatus": "OPEN" }
+  ],
+  "emena_community_hospital": [
+    { "id": "outpatient_clinic", "department": "OPD", "serviceName": "Outpatient clinic", "days": [1, 2, 3, 4, 5, 6], "startTime": "08:00", "endTime": "16:00", "nhisCovered": true, "estimatedCostGhs": 20, "operationalStatus": "OPEN" },
+    { "id": "work_school_medical", "department": "OPD", "serviceName": "Medical examination for work or school", "days": [3], "startTime": "09:00", "endTime": "12:00", "nhisCovered": false, "estimatedCostGhs": 120, "operationalStatus": "OPEN" },
+    { "id": "emergency_care", "department": "EMERGENCY", "serviceName": "Emergency care", "days": [1, 2, 3, 4, 5, 6, 7], "startTime": "00:00", "endTime": "24:00", "nhisCovered": true, "estimatedCostGhs": 100, "operationalStatus": "OPEN" },
+    { "id": "children_clinic", "department": "CHILD_HEALTH", "serviceName": "Children's clinic", "days": [1, 2, 4, 5], "startTime": "08:00", "endTime": "14:00", "nhisCovered": true, "estimatedCostGhs": 20, "operationalStatus": "OPEN" },
+    { "id": "dental_clinic", "department": "DENTAL", "serviceName": "Tooth removal and simple fillings", "days": [1, 3, 5], "startTime": "09:00", "endTime": "14:00", "nhisCovered": true, "estimatedCostGhs": 70, "operationalStatus": "OPEN" },
+    { "id": "pharmacy", "department": "PHARMACY", "serviceName": "Prescribed medicines", "days": [1, 2, 3, 4, 5, 6, 7], "startTime": "08:00", "endTime": "20:00", "nhisCovered": true, "estimatedCostGhs": 35, "operationalStatus": "OPEN" },
+    { "id": "laboratory_tests", "department": "LAB", "serviceName": "Blood and urine tests", "days": [1, 2, 3, 4, 5], "startTime": "08:00", "endTime": "16:00", "nhisCovered": true, "estimatedCostGhs": 50, "operationalStatus": "LIMITED" }
+  ],
+  "effia_nkwanta_regional_hospital": [
+    { "id": "outpatient_clinic", "department": "OPD", "serviceName": "Outpatient clinic", "days": [1, 2, 3, 4, 5], "startTime": "08:00", "endTime": "17:00", "nhisCovered": true, "estimatedCostGhs": 25, "operationalStatus": "OPEN" },
+    { "id": "driving_visa_medical", "department": "OPD", "serviceName": "Medical examination for a visa or driving licence", "days": [2], "startTime": "09:00", "endTime": "13:00", "nhisCovered": false, "estimatedCostGhs": 180, "operationalStatus": "OPEN" },
+    { "id": "emergency_care", "department": "EMERGENCY", "serviceName": "Emergency care", "days": [1, 2, 3, 4, 5, 6, 7], "startTime": "00:00", "endTime": "24:00", "nhisCovered": true, "estimatedCostGhs": 120, "operationalStatus": "OPEN" },
+    { "id": "childbirth_care", "department": "MATERNITY", "serviceName": "Labour and childbirth", "days": [1, 2, 3, 4, 5, 6, 7], "startTime": "00:00", "endTime": "24:00", "nhisCovered": true, "estimatedCostGhs": 400, "operationalStatus": "OPEN" },
+    { "id": "children_clinic", "department": "CHILD_HEALTH", "serviceName": "Children's clinic", "days": [1, 2, 3, 4, 5], "startTime": "08:00", "endTime": "15:00", "nhisCovered": true, "estimatedCostGhs": 25, "operationalStatus": "OPEN" },
+    { "id": "eye_test", "department": "EYE", "serviceName": "Eye test", "days": [1, 3, 5], "startTime": "09:00", "endTime": "14:00", "nhisCovered": true, "estimatedCostGhs": 50, "operationalStatus": "LIMITED" },
+    { "id": "pharmacy", "department": "PHARMACY", "serviceName": "Medicines on the NHIS list", "days": [1, 2, 3, 4, 5, 6, 7], "startTime": "00:00", "endTime": "24:00", "nhisCovered": true, "estimatedCostGhs": 40, "operationalStatus": "OPEN" },
+    { "id": "laboratory_tests", "department": "LAB", "serviceName": "Blood and urine tests", "days": [1, 2, 3, 4, 5, 6], "startTime": "07:30", "endTime": "18:00", "nhisCovered": true, "estimatedCostGhs": 60, "operationalStatus": "OPEN" },
+    { "id": "planned_operations", "department": "THEATRE", "serviceName": "Planned operations", "days": [2, 4], "startTime": "08:00", "endTime": "16:00", "nhisCovered": true, "estimatedCostGhs": 1400, "operationalStatus": "OPEN" },
+    { "id": "newborn_care", "department": "NICU", "serviceName": "Care for sick and early babies", "days": [1, 2, 3, 4, 5, 6, 7], "startTime": "00:00", "endTime": "24:00", "nhisCovered": true, "estimatedCostGhs": 500, "operationalStatus": "OPEN" },
+    { "id": "childrens_ward", "department": "CHILDRENS_WARD", "serviceName": "Overnight care for children", "days": [1, 2, 3, 4, 5, 6, 7], "startTime": "00:00", "endTime": "24:00", "nhisCovered": true, "estimatedCostGhs": 140, "operationalStatus": "OPEN" },
+    { "id": "mens_ward", "department": "MENS_WARD", "serviceName": "Overnight care for men", "days": [1, 2, 3, 4, 5, 6, 7], "startTime": "00:00", "endTime": "24:00", "nhisCovered": true, "estimatedCostGhs": 140, "operationalStatus": "OPEN" },
+    { "id": "womens_ward", "department": "WOMENS_WARD", "serviceName": "Overnight care for women", "days": [1, 2, 3, 4, 5, 6, 7], "startTime": "00:00", "endTime": "24:00", "nhisCovered": true, "estimatedCostGhs": 140, "operationalStatus": "OPEN" }
+  ],
+  "prestea_government_hospital": [
+    { "id": "outpatient_clinic", "department": "OPD", "serviceName": "Outpatient clinic", "days": [1, 2, 3, 4, 5], "startTime": "08:00", "endTime": "16:00", "nhisCovered": true, "estimatedCostGhs": 15, "operationalStatus": "OPEN" },
+    { "id": "emergency_care", "department": "EMERGENCY", "serviceName": "Emergency care", "days": [1, 2, 3, 4, 5, 6, 7], "startTime": "00:00", "endTime": "24:00", "nhisCovered": true, "estimatedCostGhs": 90, "operationalStatus": "OPEN" },
+    { "id": "childbirth_care", "department": "MATERNITY", "serviceName": "Labour and childbirth", "days": [1, 2, 3, 4, 5, 6, 7], "startTime": "00:00", "endTime": "24:00", "nhisCovered": true, "estimatedCostGhs": 300, "operationalStatus": "OPEN" },
+    { "id": "children_clinic", "department": "CHILD_HEALTH", "serviceName": "Children's clinic", "days": [1, 3, 5], "startTime": "08:00", "endTime": "14:00", "nhisCovered": true, "estimatedCostGhs": 15, "operationalStatus": "OPEN" },
+    { "id": "pharmacy", "department": "PHARMACY", "serviceName": "Medicines on the NHIS list", "days": [1, 2, 3, 4, 5, 6], "startTime": "08:00", "endTime": "18:00", "nhisCovered": true, "estimatedCostGhs": 30, "operationalStatus": "LIMITED" },
+    { "id": "laboratory_tests", "department": "LAB", "serviceName": "Blood and urine tests", "days": [1, 2, 3, 4, 5], "startTime": "08:00", "endTime": "16:00", "nhisCovered": true, "estimatedCostGhs": 45, "operationalStatus": "EQUIPMENT_DOWN" },
+    { "id": "childrens_ward", "department": "CHILDRENS_WARD", "serviceName": "Overnight care for children", "days": [1, 2, 3, 4, 5, 6, 7], "startTime": "00:00", "endTime": "24:00", "nhisCovered": true, "estimatedCostGhs": 100, "operationalStatus": "OPEN" },
+    { "id": "mens_ward", "department": "MENS_WARD", "serviceName": "Overnight care for men", "days": [1, 2, 3, 4, 5, 6, 7], "startTime": "00:00", "endTime": "24:00", "nhisCovered": true, "estimatedCostGhs": 100, "operationalStatus": "OPEN" },
+    { "id": "womens_ward", "department": "WOMENS_WARD", "serviceName": "Overnight care for women", "days": [1, 2, 3, 4, 5, 6, 7], "startTime": "00:00", "endTime": "24:00", "nhisCovered": true, "estimatedCostGhs": 100, "operationalStatus": "OPEN" }
+  ],
+  "himan_chps": [
+    { "id": "outpatient_clinic", "department": "OPD", "serviceName": "Clinic for common illnesses", "days": [1, 2, 3, 4, 5], "startTime": "08:00", "endTime": "16:00", "nhisCovered": true, "estimatedCostGhs": 10, "operationalStatus": "OPEN" },
+    { "id": "pregnancy_clinic", "department": "MATERNITY", "serviceName": "Pregnancy check-ups", "days": [1, 3], "startTime": "08:00", "endTime": "13:00", "nhisCovered": true, "estimatedCostGhs": 20, "operationalStatus": "OPEN" },
+    { "id": "children_clinic", "department": "CHILD_HEALTH", "serviceName": "Children's clinic", "days": [2, 4], "startTime": "08:00", "endTime": "14:00", "nhisCovered": true, "estimatedCostGhs": 10, "operationalStatus": "OPEN" }
+  ]
+}

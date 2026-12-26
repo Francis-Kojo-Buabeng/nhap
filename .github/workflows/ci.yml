@@ -46,7 +46,7 @@ jobs:
         run: flutter test
 
   rules-tests:
-    name: Security rules
+    name: Security rules and seed script
     runs-on: ubuntu-latest
     timeout-minutes: 10
     defaults:
@@ -62,7 +62,9 @@ jobs:
         with:
           node-version: "22"
           cache: npm
-          cache-dependency-path: firebase/emulator_tests/package-lock.json
+          cache-dependency-path: |
+            firebase/emulator_tests/package-lock.json
+            tools/seed/package-lock.json
 
       # The Firestore emulator is a Java program.
       - name: Set up Java
@@ -73,6 +75,10 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      # The tests import the seed script, which has its own packages.
+      - name: Install seed script dependencies
+        run: npm --prefix ../../tools/seed ci
 
       - name: Test
         run: npm test

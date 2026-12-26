@@ -102,8 +102,8 @@ A task is done only when:
 - Analyze: `flutter analyze`
 - Tests: `flutter test`
 - Emulators: `npm --prefix firebase/emulator_tests run emulators`
-- Rules tests: `npm --prefix firebase/emulator_tests test` (first time: `npm --prefix firebase/emulator_tests ci`)
-- Seed (emulator): run the admin script in `tools/seed/` against the emulator, never against production by default.
+- Rules and seed tests: `npm --prefix firebase/emulator_tests test` (first time: `npm --prefix firebase/emulator_tests ci` and `npm --prefix tools/seed ci`)
+- Seed (emulator): start the emulators, then `npm --prefix tools/seed run seed`. More, including how to remove a test user: `tools/seed/README.md`.
 
 ## Working style for the assistant
 

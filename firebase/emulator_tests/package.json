@@ -1,13 +1,13 @@
 {
   "name": "nhap-rules-tests",
   "private": true,
-  "description": "Firestore security rules tests. Runs against the local emulator only.",
+  "description": "Security rules and seed script tests. They run against the local emulators only.",
   "type": "module",
   "engines": {
     "node": ">=22"
   },
   "scripts": {
-    "test": "firebase emulators:exec --only firestore \"node --test rules.test.js\"",
+    "test": "firebase emulators:exec --only firestore,auth \"node --test --test-concurrency=1 rules.test.js seed.test.js\"",
     "emulators": "firebase emulators:start --only firestore,auth"
   },
   "devDependencies": {
