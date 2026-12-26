@@ -84,7 +84,7 @@ original NHAP app, all 3 developers must enforce these 10 engineering rules:
      custom vector/photo banners for each department section.
 6. Zero Medical Jargon or Typos (Plain-English Dictionary):
    - Never display raw medical abbreviations alone (e.g., use "ENT — Ear, Nose &
-     Throat Care", "OPD — General Outpatient Clinic", "Obstetrics — Maternity &
+     Throat Care", "OPD — General outpatient", "Obstetrics — Maternity &
      Childbirth") and spell-check all seed data.
 7. Wired Physician Info Actions:
    - Every physician card and info icon must open a full Doctor Profile Bottom
@@ -295,7 +295,8 @@ C. UNIFIED HOSPITAL DETAIL PAGE (REPLACING NHAP'S 3-CARD HUB + SUB-MENUS):
    - operationalStatus: string ("OPEN" | "LIMITED" | "EQUIPMENT_DOWN" | "CLOSED")
    - averageRating: double
    - reviewCount: int
-   - departments: array<map> (e.g., [{"code": "OPD", "label": "General Outpatient Clinic", "iconKey": "stethoscope"}])
+   - departments: array<map> (e.g., [{"code": "OPD", "label": "General outpatient", "iconKey": "stethoscope"}])
+     // Every department name comes from the shared list, assets/data/departments.json.
    - capabilities: array<string> (plain-English extras, e.g., ["Trauma", "Laboratory"];
                    do not repeat has24hrEmergency or hasAmbulance)
    - openingHours: array<map> (e.g., [{"dayOfWeek": 1, "startTime": "08:00", "endTime": "16:00"}])
@@ -304,7 +305,7 @@ C. UNIFIED HOSPITAL DETAIL PAGE (REPLACING NHAP'S 3-CARD HUB + SUB-MENUS):
    - updatedAt: timestamp
 
    Subcollection: facilities/{facilityId}/service_schedules/{scheduleId}
-   - departmentName: string (plain-English label, e.g., "Maternity & Childbirth")
+   - departmentName: string (plain-English label, e.g., "Maternity and childbirth")
    - serviceName: string
    - iconKey: string
    - dayOfWeek: int (1 = Monday .. 7 = Sunday)
@@ -397,7 +398,8 @@ C. UNIFIED HOSPITAL DETAIL PAGE (REPLACING NHAP'S 3-CARD HUB + SUB-MENUS):
    - steps: array<map> (e.g., [{"title": "Press", "text": "Press hard on the wound with a clean cloth."}])
    - warningText: string (when to get medical help; shown in the red box)
    - sources: array<map> (e.g., [{"name": "...", "url": "https://..."}])
-   - keywords: array<string> (lower-case words matched by the "Describe the emergency" box)
+   - keywords: array<string> (lower-case words or word stems, e.g., "bleed", matched by the
+                       "Describe the emergency" box)
    - audioAssets: map<string, string> (bundled asset paths, e.g.,
                   {"en": "assets/audio/<packId>_en.mp3",
                    "tw": "assets/audio/<packId>_tw.mp3"})
@@ -426,8 +428,9 @@ C. UNIFIED HOSPITAL DETAIL PAGE (REPLACING NHAP'S 3-CARD HUB + SUB-MENUS):
    The app ships the same data in assets/data/ and uses it when this document is
    missing or cannot be read.
 
-Bundled data (assets/data/): facilities.json, knowledge_packs.json and
-emergency_numbers.json. The admin seed script reads the same files, so the app
+Bundled data (assets/data/): departments.json (the one shared department list),
+facilities.json, knowledge_packs.json and emergency_numbers.json. Each facility
+and guide also has an "id", which becomes its Firestore document ID. The admin seed script reads the same files, so the app
 and Firestore start from one source.
 
 Rules the app must follow when it writes (enforced by firebase/firestore.rules):
@@ -495,7 +498,7 @@ Clean Folder Structure (lib/):
         └── profile/      (Patient profile, Edit Profile w/ Cancel, offline packs)
 
 Outside lib/:
-  assets/data/     bundled facilities, guides and emergency numbers
+  assets/data/     bundled departments, facilities, guides and emergency numbers
   tools/seed/      admin seed script (Firebase Admin SDK, team laptop only)
   firebase/        rules, indexes and emulator tests
 

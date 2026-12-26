@@ -1,0 +1,25 @@
+{
+  "numbers": [
+    {
+      "code": "AMBULANCE",
+      "label": "Ambulance",
+      "number": "193"
+    },
+    {
+      "code": "ALL_SERVICES",
+      "label": "All services",
+      "number": "112"
+    },
+    {
+      "code": "POLICE",
+      "label": "Police",
+      "number": "191"
+    },
+    {
+      "code": "FIRE",
+      "label": "Fire",
+      "number": "192"
+    }
+  ],
+  "updatedAt": "2026-12-21T00:00:00Z"
+}

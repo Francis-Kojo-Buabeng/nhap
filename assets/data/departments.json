@@ -1,0 +1,74 @@
+{
+  "departments": [
+    {
+      "code": "OPD",
+      "label": "General outpatient",
+      "iconKey": "stethoscope"
+    },
+    {
+      "code": "EMERGENCY",
+      "label": "Emergency",
+      "iconKey": "emergency"
+    },
+    {
+      "code": "MATERNITY",
+      "label": "Maternity and childbirth",
+      "iconKey": "maternity"
+    },
+    {
+      "code": "CHILD_HEALTH",
+      "label": "Child health",
+      "iconKey": "child"
+    },
+    {
+      "code": "EYE",
+      "label": "Eye care",
+      "iconKey": "eye"
+    },
+    {
+      "code": "CANCER",
+      "label": "Cancer care",
+      "iconKey": "ribbon"
+    },
+    {
+      "code": "DENTAL",
+      "label": "Dental care",
+      "iconKey": "tooth"
+    },
+    {
+      "code": "PHARMACY",
+      "label": "Pharmacy",
+      "iconKey": "pill"
+    },
+    {
+      "code": "LAB",
+      "label": "Laboratory",
+      "iconKey": "flask"
+    },
+    {
+      "code": "THEATRE",
+      "label": "Operating theatre",
+      "iconKey": "surgery"
+    },
+    {
+      "code": "NICU",
+      "label": "Newborn intensive care",
+      "iconKey": "incubator"
+    },
+    {
+      "code": "CHILDRENS_WARD",
+      "label": "Children's ward",
+      "iconKey": "bed"
+    },
+    {
+      "code": "MENS_WARD",
+      "label": "Men's ward",
+      "iconKey": "bed"
+    },
+    {
+      "code": "WOMENS_WARD",
+      "label": "Women's ward",
+      "iconKey": "bed"
+    }
+  ]
+}

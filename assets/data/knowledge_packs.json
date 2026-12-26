@@ -1,0 +1,202 @@
+{
+  "knowledgePacks": [
+    {
+      "id": "heavy_bleeding",
+      "kind": "EMERGENCY",
+      "sortOrder": 1,
+      "category": "Injuries",
+      "title": "Heavy bleeding",
+      "summary": "Press and call",
+      "steps": [
+        {
+          "title": "Call",
+          "text": "Call 193 if the bleeding is heavy or will not stop."
+        },
+        {
+          "title": "Press",
+          "text": "Press hard on the wound with a clean cloth."
+        },
+        {
+          "title": "Hold",
+          "text": "Keep pressing. Add more cloth on top; do not lift the first one."
+        },
+        {
+          "title": "Rest",
+          "text": "Lay the person down and keep them warm."
+        }
+      ],
+      "warningText": "Get medical help if blood spurts, soaks through cloth, or the person feels faint.",
+      "sources": [],
+      "keywords": [
+        "bleed",
+        "blood",
+        "cut"
+      ],
+      "audioAssets": {},
+      "updatedAt": "2026-12-21T00:00:00Z"
+    },
+    {
+      "id": "snake_bite_or_poisoning",
+      "kind": "EMERGENCY",
+      "sortOrder": 6,
+      "category": "Bites & Poisoning",
+      "title": "Snake bite or poisoning",
+      "summary": "What not to do",
+      "steps": [
+        {
+          "title": "Call",
+          "text": "Call 193 and go to a hospital at once."
+        },
+        {
+          "title": "Still",
+          "text": "Keep the person calm and still. Remove rings and tight items."
+        },
+        {
+          "title": "Do not",
+          "text": "Do not cut, suck or tie the bite tightly."
+        },
+        {
+          "title": "Poison",
+          "text": "If something was swallowed, do not make them vomit. Take the container."
+        }
+      ],
+      "warningText": "Get medical help for every snake bite or poisoning.",
+      "sources": [],
+      "keywords": [
+        "bite",
+        "snake",
+        "poison",
+        "swallow"
+      ],
+      "audioAssets": {},
+      "updatedAt": "2026-12-21T00:00:00Z"
+    },
+    {
+      "id": "labour_has_started",
+      "kind": "EMERGENCY",
+      "sortOrder": 7,
+      "category": "Maternal & Child",
+      "title": "Labour has started",
+      "summary": "Get to a facility",
+      "steps": [
+        {
+          "title": "Call",
+          "text": "Call 193 or arrange transport to a facility now."
+        },
+        {
+          "title": "Position",
+          "text": "Let her rest on her left side."
+        },
+        {
+          "title": "Wait",
+          "text": "Do not pull the baby or press on her belly."
+        }
+      ],
+      "warningText": "Get medical help if there is bleeding, a fit, or the baby is coming. Call 193 at once.",
+      "sources": [],
+      "keywords": [
+        "labour",
+        "labor",
+        "birth",
+        "pregnan"
+      ],
+      "audioAssets": {},
+      "updatedAt": "2026-12-21T00:00:00Z"
+    },
+    {
+      "id": "child_with_fever",
+      "kind": "EMERGENCY",
+      "sortOrder": 8,
+      "category": "Maternal & Child",
+      "title": "Child with fever",
+      "summary": "Danger signs",
+      "steps": [
+        {
+          "title": "Drink",
+          "text": "Offer breast milk or other fluids often."
+        },
+        {
+          "title": "Cool",
+          "text": "Dress the child lightly."
+        },
+        {
+          "title": "Go",
+          "text": "Take the child to a health facility to be checked."
+        }
+      ],
+      "warningText": "Get medical help if the child has a fit, cannot drink, is very sleepy, has a stiff neck or is under 3 months old.",
+      "sources": [],
+      "keywords": [
+        "fever",
+        "hot"
+      ],
+      "audioAssets": {},
+      "updatedAt": "2026-12-21T00:00:00Z"
+    },
+    {
+      "id": "high_blood_pressure",
+      "kind": "INFORMATION",
+      "sortOrder": 1,
+      "category": "Health Conditions",
+      "title": "High blood pressure",
+      "summary": "Warning signs",
+      "steps": [
+        {
+          "title": "Sit",
+          "text": "Sit down and rest quietly."
+        },
+        {
+          "title": "Medicine",
+          "text": "Take blood pressure medicine only as your clinician prescribed it."
+        },
+        {
+          "title": "Check",
+          "text": "Have your blood pressure measured at a health facility."
+        }
+      ],
+      "warningText": "Get medical help if there is chest pain, a severe headache, weakness on one side or confusion. Call 193.",
+      "sources": [],
+      "keywords": [
+        "blood pressure",
+        "hypertension"
+      ],
+      "audioAssets": {},
+      "updatedAt": "2026-12-21T00:00:00Z"
+    },
+    {
+      "id": "sprains_and_strains",
+      "kind": "INFORMATION",
+      "sortOrder": 2,
+      "category": "Injuries",
+      "title": "Sprains and strains",
+      "summary": "Rest, cool, wrap, raise",
+      "steps": [
+        {
+          "title": "Rest",
+          "text": "Stop using the joint. Do not walk on a painful ankle."
+        },
+        {
+          "title": "Cool",
+          "text": "Hold a cloth with ice or cold water on it for 15 to 20 minutes."
+        },
+        {
+          "title": "Wrap",
+          "text": "Bandage firmly, but not so tight that toes or fingers go numb."
+        },
+        {
+          "title": "Raise",
+          "text": "Keep the injured part higher than the chest when you can."
+        }
+      ],
+      "warningText": "Get medical help if you cannot put weight on it, it looks bent, or it feels numb.",
+      "sources": [],
+      "keywords": [
+        "sprain",
+        "ankle",
+        "twist"
+      ],
+      "audioAssets": {},
+      "updatedAt": "2026-12-21T00:00:00Z"
+    }
+  ]
+}
