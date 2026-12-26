@@ -24,6 +24,17 @@ dart run custom_lint
 flutter test
 ```
 
+### Security rules
+
+You need Node 22 or newer and Java 21 or newer. The tests use a local emulator and never touch a real Firebase project. The first run downloads the emulator.
+
+```
+npm --prefix firebase/emulator_tests ci
+npm --prefix firebase/emulator_tests test
+```
+
+To start the Firestore and Auth emulators for the app, run `npm --prefix firebase/emulator_tests run emulators`.
+
 ## How the code is organised
 
 | Folder | Holds | May depend on |
@@ -32,6 +43,7 @@ flutter test
 | `lib/data/` (not built yet) | Firestore and bundled-data implementations | `domain` |
 | `lib/features/` | Screens and widgets | `domain`, `core` |
 | `lib/core/` | Theme, router, shared helpers | Flutter; the router also imports screens |
+| `firebase/` | Security rules, indexes and their tests | Not part of the app |
 
 Screens never call Firebase directly. `test/architecture_test.dart` fails if `domain` or `features` break these rules.
 

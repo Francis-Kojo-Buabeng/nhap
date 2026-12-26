@@ -38,5 +38,6 @@ The app reaches data through repositories, so most of this changes the `data` la
 - [ ] The release build has its own signing key. It uses the debug key today.
 - [ ] Firebase App Check, crash reporting, backups and usage alerts are on.
 - [ ] Someone independent has reviewed the security rules.
+- [ ] A blocked patient cannot delete a chat and start it again unblocked. The rules allow this today, because patients must be able to delete their data. On Blaze, let only a Cloud Function delete chats, or keep the block in a separate record.
 - [ ] The app is tested on low-cost phones, on weak networks, and by people outside the university.
 - [ ] A named person responds when something breaks.

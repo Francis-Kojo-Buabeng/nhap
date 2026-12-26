@@ -1,0 +1,263 @@
+rules_version = '2';
+
+// Data model: docs/source/architecture_and_schema.txt, section 5. It lists every
+// field, and the size limits used below. Change both files together.
+//
+// Anything not allowed here is denied. The admin seed script uses the Admin SDK,
+// which skips these rules, so there is no admin access in this file.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ----- Who is asking -----
+
+    // Guests count as signed in: they use Firebase anonymous sign-in.
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    // Has a real account. After a guest links an account, the app must refresh
+    // the ID token, or this still sees "anonymous".
+    function isRegistered() {
+      return isSignedIn()
+        && request.auth.token.firebase.sign_in_provider != 'anonymous';
+    }
+
+    // ----- Checking values -----
+
+    // Every required field is present, and there is nothing unexpected.
+    function hasFields(data, required, optional) {
+      return data.keys().hasAll(required)
+        && data.keys().hasOnly(required.concat(optional));
+    }
+
+    function isText(value, min, max) {
+      return value is string && value.size() >= min && value.size() <= max;
+    }
+
+    // For fields that may be left out. When present they must be valid.
+    function isOptionalText(data, field, max) {
+      return !(field in data) || isText(data[field], 1, max);
+    }
+
+    function changesOnly(fields) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(fields);
+    }
+
+    // ----- users: the patient's own profile. Guests have none. -----
+
+    function isValidUser(data) {
+      return hasFields(data,
+          ['fullName', 'email', 'preferredLanguage', 'createdAt'],
+          ['phoneNumber', 'nhisNumber', 'fcmToken'])
+        && isText(data.fullName, 1, 100)
+        && isText(data.email, 3, 254)
+        && data.email.matches('[^@ ]+@[^@ ]+')
+        // All planned languages, so adding one needs no change here.
+        && data.preferredLanguage in ['en', 'tw', 'ga', 'ee', 'dag', 'ha']
+        && isOptionalText(data, 'phoneNumber', 20)
+        && isOptionalText(data, 'nhisNumber', 30)
+        && isOptionalText(data, 'fcmToken', 4096);
+    }
+
+    match /users/{uid} {
+      allow read, delete: if isOwner(uid);
+      allow create: if isOwner(uid)
+        && isRegistered()
+        && isValidUser(request.resource.data)
+        && request.resource.data.createdAt == request.time;
+      allow update: if isOwner(uid)
+        && isRegistered()
+        && isValidUser(request.resource.data)
+        && request.resource.data.createdAt == resource.data.createdAt;
+    }
+
+    // ----- Public information: read-only -----
+    // Sign-in (guests included) is needed, so strangers cannot use up the daily
+    // quota. The app has bundled copies for when sign-in has not worked yet.
+
+    match /facilities/{facilityId} {
+      allow read: if isSignedIn();
+
+      match /service_schedules/{scheduleId} {
+        allow read: if isSignedIn();
+      }
+
+      // The review ID is the patient's uid, so each patient has one per facility.
+      match /reviews/{reviewId} {
+        function isValidReview(data) {
+          return hasFields(data,
+              ['patientUid', 'patientName', 'rating', 'comment', 'createdAt'], [])
+            && data.patientUid == reviewId
+            && isText(data.patientName, 1, 100)
+            && data.rating is int
+            && data.rating >= 1
+            && data.rating <= 5
+            && isText(data.comment, 0, 1000)
+            && data.createdAt == request.time;
+        }
+
+        allow read: if isSignedIn();
+        allow create, update: if isOwner(reviewId)
+          && isRegistered()
+          && isValidReview(request.resource.data);
+        allow delete: if isOwner(reviewId);
+      }
+    }
+
+    match /clinicians/{clinicianId} {
+      allow read: if isSignedIn();
+
+      match /shifts/{monthKey} {
+        allow read: if isSignedIn();
+      }
+    }
+
+    match /knowledge_packs/{packId} {
+      allow read: if isSignedIn();
+    }
+
+    match /app_config/{docId} {
+      allow read: if isSignedIn();
+    }
+
+    // ----- appointments: a request the patient can only cancel -----
+
+    function isValidNewAppointment(data) {
+      return hasFields(data,
+          ['bookingReference', 'patientUid', 'facilityId', 'facilityName',
+           'departmentName', 'appointmentDate', 'timeSlot', 'nhisCovered',
+           'estimatedCostGhs', 'status', 'createdAt'],
+          ['clinicianId', 'clinicianName', 'reason'])
+        && data.patientUid == request.auth.uid
+        && data.status == 'PENDING'
+        && isText(data.bookingReference, 1, 30)
+        && isText(data.facilityId, 1, 128)
+        && isText(data.facilityName, 1, 200)
+        && isText(data.departmentName, 1, 200)
+        && data.appointmentDate is string
+        && data.appointmentDate.matches('[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])')
+        && isText(data.timeSlot, 1, 40)
+        && data.nhisCovered is bool
+        && data.estimatedCostGhs is number
+        && data.estimatedCostGhs >= 0
+        && data.estimatedCostGhs <= 1000000
+        && isOptionalText(data, 'clinicianId', 128)
+        && isOptionalText(data, 'clinicianName', 200)
+        && isOptionalText(data, 'reason', 1000)
+        && data.createdAt == request.time;
+    }
+
+    match /appointments/{appointmentId} {
+      allow read, delete: if isOwner(resource.data.patientUid);
+      allow create: if isRegistered()
+        && isValidNewAppointment(request.resource.data);
+      // Only the status can change, so the other fields stay valid.
+      allow update: if isOwner(resource.data.patientUid)
+        && isRegistered()
+        && changesOnly(['status'])
+        && resource.data.status in ['PENDING', 'CONFIRMED']
+        && request.resource.data.status == 'CANCELLED';
+    }
+
+    // ----- consultation_threads: private chats -----
+
+    // The thread ID is {patientUid}_{clinicianId}, so it names the owner. This
+    // works when the thread does not exist yet, and needs no extra read.
+    function ownsThread(threadId) {
+      return isSignedIn() && threadId.split('_')[0] == request.auth.uid;
+    }
+
+    function isValidNewThread(data, threadId) {
+      return hasFields(data,
+          ['patientUid', 'patientName', 'clinicianId', 'clinicianName',
+           'clinicianAvatarUrl', 'facilityId', 'facilityName', 'jitsiRoomName',
+           'isBlockedByClinician', 'lastMessagePreview', 'lastMessageAt'], [])
+        && data.patientUid == request.auth.uid
+        && isText(data.clinicianId, 1, 128)
+        && threadId == request.auth.uid + '_' + data.clinicianId
+        && data.isBlockedByClinician == false
+        && isText(data.patientName, 1, 100)
+        && isText(data.clinicianName, 1, 200)
+        && isText(data.clinicianAvatarUrl, 0, 2000)
+        && isText(data.facilityId, 1, 128)
+        && isText(data.facilityName, 1, 200)
+        // Anyone who knows the room name can try to join, so refuse short ones.
+        && isText(data.jitsiRoomName, 20, 200)
+        && isValidPreview(data);
+    }
+
+    function isValidPreview(data) {
+      return isText(data.lastMessagePreview, 0, 200)
+        && data.lastMessageAt == request.time;
+    }
+
+    function isValidNewMessage(data) {
+      return hasFields(data,
+          ['senderUid', 'senderType', 'msgType', 'bodyText', 'isRead', 'createdAt'],
+          ['voiceNoteData', 'mediaDurationSec'])
+        && data.senderUid == request.auth.uid
+        && data.senderType == 'PATIENT'
+        && data.isRead == false
+        && data.createdAt == request.time
+        && (isWrittenMessage(data) || isVoiceNote(data));
+    }
+
+    function isWrittenMessage(data) {
+      return !data.keys().hasAny(['voiceNoteData', 'mediaDurationSec'])
+        && ((data.msgType == 'TEXT' && isText(data.bodyText, 1, 4000))
+          || (data.msgType == 'VIDEO_CALL_INVITE' && isText(data.bodyText, 0, 4000)));
+    }
+
+    // 700,000 base64 characters is about 525 KB of audio. That stays well under
+    // the 1 MiB that Firestore allows for one document.
+    function isVoiceNote(data) {
+      return data.keys().hasAll(['voiceNoteData', 'mediaDurationSec'])
+        && data.msgType == 'VOICE_NOTE'
+        && data.bodyText == ''
+        && isText(data.voiceNoteData, 1, 700000)
+        && data.mediaDurationSec is int
+        && data.mediaDurationSec >= 1
+        && data.mediaDurationSec <= 300;
+    }
+
+    match /consultation_threads/{threadId} {
+      allow get, delete: if ownsThread(threadId);
+      // A query is checked against its filter, so it must filter by patientUid.
+      allow list: if isOwner(resource.data.patientUid);
+      allow create: if isRegistered()
+        && isValidNewThread(request.resource.data, threadId);
+      allow update: if ownsThread(threadId)
+        && isRegistered()
+        && resource.data.isBlockedByClinician == false
+        && changesOnly(['lastMessagePreview', 'lastMessageAt'])
+        && isValidPreview(request.resource.data);
+
+      match /messages/{messageId} {
+        // getAfter, not get, so the app can create a thread and its first
+        // message in one batch. A missing thread is an error, which denies.
+        function threadIsOpen() {
+          return getAfter(/databases/$(database)/documents/consultation_threads/$(threadId))
+            .data.isBlockedByClinician == false;
+        }
+
+        allow read, delete: if ownsThread(threadId);
+        allow create: if ownsThread(threadId)
+          && isRegistered()
+          && isValidNewMessage(request.resource.data)
+          && threadIsOpen();
+        // No update rule: patients cannot edit messages.
+      }
+    }
+
+    // ----- referrals: read-only, written by the admin seed script -----
+
+    match /referrals/{referralId} {
+      allow read: if isOwner(resource.data.patientUid);
+    }
+  }
+}
