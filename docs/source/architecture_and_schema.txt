@@ -269,6 +269,7 @@ C. UNIFIED HOSPITAL DETAIL PAGE (REPLACING NHAP'S 3-CARD HUB + SUB-MENUS):
    - phoneNumber: string (optional, for clinic callbacks)
    - nhisNumber: string (optional)
    - preferredLanguage: string ("en" | "tw"; selects knowledge_packs audio)
+     // The rules also accept the planned "ga", "ee", "dag" and "ha".
    - fcmToken: string (optional, absent until notifications are allowed)
    - createdAt: timestamp
 
@@ -428,6 +429,23 @@ C. UNIFIED HOSPITAL DETAIL PAGE (REPLACING NHAP'S 3-CARD HUB + SUB-MENUS):
 Bundled data (assets/data/): facilities.json, knowledge_packs.json and
 emergency_numbers.json. The admin seed script reads the same files, so the app
 and Firestore start from one source.
+
+Rules the app must follow when it writes (enforced by firebase/firestore.rules):
+  - createdAt and lastMessageAt must be the server timestamp, never the phone's
+    time. The one exception is editing a profile: leave its createdAt unchanged.
+  - Leave out optional fields that have no value. Do not send null.
+  - Reads need sign-in (a guest counts). Until then the app uses bundled data.
+  - Longest text, in characters: patient names 100; email 254; phone 20;
+    NHIS number 30; other names 200; time slot 40; booking reference 30;
+    visit reason 1000; review comment 1000; lastMessagePreview 200;
+    message bodyText 4000; clinicianAvatarUrl 2000.
+  - Voice notes: voiceNoteData up to 700,000 base64 characters (about 525 KB of
+    audio) and mediaDurationSec 1 to 300. bodyText is empty.
+  - jitsiRoomName: 20 to 200 characters, and hard to guess.
+
+Indexes (firebase/firestore.indexes.json): appointments by patientUid +
+appointmentDate DESC; consultation_threads by patientUid + lastMessageAt DESC;
+referrals by patientUid + createdAt DESC.
 
 Account deletion (needs internet): confirm with the password or Google, then delete messages,
 threads, appointments, reviews and the users document, then the sign-in account.

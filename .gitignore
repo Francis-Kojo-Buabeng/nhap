@@ -46,3 +46,18 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Firebase emulator tests
+node_modules/
+
+# Firebase CLI cache and saved emulator data
+.firebase/
+emulator-data/
+
+# Secrets: never commit these
+.env
+.env.*
+!.env.example
+*-firebase-adminsdk-*.json
+*service-account*.json
+*serviceAccount*.json

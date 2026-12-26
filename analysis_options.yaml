@@ -3,6 +3,9 @@
 include: package:flutter_lints/flutter.yaml
 
 analyzer:
+  # npm packages for the rules tests include Dart templates that are not ours.
+  exclude:
+    - firebase/emulator_tests/node_modules/**
   # Shows the Riverpod lints in the editor. `flutter analyze` does not run them,
   # so CI also runs `dart run custom_lint`.
   plugins:

@@ -101,8 +101,8 @@ A task is done only when:
 
 - Analyze: `flutter analyze`
 - Tests: `flutter test`
-- Emulators: `firebase emulators:start --only firestore,auth`
-- Rules tests: `firebase emulators:exec --only firestore "<test command>"`
+- Emulators: `npm --prefix firebase/emulator_tests run emulators`
+- Rules tests: `npm --prefix firebase/emulator_tests test` (first time: `npm --prefix firebase/emulator_tests ci`)
 - Seed (emulator): run the admin script in `tools/seed/` against the emulator, never against production by default.
 
 ## Working style for the assistant
