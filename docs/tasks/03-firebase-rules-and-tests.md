@@ -1,6 +1,6 @@
 ---
 title: "Task 3: Firebase, rules v1 and emulator tests"
-status: in-progress
+status: done
 owner: D1
 weeks: 4
 ---
