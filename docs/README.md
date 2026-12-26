@@ -10,7 +10,7 @@
 | `BUILD_PLAN.md` | Index of the ordered build tasks, with owners and weeks. |
 | `tasks/` | One file per task: status, what to read, prompt and definition of done. `tasks/CONTEXT.md` says how to run one. |
 | `DEPLOYMENT.md` | What must change before real patients use the app, including the move to the paid Firebase plan. |
-| `CONTENT_GAPS.md` | Guide text, sources, audio and photos the team still has to supply. |
+| `CONTENT_GAPS.md` | What came from public sources and must be checked, plus the audio and photos still to supply. |
 | `design/` | The approved screens. **Source of truth for how the app looks.** Building a screen? Read [design/README.md](design/README.md) first. |
 | [Live design source](https://claude.ai/artifact/AshJST8WHxD7PQhirjEBf1) | The same screens with exact text, sizes and behaviour. |
 | `design.md` | The design brief behind those screens. |

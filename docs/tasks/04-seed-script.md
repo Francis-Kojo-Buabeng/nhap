@@ -24,13 +24,13 @@ Create the one shared department list first, in plain English, in `assets/data/d
 
 Then create `facilities.json`, `knowledge_packs.json` and `emergency_numbers.json` in `assets/data/`, so the app and Firestore share one source. Include at least 6 facilities (Prestea Government Hospital, KNUST Hospital, Effia Nkwanta Regional Hospital and some CHPS compounds) with a distinct photoUrl, opening hours, capabilities and departments. Guides have kind, sortOrder, step titles, warningText, sources and keywords.
 
-Never invent medical advice: use the approved design text. Ship only the guides that have written text. List the other old-app topics, and every missing source, clinical review, audio file and photo, in [CONTENT_GAPS.md](../CONTENT_GAPS.md). Never invent audio. A guide lists an audio file (en and tw only) only when the file exists.
+Never invent medical advice. Use the approved design text. Where the designs have only a placeholder, write short steps from a trusted public source and name that source in the guide (team decision for the prototype). List every open clinical question, audio file and photo in [CONTENT_GAPS.md](../CONTENT_GAPS.md). Never invent audio. A guide lists an audio file (en and tw only) only when the file exists.
 
 All facility data is invented: say so in the docs, but never in text the app shows. Spell-check all text.
 
 ## Prompt, part 4b
 
-Write an admin seed script in `tools/seed/` (Firebase Admin SDK, run on a team laptop, never part of the app). The app's own rules block these writes, so it cannot run from the app. It reads the files from part 4a and adds its own: service schedules with real hours, clinicians with a plain-English roleTitle (use "Dr." only for doctors), some reviews, and 5 to 8 referrals for a test patient. Each facility's averageRating and reviewCount must match its seeded reviews.
+Write an admin seed script in `tools/seed/` (Firebase Admin SDK, run on a team laptop, never part of the app). The app's own rules block these writes, so it cannot run from the app. It reads the files from part 4a and adds its own: service schedules with real hours, clinicians with a plain-English roleTitle (use "Dr." only for doctors), some reviews, and 5 to 8 referrals for a test patient. Follow the [NHIA benefits page](https://www.nhis.gov.gh/benefits) for nhisCovered: outpatient, maternity, emergency, basic dental care and eye tests are covered; items on its exclusion list, such as medical examinations for work or school, are not. Each facility's averageRating and reviewCount must match its seeded reviews.
 
 Work out shifts for the current month and the next two from the run date, using the 8 codes, and include days with zero physicians. Use fixed document IDs, so the script is safe to run again. Say in its README that it must be run again before each later demo and the usability study, because the rosters cover only three months.
 

@@ -130,6 +130,25 @@ void main() {
     }
   });
 
+  test('every guide names at least one web source', () {
+    for (final guide in guides) {
+      expect(guide.sources, isNotEmpty, reason: guide.id);
+      for (final source in guide.sources) {
+        expect(source.name.trim(), isNotEmpty, reason: guide.id);
+        expect(source.url, startsWith('https://'), reason: guide.id);
+      }
+    }
+  });
+
+  test('guide order has no gaps, so no topic is missing', () {
+    List<int> order(KnowledgeKind kind) => [
+      for (final guide in guides)
+        if (guide.kind == kind) guide.sortOrder,
+    ]..sort();
+    expect(order(KnowledgeKind.emergency), [1, 2, 3, 4, 5, 6, 7, 8]);
+    expect(order(KnowledgeKind.information), [1, 2, 3, 4, 5, 6, 7]);
+  });
+
   test('guides list only audio files that exist, in English or Twi', () {
     for (final guide in guides) {
       for (final MapEntry(:key, :value) in guide.audioAssets.entries) {
