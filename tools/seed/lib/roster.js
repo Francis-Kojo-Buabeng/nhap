@@ -17,6 +17,7 @@ export function rosterMonths(now) {
 
 /**
  * One clinician's codes for one month: {"01": "MS", "02": "WD", ...}.
+ * `holidays` is a Set of "yyyy-MM-dd".
  *
  * The code depends only on the date, never on when the script runs, so running
  * it again next month does not change the days already shown to patients.
@@ -37,7 +38,7 @@ function codeFor(clinician, year, month, day, holidays) {
   const week = clinician.weeks[Math.floor(days / 7) % clinician.weeks.length];
   const usual = week.split(' ')[days % 7];
 
-  if (!clinician.worksHolidays && holidays.includes(`${twoDigits(month)}-${twoDigits(day)}`)) {
+  if (!clinician.worksHolidays && holidays.has(`${year}-${twoDigits(month)}-${twoDigits(day)}`)) {
     return 'HO';
   }
   // Leave comes once every three months, so any roster we seed shows some.

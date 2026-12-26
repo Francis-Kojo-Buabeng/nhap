@@ -52,7 +52,17 @@ Facilities, guides and emergency numbers come from `assets/data/`, which the app
 | `clinicians.json` | `weeks`: shift codes from Monday to Sunday. With several weeks, they repeat in turn. `leave`: days off in every third month. "Dr." is only for doctors. |
 | `reviews.json` | If you change a rating, also change `averageRating` and `reviewCount` in `assets/data/facilities.json`. The script stops if they differ. |
 | `referrals.json` | Dates are counted back from the day you run it. |
-| `holidays.json` | Fixed-date holidays only, as month-day. |
+| `holidays.json` | See below. |
+
+### Holidays
+
+Good Friday, Easter Monday and Farmers' Day (the first Friday in December) are worked out by the script. `holidays.json` holds the rest:
+
+- `fixed`: the same date every year, as month-day.
+- `moon`: Eid-ul-Fitr, Shaqq Day (the day after it) and Eid-ul-Adha. **The 2027 dates are estimates** and can be a day out. Correct them when the Ministry of the Interior announces the real ones, and add each new year.
+- `moved`: since 2025 a holiday in the middle of the week can be observed on another day. Constitution Day 2026 moved from Wednesday to Friday, for example. The script does not guess these. Add a line when one is announced: `{ "2026-01-07": "2026-01-09" }`.
+
+Then run the seed again.
 
 If you delete an entry or change its `id`, the old document stays in Firestore. Delete it in the console, or restart the emulator.
 

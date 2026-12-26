@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { assertFails, assertSucceeds, initializeTestEnvironment } from '@firebase/rules-unit-testing';
 import { collection, doc, getDoc, getDocs, query, setLogLevel, where } from 'firebase/firestore';
 import { buildDocuments } from '../../tools/seed/lib/documents.js';
+import { holidaysIn } from '../../tools/seed/lib/holidays.js';
 import { removeUser } from '../../tools/seed/lib/remove-user.js';
 import { monthCodes, ON_DUTY_CODES, rosterMonths, SHIFT_CODES } from '../../tools/seed/lib/roster.js';
 import { seed, TEST_PATIENT } from '../../tools/seed/lib/seed.js';
@@ -123,8 +124,8 @@ describe('rosters', () => {
 
   test('have a code for every day, leap years included', () => {
     const clinician = { weeks: ['MS MS MS MS MS OF OF'] };
-    assert.equal(Object.keys(monthCodes(clinician, '2027-02', [])).length, 28);
-    assert.equal(Object.keys(monthCodes(clinician, '2028-02', [])).length, 29);
+    assert.equal(Object.keys(monthCodes(clinician, '2027-02', new Set())).length, 28);
+    assert.equal(Object.keys(monthCodes(clinician, '2028-02', new Set())).length, 29);
   });
 
   test('start each week on Monday, and use HO and LV', () => {
@@ -132,7 +133,7 @@ describe('rosters', () => {
       weeks: ['WD MS AS NS NA OF OF'],
       leave: { monthOfThree: 0, from: 28, to: 31 },
     };
-    const codes = monthCodes(clinician, '2026-12', ['12-25']);
+    const codes = monthCodes(clinician, '2026-12', new Set(['2026-12-25']));
     // 21 December 2026 is a Monday.
     const week = ['21', '22', '23', '24', '25', '26', '27', '28'].map((day) => codes[day]);
     assert.deepEqual(week, ['WD', 'MS', 'AS', 'NS', 'HO', 'OF', 'OF', 'LV']);
@@ -169,6 +170,45 @@ describe('rosters', () => {
       // The eye clinic opens Monday to Friday, so this needs the booking warning.
       const isWeekday = (day) => ![0, 6].includes(new Date(day).getUTCDay());
       assert.ok(emptyDays('knust_hospital, Eye care').some(isWeekday), date.toISOString());
+    }
+  });
+});
+
+describe('holidays', () => {
+  const none = { fixed: [], moon: [], moved: {} };
+
+  test('Good Friday, Easter Monday and Farmers\' Day are worked out for each year', () => {
+    const expected = {
+      2024: ['2024-03-29', '2024-04-01', '2024-12-06'],
+      2026: ['2026-04-03', '2026-04-06', '2026-12-04'],
+      2027: ['2027-03-26', '2027-03-29', '2027-12-03'],
+      2028: ['2028-04-14', '2028-04-17', '2028-12-01'], // 1 December is a Friday.
+    };
+    for (const [year, dates] of Object.entries(expected)) {
+      assert.deepEqual([...holidaysIn(Number(year), none)], dates);
+    }
+  });
+
+  test('Eid dates count only in their own year', () => {
+    const data = { ...none, moon: ['2027-03-09'] };
+    assert.ok(holidaysIn(2027, data).has('2027-03-09'));
+    assert.equal(holidaysIn(2028, data).size, 3);
+  });
+
+  test('a moved holiday counts on the new day and not on the old one', () => {
+    const data = { ...none, fixed: ['01-07'], moved: { '2026-01-07': '2026-01-09' } };
+    assert.ok(holidaysIn(2026, data).has('2026-01-09'));
+    assert.ok(!holidaysIn(2026, data).has('2026-01-07'));
+    assert.ok(holidaysIn(2027, data).has('2027-01-07'));
+  });
+
+  test('clinics close on them, and emergency units do not', () => {
+    const shifts = only(build(new Date('2027-03-01T09:00:00Z')), 'shifts');
+    const codes = (id) =>
+      shifts.find(({ path }) => path === `clinicians/${id}/shifts/2027-03`).data.dailyCodes;
+    for (const day of ['09', '10', '26', '29']) {
+      assert.equal(codes('knust_faustina_eshun')[day], 'HO');
+      assert.notEqual(codes('knust_yaw_asante')[day], 'HO');
     }
   });
 });

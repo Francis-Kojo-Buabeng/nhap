@@ -4,6 +4,7 @@
 // Field names: docs/source/architecture_and_schema.txt, section 5.
 
 import { readFileSync } from 'node:fs';
+import { holidaysIn } from './holidays.js';
 import { monthCodes, rosterMonths } from './roster.js';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -66,7 +67,11 @@ export function buildDocuments({ now, patientUid }) {
     }
   }
 
-  const holidays = own('holidays');
+  const holidayData = own('holidays');
+  const months = rosterMonths(now).map((monthKey) => ({
+    monthKey,
+    holidays: holidaysIn(Number(monthKey.slice(0, 4)), holidayData),
+  }));
   for (const { id, facility: facilityId, department, weeks, leave, worksHolidays, ...clinician } of own('clinicians')) {
     const facility = findFacility(facilityId);
     add(`clinicians/${id}`, {
@@ -77,7 +82,7 @@ export function buildDocuments({ now, patientUid }) {
       avatarUrl: '', // The app shows an initial instead.
       updatedAt: now,
     });
-    for (const monthKey of rosterMonths(now)) {
+    for (const { monthKey, holidays } of months) {
       add(`clinicians/${id}/shifts/${monthKey}`, {
         monthKey,
         dailyCodes: monthCodes({ weeks, leave, worksHolidays }, monthKey, holidays),
