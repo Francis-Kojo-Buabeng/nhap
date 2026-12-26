@@ -1,6 +1,6 @@
 ---
 title: "Task 2: Domain contracts"
-status: in-progress
+status: done
 owner: D1 + D3 together
 weeks: 3 to 4
 ---
