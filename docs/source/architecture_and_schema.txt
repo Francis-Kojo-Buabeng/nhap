@@ -475,7 +475,9 @@ Clean Folder Structure (lib/):
    │    ├── theme/        (app_colors.dart, app_theme.dart — #0B8468 + semantics)
    │    ├── router/       (go_router 4-tab SafeArea shell + onboarding/routes;
    │    │                  app_routes.dart holds the paths)
-   │    ├── utils/        (haversine_calculator.dart, intent_launchers.dart)
+   │    ├── utils/        (haversine_calculator.dart, intent_launchers.dart,
+   │    │                  date_text.dart)
+   │    ├── widgets/      (components shared by several features)
    │    └── repository_providers.dart (joins each repository interface to its
    │                       implementation; screens read these providers)
    ├── domain/
@@ -497,7 +499,7 @@ Clean Folder Structure (lib/):
         ├── home/         (Discovery feed, facility cards, search & NHIS filters)
         ├── nearby/       (hospitals ranked by distance or district; used by SOS and Home)
         ├── sos/          (emergency dialers, flutter_map, guide chips and keyword match)
-        ├── first_aid/    (Knowledge Pack guide screens)
+        ├── first_aid/    (Knowledge Pack library and guide screens)
         ├── hospital/     (Unified 4-tab Hospital Detail, Doctor Info Sheet, Shifts)
         ├── care/         (My Care tab: Appointments, Doctor Chats, Referrals switcher)
         ├── booking/      (3-step Appointment Booking + NHIS cover or cost preview)

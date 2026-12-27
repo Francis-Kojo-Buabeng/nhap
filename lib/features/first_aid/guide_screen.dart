@@ -1,9 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:nhap/core/router/app_routes.dart';
 import 'package:nhap/core/theme/app_colors.dart';
 import 'package:nhap/core/utils/intent_launchers.dart';
+import 'package:nhap/core/widgets/last_updated_label.dart';
+import 'package:nhap/core/widgets/screen_header.dart';
+import 'package:nhap/core/widgets/section_heading.dart';
 import 'package:nhap/domain/models/knowledge_pack.dart';
 import 'package:nhap/features/sos/emergency_providers.dart';
+import 'package:nhap/features/sos/sos_screen.dart';
 
 /// One first-aid guide. Works with no internet.
 class GuideScreen extends ConsumerWidget {
@@ -16,21 +22,42 @@ class GuideScreen extends ConsumerWidget {
     final guides = ref.watch(guidesProvider).value;
     final guide = guides?.where((g) => g.id == guideId).firstOrNull;
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: AppColors.page,
-        title: Text(guide?.title ?? 'First-aid guide'),
-      ),
       body: SafeArea(
-        top: false,
-        child: guide == null
-            ? Center(
-                child: guides == null
-                    ? const CircularProgressIndicator()
-                    : const Text('This guide is not available.'),
-              )
-            : _Guide(guide),
+        child: Column(
+          children: [
+            ScreenHeader(
+              title: guide?.title ?? 'First-aid guide',
+              subtitle: guide?.category.wireValue,
+            ),
+            Expanded(
+              child: guide == null
+                  ? Center(
+                      child: guides == null
+                          ? const CircularProgressIndicator()
+                          : const Text('This guide is not available.'),
+                    )
+                  : _Guide(guide),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 10, 20, 16),
+              child: SizedBox(
+                width: double.infinity,
+                child: FilledButton(
+                  onPressed: () => _showNearest(context, ref),
+                  child: const Text('Find the nearest hospital'),
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
+  }
+
+  void _showNearest(BuildContext context, WidgetRef ref) {
+    final scroll = ref.read(sosScrollProvider);
+    if (scroll.hasClients) scroll.jumpTo(0);
+    context.go(AppRoutes.sos);
   }
 }
 
@@ -43,22 +70,49 @@ class _Guide extends StatelessWidget {
   Widget build(BuildContext context) {
     final isEmergency = guide.kind == KnowledgeKind.emergency;
     final warning = _WarningBox(guide.warningText);
-    final small = Theme.of(
-      context,
-    ).textTheme.bodySmall?.copyWith(color: AppColors.secondary);
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
       children: [
-        Text(guide.category.wireValue, style: small),
-        const SizedBox(height: 10),
         if (isEmergency) warning,
         for (final (index, step) in guide.steps.indexed)
           _StepCard(number: index + 1, step: step),
         if (!isEmergency) warning,
-        Text(
-          'Last updated ${MaterialLocalizations.of(context).formatShortDate(guide.updatedAt.toLocal())}',
-          style: small,
-        ),
+        _Sources(guide.sources),
+        const SizedBox(height: 8),
+        LastUpdatedLabel(guide.updatedAt),
+      ],
+    );
+  }
+}
+
+/// Where the advice comes from. Each opens in the browser, if there is internet.
+class _Sources extends ConsumerWidget {
+  const _Sources(this.sources);
+
+  final List<GuideSource> sources;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (sources.isEmpty) return const SizedBox.shrink();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SizedBox(height: 8),
+        const SectionHeading('Sources'),
+        for (final source in sources)
+          TextButton(
+            style: TextButton.styleFrom(
+              minimumSize: const Size(48, 48),
+              padding: EdgeInsets.zero,
+              alignment: Alignment.centerLeft,
+              foregroundColor: AppColors.secondary,
+            ),
+            onPressed: () => openWebPage(context, ref, source.url),
+            child: Text(
+              source.name,
+              style: const TextStyle(decoration: TextDecoration.underline),
+            ),
+          ),
       ],
     );
   }

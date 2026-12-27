@@ -3,7 +3,12 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nhap/core/theme/app_colors.dart';
+import 'package:nhap/core/utils/date_text.dart';
 import 'package:nhap/core/utils/intent_launchers.dart';
+import 'package:nhap/core/widgets/last_updated_label.dart';
+import 'package:nhap/core/widgets/round_icon_button.dart';
+import 'package:nhap/core/widgets/secondary_text.dart';
+import 'package:nhap/core/widgets/section_heading.dart';
 import 'package:nhap/domain/models/coordinates.dart';
 import 'package:nhap/domain/models/facility.dart';
 import 'package:nhap/domain/models/operational_status.dart';
@@ -58,19 +63,15 @@ class _OriginHeader extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          'Nearest emergency units',
-          style: Theme.of(context).textTheme.titleLarge,
-        ),
-        Text(_description(context), style: _secondaryStyle(context)),
+        const SectionHeading('Nearest emergency units'),
+        SecondaryText(_description(context)),
         // Something exact to read out to the ambulance service.
         if (origin.position case final position?
             when district == null && !origin.isLastKnown)
-          Text(
+          SecondaryText(
             '${position.coordinates.latitude.toStringAsFixed(5)}, '
             '${position.coordinates.longitude.toStringAsFixed(5)}. '
-            'Updated ${_time(context, position.recordedAt)}',
-            style: _secondaryStyle(context),
+            'Updated ${shortTime(context, position.recordedAt)}',
           ),
         const SizedBox(height: 8),
         Wrap(
@@ -106,8 +107,8 @@ class _OriginHeader extends ConsumerWidget {
       return 'From where you are now';
     }
     return 'From your last known location, '
-        '${_date(context, position.recordedAt)} at '
-        '${_time(context, position.recordedAt)}';
+        '${shortDate(context, position.recordedAt)} at '
+        '${shortTime(context, position.recordedAt)}';
   }
 }
 
@@ -144,11 +145,7 @@ class _LocationNeeded extends ConsumerWidget {
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
                 const SizedBox(height: 8),
-                Text(
-                  message,
-                  textAlign: TextAlign.center,
-                  style: _secondaryStyle(context),
-                ),
+                SecondaryText(message, textAlign: TextAlign.center),
               ],
             ),
           ),
@@ -239,7 +236,7 @@ class _FacilityCard extends ConsumerWidget {
                     facility.name,
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
-                  Text(
+                  SecondaryText(
                     [
                       showDistance
                           ? formatDistance(item.distanceKm)
@@ -248,7 +245,6 @@ class _FacilityCard extends ConsumerWidget {
                       for (final extra in facility.capabilities)
                         extra.toLowerCase(),
                     ].join(', '),
-                    style: _secondaryStyle(context),
                   ),
                   Text(
                     status,
@@ -257,17 +253,15 @@ class _FacilityCard extends ConsumerWidget {
                       fontWeight: FontWeight.w600,
                     ),
                   ),
-                  Text(
-                    'Last updated ${_date(context, facility.updatedAt)}',
-                    style: _secondaryStyle(context),
-                  ),
+                  LastUpdatedLabel(facility.updatedAt),
                 ],
               ),
             ),
-            IconButton.filled(
-              style: _roundButton(AppColors.primaryTint, AppColors.primary),
-              tooltip: 'Navigate to ${facility.name}',
-              icon: const Icon(Icons.near_me_outlined),
+            RoundIconButton(
+              icon: Icons.near_me_outlined,
+              label: 'Navigate to ${facility.name}',
+              background: AppColors.primaryTint,
+              foreground: AppColors.primary,
               onPressed: () => openDirections(
                 context,
                 ref,
@@ -277,10 +271,11 @@ class _FacilityCard extends ConsumerWidget {
                 ),
               ),
             ),
-            IconButton.filled(
-              style: _roundButton(AppColors.primary, AppColors.card),
-              tooltip: 'Call ${facility.name}',
-              icon: const Icon(Icons.phone_outlined),
+            RoundIconButton(
+              icon: Icons.phone_outlined,
+              label: 'Call ${facility.name}',
+              background: AppColors.primary,
+              foreground: AppColors.card,
               onPressed: () =>
                   callNumber(context, ref, facility.emergencyPhone),
             ),
@@ -289,13 +284,6 @@ class _FacilityCard extends ConsumerWidget {
       ),
     );
   }
-
-  static ButtonStyle _roundButton(Color background, Color foreground) =>
-      IconButton.styleFrom(
-        backgroundColor: background,
-        foregroundColor: foreground,
-        fixedSize: const Size.square(48),
-      );
 
   static (String, Color) _status(OperationalStatus status) => switch (status) {
     OperationalStatus.open => ('Open', AppColors.onDuty),
@@ -368,13 +356,3 @@ class _DistrictSheet extends ConsumerWidget {
     );
   }
 }
-
-TextStyle? _secondaryStyle(BuildContext context) =>
-    Theme.of(context).textTheme.bodySmall?.copyWith(color: AppColors.secondary);
-
-String _date(BuildContext context, DateTime date) =>
-    MaterialLocalizations.of(context).formatShortDate(date.toLocal());
-
-String _time(BuildContext context, DateTime date) => MaterialLocalizations.of(
-  context,
-).formatTimeOfDay(TimeOfDay.fromDateTime(date.toLocal()));

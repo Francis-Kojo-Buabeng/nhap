@@ -38,6 +38,18 @@ void main() {
     );
   });
 
+  test('shared widgets depend only on Flutter and core', () {
+    expect(
+      _violations(
+        'lib/core/widgets',
+        (uri) =>
+            uri.startsWith('package:flutter/') ||
+            uri.startsWith('package:nhap/core/'),
+      ),
+      isEmpty,
+    );
+  });
+
   test('features never import the data layer or a backend package', () {
     const forbidden = [
       'package:nhap/data/',

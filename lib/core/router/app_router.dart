@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:nhap/core/router/app_routes.dart';
 import 'package:nhap/features/care/my_care_screen.dart';
 import 'package:nhap/features/first_aid/guide_screen.dart';
+import 'package:nhap/features/first_aid/library_screen.dart';
 import 'package:nhap/features/home/home_screen.dart';
 import 'package:nhap/features/profile/profile_screen.dart';
 import 'package:nhap/features/sos/sos_screen.dart';
@@ -39,6 +40,12 @@ GoRouter _createRouter() {
                 path: AppRoutes.sos,
                 builder: (context, state) => const SosScreen(),
                 routes: [
+                  GoRoute(
+                    path: 'guides',
+                    builder: (context, state) => const LibraryScreen(),
+                  ),
+                  // Beside the library, not inside it, so Back from a guide
+                  // returns to the screen that opened it.
                   GoRoute(
                     path: 'guides/:guideId',
                     parentNavigatorKey: rootKey, // Covers the tab bar.

@@ -8,5 +8,7 @@ abstract final class AppRoutes {
   static const String care = '/care';
   static const String profile = '/profile';
 
-  static String guide(String guideId) => '$sos/guides/$guideId';
+  static const String guides = '$sos/guides';
+
+  static String guide(String guideId) => '$guides/$guideId';
 }

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nhap/core/router/app_routes.dart';
 import 'package:nhap/core/theme/app_colors.dart';
+import 'package:nhap/core/widgets/section_heading.dart';
 import 'package:nhap/domain/models/knowledge_pack.dart';
 import 'package:nhap/features/sos/emergency_providers.dart';
 import 'package:nhap/features/sos/match_guides.dart';
@@ -15,6 +16,13 @@ const _chips = {
   'child_with_fever': 'Child fever',
   'snake_bite_or_poisoning': 'Bite or poison',
 };
+
+final _chipStyle = FilledButton.styleFrom(
+  backgroundColor: AppColors.page,
+  foregroundColor: AppColors.ink,
+  minimumSize: const Size(0, 52),
+  padding: const EdgeInsets.symmetric(horizontal: 16),
+);
 
 /// Two ways to a first-aid guide: tap a category, or describe what happened.
 class GuideFinder extends ConsumerStatefulWidget {
@@ -36,15 +44,7 @@ class _GuideFinderState extends ConsumerState<GuideFinder> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Semantics(
-          header: true,
-          child: Text(
-            'First-aid guides',
-            style: Theme.of(
-              context,
-            ).textTheme.titleLarge?.copyWith(fontSize: 18),
-          ),
-        ),
+        const SectionHeading('First-aid guides'),
         const SizedBox(height: 8),
         Wrap(
           spacing: 8,
@@ -53,15 +53,15 @@ class _GuideFinderState extends ConsumerState<GuideFinder> {
             for (final MapEntry(key: id, value: name) in _chips.entries)
               if (byId.containsKey(id))
                 FilledButton(
-                  style: FilledButton.styleFrom(
-                    backgroundColor: AppColors.page,
-                    foregroundColor: AppColors.ink,
-                    minimumSize: const Size(0, 52),
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                  ),
-                  onPressed: () => _open(id),
+                  style: _chipStyle,
+                  onPressed: () => _open(AppRoutes.guide(id)),
                   child: Text(name),
                 ),
+            FilledButton(
+              style: _chipStyle,
+              onPressed: () => _open(AppRoutes.guides),
+              child: const Text('All guides'),
+            ),
           ],
         ),
         const SizedBox(height: 16),
@@ -86,7 +86,7 @@ class _GuideFinderState extends ConsumerState<GuideFinder> {
               for (final guide in matches)
                 TextButton(
                   style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
-                  onPressed: () => _open(guide.id),
+                  onPressed: () => _open(AppRoutes.guide(guide.id)),
                   child: Text('Open guide: ${guide.title}'),
                 ),
               if (matches.isEmpty && _description.trim().length > 3)
@@ -105,8 +105,8 @@ class _GuideFinderState extends ConsumerState<GuideFinder> {
       ? 'No matching guide. Call for help if it is serious.'
       : 'No matching guide. Call $ambulance if it is serious.';
 
-  void _open(String guideId) {
+  void _open(String route) {
     FocusManager.instance.primaryFocus?.unfocus();
-    context.push(AppRoutes.guide(guideId));
+    context.push(route);
   }
 }

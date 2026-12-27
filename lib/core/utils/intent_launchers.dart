@@ -54,6 +54,10 @@ void openDirections(
   ),
 );
 
+void openWebPage(BuildContext context, WidgetRef ref, String url) => unawaited(
+  _open(context, ref, Uri.parse(url), 'We could not open the web page.'),
+);
+
 Future<void> _open(
   BuildContext context,
   WidgetRef ref,
