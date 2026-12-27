@@ -1,6 +1,6 @@
 ---
 title: "Task 5: Offline layer and nearest facility"
-status: todo
+status: in-progress
 owner: D1
 weeks: 5 to 6
 ---

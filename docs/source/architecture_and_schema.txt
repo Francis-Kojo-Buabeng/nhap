@@ -472,7 +472,9 @@ Clean Folder Structure (lib/):
    ├── core/
    │    ├── theme/        (app_colors.dart, app_theme.dart — #0B8468 + semantics)
    │    ├── router/       (go_router 4-tab SafeArea shell + onboarding/routes)
-   │    └── utils/        (haversine_calculator.dart, intent_launchers.dart)
+   │    ├── utils/        (haversine_calculator.dart, intent_launchers.dart)
+   │    └── repository_providers.dart (joins each repository interface to its
+   │                       implementation; screens read these providers)
    ├── domain/
    │    ├── models/       (Facility, ServiceSchedule, Clinician, MonthShiftRoster,
    │    │                  Appointment, ConsultationThread, ChatMessage, KnowledgePack,
@@ -480,15 +482,17 @@ Clean Folder Structure (lib/):
    │    └── repositories/ (FacilityRepository, RosterRepository, BookingRepository,
    │                       ConsultationRepository, EmergencyRepository, AuthRepository,
    │                       ProfileRepository, AccountDeletionRepository,
-   │                       ReferralRepository)
+   │                       ReferralRepository, LocationRepository)
    ├── data/
    │    ├── firebase/     (Firestore repository implementations with
    │    │                  offline persistence enabled)
-   │    └── bundled/      (reads assets/data/ for a first launch with no internet)
+   │    ├── bundled/      (reads assets/data/ for a first launch with no internet)
+   │    └── device/       (the phone's position; never saved or sent)
    └── features/
         ├── onboarding/   (Branded splash + 3-slide skippable onboarding tour)
         ├── auth/         (Guest anonymous entry + Patient Email/Password + Google)
         ├── home/         (Discovery feed, facility cards, search & NHIS filters)
+        ├── nearby/       (hospitals ranked by distance or district; used by SOS and Home)
         ├── sos/          (191/192/193 dialers, flutter_map, triage, Knowledge Packs)
         ├── hospital/     (Unified 4-tab Hospital Detail, Doctor Info Sheet, Shifts)
         ├── care/         (My Care tab: Appointments, Doctor Chats, Referrals switcher)

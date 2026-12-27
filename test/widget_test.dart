@@ -1,10 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:nhap/core/repository_providers.dart';
 import 'package:nhap/main.dart';
 
+import 'support/fakes.dart';
+
 Future<void> _pumpApp(WidgetTester tester) async {
-  await tester.pumpWidget(const ProviderScope(child: NhapApp()));
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        facilityRepositoryProvider.overrideWithValue(FakeFacilityRepository()),
+        locationRepositoryProvider.overrideWithValue(FakeLocationRepository()),
+      ],
+      child: const NhapApp(),
+    ),
+  );
   await tester.pumpAndSettle();
 }
 
