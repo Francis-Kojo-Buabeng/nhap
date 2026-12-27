@@ -21,23 +21,45 @@ class GeolocatorLocationRepository implements LocationRepository {
   }
 
   @override
-  Future<DevicePosition?> getCurrentPosition() async {
+  Future<LocationResult> getCurrentPosition() async {
     try {
       var permission = await Geolocator.checkPermission();
       if (permission == LocationPermission.denied) {
         permission = await Geolocator.requestPermission();
       }
-      if (!_isAllowed(permission)) return null;
-      if (!await Geolocator.isLocationServiceEnabled()) return null;
-      return _toDomain(
-        await Geolocator.getCurrentPosition(
-          locationSettings: const LocationSettings(timeLimit: _gpsLimit),
-        ),
+      if (permission == LocationPermission.deniedForever) {
+        return _failed(LocationProblem.blocked);
+      }
+      if (!_isAllowed(permission)) return _failed(LocationProblem.refused);
+      if (!await Geolocator.isLocationServiceEnabled()) {
+        return _failed(LocationProblem.turnedOff);
+      }
+      final position = await Geolocator.getCurrentPosition(
+        locationSettings: const LocationSettings(timeLimit: _gpsLimit),
       );
+      return (position: _toDomain(position), problem: null);
+    } on LocationServiceDisabledException {
+      return _failed(LocationProblem.turnedOff);
     } on Object {
-      return null; // The contract: any problem means "no position".
+      return _failed(LocationProblem.notFound);
     }
   }
+
+  @override
+  Future<void> openSettings(LocationProblem problem) async {
+    try {
+      if (problem == LocationProblem.turnedOff) {
+        await Geolocator.openLocationSettings();
+      } else {
+        await Geolocator.openAppSettings();
+      }
+    } on Object {
+      // The person can still open the settings by hand, or choose a district.
+    }
+  }
+
+  LocationResult _failed(LocationProblem problem) =>
+      (position: null, problem: problem);
 
   bool _isAllowed(LocationPermission permission) =>
       permission == LocationPermission.whileInUse ||

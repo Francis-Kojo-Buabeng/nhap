@@ -1,9 +1,11 @@
 import 'dart:async';
 
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nhap/core/repository_providers.dart';
 import 'package:nhap/domain/models/coordinates.dart';
 import 'package:nhap/domain/models/facility.dart';
+import 'package:nhap/domain/repositories/location_repository.dart';
 import 'package:nhap/features/nearby/rank_facilities.dart';
 
 /// All facilities. Shows the local copy at once, then asks the server for newer
@@ -37,6 +39,7 @@ class NearbyOrigin {
     this.position,
     this.isLastKnown = false,
     this.isLocating = false,
+    this.problem,
     this.district,
   });
 
@@ -45,6 +48,9 @@ class NearbyOrigin {
   /// True when [position] is an older one the phone saved, not a fresh one.
   final bool isLastKnown;
   final bool isLocating;
+
+  /// Why there is no fresh position. Null while locating, or when there is one.
+  final LocationProblem? problem;
 
   /// The person's own choice. It wins over [position].
   final String? district;
@@ -56,8 +62,12 @@ final nearbyOriginProvider =
     );
 
 class NearbyOriginNotifier extends Notifier<NearbyOrigin> {
+  bool _openedSettings = false;
+
   @override
   NearbyOrigin build() {
+    final lifecycle = AppLifecycleListener(onResume: _onResume);
+    ref.onDispose(lifecycle.dispose);
     unawaited(Future(_locate));
     return const NearbyOrigin(isLocating: true);
   }
@@ -66,6 +76,7 @@ class NearbyOriginNotifier extends Notifier<NearbyOrigin> {
     position: state.position,
     isLastKnown: state.isLastKnown,
     isLocating: state.isLocating,
+    problem: state.problem,
     district: district,
   );
 
@@ -78,6 +89,36 @@ class NearbyOriginNotifier extends Notifier<NearbyOrigin> {
       isLocating: true,
     );
     if (!wasLocating) await _locate();
+  }
+
+  /// Opens the settings page for the current problem. When the person comes
+  /// back, the app looks for them again by itself.
+  Future<void> openSettings() async {
+    final problem = state.problem;
+    if (problem == null) return;
+    _openedSettings = true;
+    await ref.read(locationRepositoryProvider).openSettings(problem);
+  }
+
+  /// Location may have been switched on while the app was in the background.
+  ///
+  /// Does nothing after a plain refusal: closing the permission question also
+  /// counts as coming back, so retrying would ask the person twice.
+  void _onResume() {
+    if (_openedSettings || state.problem == LocationProblem.turnedOff) {
+      _openedSettings = false;
+      if (!state.isLocating) unawaited(_retry());
+    }
+  }
+
+  Future<void> _retry() {
+    state = NearbyOrigin(
+      position: state.position,
+      isLastKnown: state.isLastKnown,
+      isLocating: true,
+      district: state.district,
+    );
+    return _locate();
   }
 
   /// Shows the last known position straight away, then replaces it with a fresh
@@ -94,8 +135,8 @@ class NearbyOriginNotifier extends Notifier<NearbyOrigin> {
 
     final current = await location.getCurrentPosition();
     if (!ref.mounted) return;
-    if (current != null) {
-      _setPosition(current, isLastKnown: false, isLocating: false);
+    if (current.position case final position?) {
+      _setPosition(position, isLastKnown: false, isLocating: false);
       return;
     }
     // Ask again: permission may have been given only a moment ago.
@@ -105,6 +146,7 @@ class NearbyOriginNotifier extends Notifier<NearbyOrigin> {
       fallback ?? state.position,
       isLastKnown: true,
       isLocating: false,
+      problem: current.problem,
     );
   }
 
@@ -112,10 +154,12 @@ class NearbyOriginNotifier extends Notifier<NearbyOrigin> {
     DevicePosition? position, {
     required bool isLastKnown,
     required bool isLocating,
+    LocationProblem? problem,
   }) => state = NearbyOrigin(
     position: position,
     isLastKnown: isLastKnown,
     isLocating: isLocating,
+    problem: problem,
     district: state.district,
   );
 }

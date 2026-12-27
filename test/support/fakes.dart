@@ -81,18 +81,34 @@ class FakeFacilityRepository implements FacilityRepository {
 }
 
 class FakeLocationRepository implements LocationRepository {
-  FakeLocationRepository({this.lastKnown, this.current});
+  FakeLocationRepository({
+    this.lastKnown,
+    this.current,
+    this.problem = LocationProblem.refused,
+  });
 
   DevicePosition? lastKnown;
 
-  /// Null means refused, off or too slow.
+  /// Null means there is none, because of [problem].
   Future<DevicePosition?>? current;
+  LocationProblem problem;
+
+  final openedSettings = <LocationProblem>[];
+  int attempts = 0;
 
   @override
   Future<DevicePosition?> getLastKnownPosition() async => lastKnown;
 
   @override
-  Future<DevicePosition?> getCurrentPosition() async => current;
+  Future<LocationResult> getCurrentPosition() async {
+    attempts++;
+    final position = await current;
+    return (position: position, problem: position == null ? problem : null);
+  }
+
+  @override
+  Future<void> openSettings(LocationProblem problem) async =>
+      openedSettings.add(problem);
 }
 
 /// Firestore in memory. Like the real one, a server read fills the cache.

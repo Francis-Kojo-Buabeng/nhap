@@ -7,6 +7,7 @@ import 'package:nhap/core/repository_providers.dart';
 import 'package:nhap/core/theme/app_theme.dart';
 import 'package:nhap/domain/models/coordinates.dart';
 import 'package:nhap/domain/models/facility.dart';
+import 'package:nhap/domain/repositories/location_repository.dart';
 import 'package:nhap/features/nearby/nearby_providers.dart';
 import 'package:nhap/features/nearby/nearest_facilities_view.dart';
 import 'package:nhap/features/nearby/rank_facilities.dart';
@@ -47,6 +48,20 @@ Widget _app(FakeLocationRepository location, {List<Facility>? refreshed}) =>
 void _expectInOrder(WidgetTester tester, List<String> names) {
   final tops = [for (final n in names) tester.getTopLeft(find.text(n)).dy];
   expect(tops, [...tops]..sort());
+}
+
+/// Leaves the app and comes back, as when opening the phone settings.
+void _leaveAndReturn(WidgetTester tester) {
+  for (final state in [
+    AppLifecycleState.inactive,
+    AppLifecycleState.hidden,
+    AppLifecycleState.paused,
+    AppLifecycleState.hidden,
+    AppLifecycleState.inactive,
+    AppLifecycleState.resumed,
+  ]) {
+    tester.binding.handleAppLifecycleStateChanged(state);
+  }
 }
 
 void main() {
@@ -172,6 +187,53 @@ void main() {
     await tester.tap(find.text('Try again'));
     await tester.pumpAndSettle();
     expect(find.text('From where you are now'), findsOneWidget);
+  });
+
+  for (final (problem, title, button) in [
+    (LocationProblem.turnedOff, 'Location is turned off', 'Turn on location'),
+    (LocationProblem.blocked, 'NHAP cannot use your location', 'Open settings'),
+  ]) {
+    testWidgets('$problem: opens settings, then finds the person', (
+      tester,
+    ) async {
+      final location = FakeLocationRepository(problem: problem);
+      await tester.pumpWidget(_app(location));
+      await tester.pumpAndSettle();
+      expect(find.text(title), findsOneWidget);
+      expect(find.text('Try again'), findsNothing);
+
+      await tester.tap(find.text(button));
+      expect(location.openedSettings, [problem]);
+
+      location.current = Future.value(_position(_kumasi));
+      _leaveAndReturn(tester);
+      await tester.pumpAndSettle();
+      expect(find.text('From where you are now'), findsOneWidget);
+    });
+  }
+
+  testWidgets('location switched on from outside the app is noticed', (
+    tester,
+  ) async {
+    final location = FakeLocationRepository(problem: LocationProblem.turnedOff);
+    await tester.pumpWidget(_app(location));
+    await tester.pumpAndSettle();
+
+    location.current = Future.value(_position(_kumasi));
+    _leaveAndReturn(tester);
+    await tester.pumpAndSettle();
+    expect(find.text('From where you are now'), findsOneWidget);
+  });
+
+  testWidgets('after a refusal, coming back does not ask again', (
+    tester,
+  ) async {
+    final location = FakeLocationRepository();
+    await tester.pumpWidget(_app(location));
+    await tester.pumpAndSettle();
+    _leaveAndReturn(tester);
+    await tester.pumpAndSettle();
+    expect(location.attempts, 1);
   });
 
   testWidgets('newer data from the server replaces the list', (tester) async {

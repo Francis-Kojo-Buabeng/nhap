@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nhap/core/theme/app_colors.dart';
 import 'package:nhap/domain/models/facility.dart';
 import 'package:nhap/domain/models/operational_status.dart';
+import 'package:nhap/domain/repositories/location_repository.dart';
 import 'package:nhap/features/nearby/nearby_providers.dart';
 import 'package:nhap/features/nearby/rank_facilities.dart';
 
@@ -34,7 +37,7 @@ class NearestFacilitiesView extends ConsumerWidget {
         ],
         // Loading the bundled copy takes a moment; finding a position can take
         // many seconds, so the district button is there from the start.
-        _ => [_LocationNeeded(isLocating: origin.isLocating)],
+        _ => [_LocationNeeded(origin: origin)],
       },
     );
   }
@@ -74,9 +77,8 @@ class _OriginHeader extends ConsumerWidget {
               )
             else if (origin.isLastKnown && !origin.isLocating)
               OutlinedButton(
-                onPressed: () =>
-                    ref.read(nearbyOriginProvider.notifier).usePhoneLocation(),
-                child: const Text('Try again'),
+                onPressed: () => _fixLocation(ref, origin.problem),
+                child: Text(_fixLabel(origin.problem)),
               ),
           ],
         ),
@@ -97,12 +99,13 @@ class _OriginHeader extends ConsumerWidget {
 }
 
 class _LocationNeeded extends ConsumerWidget {
-  const _LocationNeeded({required this.isLocating});
+  const _LocationNeeded({required this.origin});
 
-  final bool isLocating;
+  final NearbyOrigin origin;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final (title, message) = _explanation();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -123,19 +126,13 @@ class _LocationNeeded extends ConsumerWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  isLocating
-                      ? 'Finding your location'
-                      : 'We cannot find your location',
+                  title,
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  isLocating
-                      ? 'This can take a moment. You can also choose your '
-                            'district to see hospitals.'
-                      : 'You can still call for help. Try again, or choose '
-                            'your district to see hospitals.',
+                  message,
                   textAlign: TextAlign.center,
                   style: _secondaryStyle(context),
                 ),
@@ -144,11 +141,10 @@ class _LocationNeeded extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: 12),
-        if (!isLocating) ...[
+        if (!origin.isLocating) ...[
           FilledButton(
-            onPressed: () =>
-                ref.read(nearbyOriginProvider.notifier).usePhoneLocation(),
-            child: const Text('Try again'),
+            onPressed: () => _fixLocation(ref, origin.problem),
+            child: Text(_fixLabel(origin.problem)),
           ),
           const SizedBox(height: 10),
         ],
@@ -159,6 +155,50 @@ class _LocationNeeded extends ConsumerWidget {
       ],
     );
   }
+
+  (String, String) _explanation() {
+    if (origin.isLocating) {
+      return (
+        'Finding your location',
+        'This can take a moment. You can also choose your district to see '
+            'hospitals.',
+      );
+    }
+    return switch (origin.problem) {
+      LocationProblem.turnedOff => (
+        'Location is turned off',
+        'Turn on location on your phone, or choose your district to see '
+            'hospitals.',
+      ),
+      LocationProblem.blocked => (
+        'NHAP cannot use your location',
+        'Allow location for NHAP in your phone settings, or choose your '
+            'district to see hospitals.',
+      ),
+      _ => (
+        'We cannot find your location',
+        'You can still call for help. Try again, or choose your district to '
+            'see hospitals.',
+      ),
+    };
+  }
+}
+
+/// Trying again cannot help when a phone setting is in the way.
+bool _needsSettings(LocationProblem? problem) =>
+    problem == LocationProblem.turnedOff || problem == LocationProblem.blocked;
+
+String _fixLabel(LocationProblem? problem) => switch (problem) {
+  LocationProblem.turnedOff => 'Turn on location',
+  LocationProblem.blocked => 'Open settings',
+  _ => 'Try again',
+};
+
+void _fixLocation(WidgetRef ref, LocationProblem? problem) {
+  final origin = ref.read(nearbyOriginProvider.notifier);
+  unawaited(
+    _needsSettings(problem) ? origin.openSettings() : origin.usePhoneLocation(),
+  );
 }
 
 class _FacilityCard extends StatelessWidget {
