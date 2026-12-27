@@ -28,4 +28,5 @@ abstract final class AppColors {
   static const Color ink = Color(0xFF0F172A); // primary text
   static const Color page = Color(0xFFF1F5F4); // page background
   static const Color card = Color(0xFFFFFFFF); // elevated cards
+  static const Color mapLand = Color(0xFFDFE6E1); // same as the map tiles
 }

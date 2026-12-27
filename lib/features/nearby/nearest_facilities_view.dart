@@ -4,17 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nhap/core/theme/app_colors.dart';
 import 'package:nhap/core/utils/date_text.dart';
-import 'package:nhap/core/utils/intent_launchers.dart';
-import 'package:nhap/core/widgets/last_updated_label.dart';
-import 'package:nhap/core/widgets/round_icon_button.dart';
 import 'package:nhap/core/widgets/secondary_text.dart';
 import 'package:nhap/core/widgets/section_heading.dart';
-import 'package:nhap/domain/models/coordinates.dart';
 import 'package:nhap/domain/models/facility.dart';
-import 'package:nhap/domain/models/operational_status.dart';
 import 'package:nhap/domain/repositories/location_repository.dart';
+import 'package:nhap/features/nearby/facility_row.dart';
 import 'package:nhap/features/nearby/nearby_providers.dart';
-import 'package:nhap/features/nearby/rank_facilities.dart';
 
 /// Emergency units in order of distance. Asks for a district when the phone's
 /// position is not known. Works with no internet. Does not scroll by itself.
@@ -41,8 +36,12 @@ class NearestFacilitiesView extends ConsumerWidget {
           const SizedBox(height: 12),
           if (value.isEmpty)
             const Text('No emergency units are saved on this phone.'),
-          for (final item in value)
-            _FacilityCard(item: item, showDistance: origin.district == null),
+          for (final (index, item) in value.indexed)
+            FacilityRow(
+              facility: item.facility,
+              number: index + 1,
+              distanceKm: origin.district == null ? item.distanceKm : null,
+            ),
         ],
         // Loading the bundled copy takes a moment; finding a position can take
         // many seconds, so the district button is there from the start.
@@ -123,31 +122,28 @@ class _LocationNeeded extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Card(
-          margin: EdgeInsets.zero,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
-            child: Column(
-              children: [
-                const CircleAvatar(
-                  radius: 26,
-                  backgroundColor: AppColors.primaryTint,
-                  child: Icon(
-                    Icons.location_on_outlined,
-                    size: 26,
-                    color: AppColors.primary,
-                  ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          child: Column(
+            children: [
+              const CircleAvatar(
+                radius: 26,
+                backgroundColor: AppColors.primaryTint,
+                child: Icon(
+                  Icons.location_on_outlined,
+                  size: 26,
+                  color: AppColors.primary,
                 ),
-                const SizedBox(height: 8),
-                Text(
-                  title,
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.titleLarge,
-                ),
-                const SizedBox(height: 8),
-                SecondaryText(message, textAlign: TextAlign.center),
-              ],
-            ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                title,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+              const SizedBox(height: 8),
+              SecondaryText(message, textAlign: TextAlign.center),
+            ],
           ),
         ),
         const SizedBox(height: 12),
@@ -209,98 +205,6 @@ void _fixLocation(WidgetRef ref, LocationProblem? problem) {
   unawaited(
     _needsSettings(problem) ? origin.openSettings() : origin.usePhoneLocation(),
   );
-}
-
-class _FacilityCard extends ConsumerWidget {
-  const _FacilityCard({required this.item, required this.showDistance});
-
-  final RankedFacility item;
-  final bool showDistance;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final facility = item.facility;
-    final (status, statusColor) = _status(facility.operationalStatus);
-    return Card(
-      margin: const EdgeInsets.only(bottom: 10),
-      child: Padding(
-        padding: const EdgeInsets.all(14),
-        child: Row(
-          spacing: 10,
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    facility.name,
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
-                  SecondaryText(
-                    [
-                      showDistance
-                          ? formatDistance(item.distanceKm)
-                          : facility.district,
-                      'emergency',
-                      for (final extra in facility.capabilities)
-                        extra.toLowerCase(),
-                    ].join(', '),
-                  ),
-                  Text(
-                    status,
-                    style: TextStyle(
-                      color: statusColor,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  LastUpdatedLabel(facility.updatedAt),
-                ],
-              ),
-            ),
-            RoundIconButton(
-              icon: Icons.near_me_outlined,
-              label: 'Navigate to ${facility.name}',
-              background: AppColors.primaryTint,
-              foreground: AppColors.primary,
-              onPressed: () => openDirections(
-                context,
-                ref,
-                Coordinates(
-                  latitude: facility.latitude,
-                  longitude: facility.longitude,
-                ),
-              ),
-            ),
-            RoundIconButton(
-              icon: Icons.phone_outlined,
-              label: 'Call ${facility.name}',
-              background: AppColors.primary,
-              foreground: AppColors.card,
-              onPressed: () =>
-                  callNumber(context, ref, facility.emergencyPhone),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  static (String, Color) _status(OperationalStatus status) => switch (status) {
-    OperationalStatus.open => ('Open', AppColors.onDuty),
-    OperationalStatus.limited => ('Limited service', AppColors.pending),
-    OperationalStatus.equipmentDown => (
-      'Some equipment not working',
-      AppColors.pending,
-    ),
-    OperationalStatus.closed => ('Closed', AppColors.sos),
-  };
-}
-
-/// "850 m", "1.2 km" or "218 km".
-String formatDistance(double km) {
-  final metres = (km * 100).round() * 10; // To the nearest 10 m.
-  if (metres < 1000) return '$metres m';
-  return '${km.toStringAsFixed(km < 9.95 ? 1 : 0)} km';
 }
 
 Future<void> _chooseDistrict(BuildContext context, WidgetRef ref) async {

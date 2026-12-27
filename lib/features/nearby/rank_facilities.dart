@@ -41,3 +41,10 @@ Coordinates? districtCentre(Iterable<Facility> facilities, String district) {
 
 Coordinates _coordinatesOf(Facility facility) =>
     Coordinates(latitude: facility.latitude, longitude: facility.longitude);
+
+/// "850 m", "1.2 km" or "218 km".
+String formatDistance(double km) {
+  final metres = (km * 100).round() * 10; // To the nearest 10 m.
+  if (metres < 1000) return '$metres m';
+  return '${km.toStringAsFixed(km < 9.95 ? 1 : 0)} km';
+}

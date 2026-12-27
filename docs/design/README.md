@@ -32,6 +32,7 @@ Build with Flutter widgets and the colours in `lib/core/theme`. Do not copy the 
 
 All 97 screens were exported on 2026-12-24, after the changes agreed from the old NHAP app.
 
+- **The SOS map does more than the design** (team decision): pins carry the same numbers as the list, the dashed line says it is not a route, and "Open map" opens a full map that has no design image.
 - **A PNG shows only the first 844 pixels.** On screens that scroll, read the source for the rest: "Doctors near you" on Home, the guides and "Describe the emergency" on SOS, and "Health information" in the Library.
 - **Some PNGs are identical on purpose.** Only the links differ, so build one shared screen for each group: the four "Sign in to book" images (including `Sign in, referral.png`), the five "Create account, ..." images, and the five health consent images.
 - **Guide placeholders are not app text.** "Step title", "Reviewed text to be added", "Subtitle to be added", "Source to be added" and "Draft text. Needs clinical review." must not appear in the finished app. Put in clinically reviewed text and real sources.

@@ -7,6 +7,7 @@ import 'package:nhap/features/first_aid/guide_screen.dart';
 import 'package:nhap/features/first_aid/library_screen.dart';
 import 'package:nhap/features/home/home_screen.dart';
 import 'package:nhap/features/profile/profile_screen.dart';
+import 'package:nhap/features/sos/map_screen.dart';
 import 'package:nhap/features/sos/sos_screen.dart';
 
 /// The app's router. A provider, not a global, so each test gets a fresh one
@@ -40,6 +41,11 @@ GoRouter _createRouter() {
                 path: AppRoutes.sos,
                 builder: (context, state) => const SosScreen(),
                 routes: [
+                  GoRoute(
+                    path: 'map',
+                    parentNavigatorKey: rootKey, // Covers the tab bar.
+                    builder: (context, state) => const MapScreen(),
+                  ),
                   GoRoute(
                     path: 'guides',
                     builder: (context, state) => const LibraryScreen(),

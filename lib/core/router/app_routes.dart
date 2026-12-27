@@ -8,6 +8,7 @@ abstract final class AppRoutes {
   static const String care = '/care';
   static const String profile = '/profile';
 
+  static const String emergencyMap = '$sos/map';
   static const String guides = '$sos/guides';
 
   static String guide(String guideId) => '$guides/$guideId';

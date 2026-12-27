@@ -4,6 +4,7 @@ import 'package:nhap/core/theme/app_colors.dart';
 import 'package:nhap/features/nearby/nearest_facilities_view.dart';
 import 'package:nhap/features/sos/call_buttons.dart';
 import 'package:nhap/features/sos/guide_finder.dart';
+import 'package:nhap/features/sos/map_preview.dart';
 
 /// Lets another screen send the person to the top of SOS, where the nearest
 /// hospitals are. The tab otherwise keeps the place they had scrolled to.
@@ -26,37 +27,61 @@ class SosScreen extends ConsumerWidget {
         slivers: const [
           SliverToBoxAdapter(
             child: Padding(
-              padding: EdgeInsets.fromLTRB(20, 4, 20, 12),
+              padding: EdgeInsets.fromLTRB(20, 4, 20, 10),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  _Header(),
-                  SizedBox(height: 10),
-                  CallButtons(),
-                  SizedBox(height: 12),
-                  NearestFacilitiesView(),
-                ],
+                children: [_Header(), SizedBox(height: 10), CallButtons()],
               ),
             ),
           ),
           // Fills what is left, so the white panel always reaches the bottom.
           SliverFillRemaining(
             hasScrollBody: false,
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: AppColors.card,
-                borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-              ),
-              child: Padding(
-                padding: EdgeInsets.fromLTRB(20, 20, 20, 14),
-                child: GuideFinder(),
-              ),
+            child: Stack(
+              children: [
+                Positioned(
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  height: MapPreview.height,
+                  child: MapPreview(),
+                ),
+                Padding(
+                  padding: EdgeInsets.only(
+                    top: MapPreview.height - MapPreview.covered,
+                  ),
+                  child: _Panel(),
+                ),
+              ],
             ),
           ),
         ],
       ),
     );
   }
+}
+
+class _Panel extends StatelessWidget {
+  const _Panel();
+
+  @override
+  Widget build(BuildContext context) => const DecoratedBox(
+    decoration: BoxDecoration(
+      color: AppColors.card,
+      borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+    ),
+    child: Padding(
+      padding: EdgeInsets.fromLTRB(20, 20, 20, 14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          NearestFacilitiesView(),
+          SizedBox(height: 16),
+          GuideFinder(),
+        ],
+      ),
+    ),
+  );
 }
 
 class _Header extends StatelessWidget {

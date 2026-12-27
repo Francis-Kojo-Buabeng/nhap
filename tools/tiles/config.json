@@ -1,0 +1,21 @@
+{
+  "options": {
+    "paths": {
+      "root": "/usr/src/app/node_modules/tileserver-gl-styles",
+      "fonts": "fonts",
+      "styles": "/tools",
+      "mbtiles": "/data"
+    },
+    "tileMargin": 128
+  },
+  "styles": {
+    "nhap": {
+      "style": "style.json"
+    }
+  },
+  "data": {
+    "v3": {
+      "mbtiles": "ghana.mbtiles"
+    }
+  }
+}

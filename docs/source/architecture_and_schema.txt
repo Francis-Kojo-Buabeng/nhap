@@ -149,8 +149,13 @@ B. PATIENT-SIDE UPGRADES LAYERED ON TOP:
         facilities, first-aid text and emergency numbers are also bundled in
         assets/data/. The app uses whichever copy is newer. SOS never waits for
         sign-in, the network or the Firestore quota.
-      - Zero-cost in-app map using `flutter_map` (OpenStreetMap with package
-        `userAgentPackageName`) + free external Google Maps URL deep links
+      - Zero-cost in-app map using `flutter_map` with small tiles bundled in
+        assets/tiles/: all of Ghana, plus streets around Kumasi, Prestea and
+        Takoradi. Made by tools/tiles/, never downloaded from a tile server.
+        The map must credit OpenStreetMap contributors and OpenMapTiles.
+      - SOS shows a still map with numbered pins that match the list. "Open map"
+        opens a full map to drag, zoom and tap. The dashed line is straight,
+        and says so. Directions use free external Google Maps URL deep links
         (`https://www.google.com/maps/dir/?api=1&destination=lat,lng`) for
         turn-by-turn navigation.
    2. Smart Booking & Zero-Physician Guardrail:
@@ -509,6 +514,7 @@ Clean Folder Structure (lib/):
         └── profile/      (Patient profile, Edit Profile w/ Cancel, offline packs)
 
 Outside lib/:
+  assets/tiles/    bundled map tiles, made by tools/tiles/
   assets/data/     bundled departments, facilities, guides and emergency numbers
   tools/seed/      admin seed script (Firebase Admin SDK, team laptop only)
   firebase/        rules, indexes and emulator tests
