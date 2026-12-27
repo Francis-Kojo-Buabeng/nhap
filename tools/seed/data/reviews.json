@@ -1,0 +1,41 @@
+{
+  "knust_hospital": [
+    { "patientName": "Kwame", "rating": 4, "comment": "Staff explained everything well. I waited about an hour.", "date": "2026-12-12" },
+    { "patientName": "Abena", "rating": 3, "comment": "Clean wards, but the laboratory machine was down so I had to return.", "date": "2026-12-02" },
+    { "patientName": "Yaw", "rating": 5, "comment": "Quick help at the emergency unit at night.", "date": "2026-11-20" },
+    { "patientName": "Efua", "rating": 4, "comment": "The nurses were kind and the signs were easy to follow.", "date": "2026-11-08" },
+    { "patientName": "Kojo", "rating": 4, "comment": "The pharmacy was open late, which helped a lot.", "date": "2026-10-25" }
+  ],
+  "ayeduase_chps": [
+    { "patientName": "Adwoa", "rating": 4, "comment": "Close to home and the nurse listened to me.", "date": "2026-12-09" },
+    { "patientName": "Kofi", "rating": 3, "comment": "Good service, but it closes early.", "date": "2026-11-27" },
+    { "patientName": "Akosua", "rating": 5, "comment": "Very caring staff. I did not wait long.", "date": "2026-11-15" },
+    { "patientName": "Yaw", "rating": 3, "comment": "The waiting area is small and was full.", "date": "2026-10-30" },
+    { "patientName": "Esi", "rating": 4, "comment": "They told me clearly where to go next.", "date": "2026-10-12" }
+  ],
+  "emena_community_hospital": [
+    { "patientName": "Ama", "rating": 5, "comment": "Friendly staff and a clean building.", "date": "2026-12-14" },
+    { "patientName": "Kwabena", "rating": 4, "comment": "The dental clinic was on time.", "date": "2026-12-01" },
+    { "patientName": "Afia", "rating": 4, "comment": "Easy to find and the cost was explained first.", "date": "2026-11-18" },
+    { "patientName": "Kwaku", "rating": 3, "comment": "I waited two hours on a Monday morning.", "date": "2026-11-05" },
+    { "patientName": "Akua", "rating": 5, "comment": "They saw my child quickly.", "date": "2026-10-21" }
+  ],
+  "effia_nkwanta_regional_hospital": [
+    { "patientName": "Ekow", "rating": 4, "comment": "Many services in one place.", "date": "2026-12-10" },
+    { "patientName": "Araba", "rating": 2, "comment": "Long queue at the records desk.", "date": "2026-11-29" },
+    { "patientName": "Kobina", "rating": 5, "comment": "The emergency team acted fast.", "date": "2026-11-16" },
+    { "patientName": "Esi", "rating": 4, "comment": "Clean wards and helpful nurses.", "date": "2026-11-03" },
+    { "patientName": "Kwesi", "rating": 4, "comment": "Parking was hard to find, but the care was good.", "date": "2026-10-19" }
+  ],
+  "prestea_government_hospital": [
+    { "patientName": "Yaa", "rating": 4, "comment": "The midwives were patient and kind.", "date": "2026-12-08" },
+    { "patientName": "Kwame", "rating": 3, "comment": "Good staff, but some equipment was not working.", "date": "2026-11-24" },
+    { "patientName": "Adjoa", "rating": 3, "comment": "I had to go elsewhere for a test.", "date": "2026-11-10" },
+    { "patientName": "Kofi", "rating": 4, "comment": "The outpatient clinic was well organised.", "date": "2026-10-28" }
+  ],
+  "himan_chps": [
+    { "patientName": "Akosua", "rating": 5, "comment": "The nurse visited our community and knew us by name.", "date": "2026-12-05" },
+    { "patientName": "Kojo", "rating": 3, "comment": "Helpful, but only open on weekdays.", "date": "2026-11-13" },
+    { "patientName": "Abena", "rating": 4, "comment": "Short wait and clear advice.", "date": "2026-10-23" }
+  ]
+}

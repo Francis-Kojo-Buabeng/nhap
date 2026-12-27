@@ -311,7 +311,7 @@ C. UNIFIED HOSPITAL DETAIL PAGE (REPLACING NHAP'S 3-CARD HUB + SUB-MENUS):
    - dayOfWeek: int (1 = Monday .. 7 = Sunday)
    - startTime: string ("08:00")
    - endTime: string ("16:00")
-   - nhisCovered: boolean
+   - nhisCovered: boolean (always false at a facility that is not nhisAccredited)
    - estimatedCostGhs: double (cost without NHIS cover; shown when not covered)
    - operationalStatus: string ("OPEN" | "LIMITED" | "EQUIPMENT_DOWN" | "CLOSED")
    - updatedAt: timestamp
@@ -431,7 +431,8 @@ C. UNIFIED HOSPITAL DETAIL PAGE (REPLACING NHAP'S 3-CARD HUB + SUB-MENUS):
 Bundled data (assets/data/): departments.json (the one shared department list),
 facilities.json, knowledge_packs.json and emergency_numbers.json. Each facility
 and guide also has an "id", which becomes its Firestore document ID. The admin seed script reads the same files, so the app
-and Firestore start from one source.
+and Firestore start from one source. The data that is only in Firestore (services, clinicians,
+shifts, reviews and referrals) comes from tools/seed/data/.
 
 Rules the app must follow when it writes (enforced by firebase/firestore.rules):
   - createdAt and lastMessageAt must be the server timestamp, never the phone's

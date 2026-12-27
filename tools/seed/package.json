@@ -1,0 +1,16 @@
+{
+  "name": "nhap-seed",
+  "private": true,
+  "description": "Admin seed script. Runs on a team laptop, never in the app.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "seed": "node seed.js",
+    "remove-user": "node remove-user.js"
+  },
+  "dependencies": {
+    "firebase-admin": "^14.7.0"
+  }
+}
