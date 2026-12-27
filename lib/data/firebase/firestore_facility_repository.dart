@@ -24,6 +24,9 @@ class FirestoreFacilityRepository implements FacilityRepository {
   final _freshSchedules = <String>{};
 
   @override
+  Future<List<Facility>> getBundledFacilities() => _bundled.facilities;
+
+  @override
   Future<List<Facility>> getFacilities() async {
     final bundled = await _bundled.facilities;
     try {

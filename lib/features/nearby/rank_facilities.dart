@@ -1,6 +1,7 @@
 import 'package:nhap/core/utils/haversine_calculator.dart';
 import 'package:nhap/domain/models/coordinates.dart';
 import 'package:nhap/domain/models/facility.dart';
+import 'package:nhap/domain/models/operational_status.dart';
 
 /// A facility and its straight-line distance from the person.
 typedef RankedFacility = ({Facility facility, double distanceKm});
@@ -16,6 +17,11 @@ List<RankedFacility> rankFacilities(
       distanceKm: haversineKm(origin, _coordinatesOf(facility)),
     ),
 ]..sort((a, b) => a.distanceKm.compareTo(b.distanceKm));
+
+/// Whether SOS should send someone here: 24-hour emergency care, and not closed.
+bool isEmergencyUnit(Facility facility) =>
+    facility.has24hrEmergency &&
+    facility.operationalStatus != OperationalStatus.closed;
 
 /// The middle of the facilities in [district], or null if it has none.
 ///

@@ -10,7 +10,11 @@ abstract final class AppColors {
 
   // ── Semantic status ────────────────────────────────────────────────────────
   static const Color onDuty = Color(0xFF15803D); // open / on duty (green)
+  static const Color onDutyTint = Color(0xFFDCFCE7); // behind onDutyText
+  static const Color onDutyText = Color(0xFF166534);
   static const Color sos = Color(0xFFB91C1C); // SOS / closed / alert (red)
+  static const Color sosTint = Color(0xFFFEE2E2); // warning box, behind sosText
+  static const Color sosText = Color(0xFF7F1D1D);
   static const Color pending = Color(
     0xFF92400E,
   ); // pending / cost notice (amber)

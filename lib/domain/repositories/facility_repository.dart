@@ -4,6 +4,10 @@ import 'package:nhap/domain/models/service_schedule.dart';
 
 /// Facilities, their weekly services and their reviews.
 abstract interface class FacilityRepository {
+  /// The copy that ships inside the app. Always answers at once, so a screen
+  /// can show it while [getFacilities] looks for something newer.
+  Future<List<Facility>> getBundledFacilities();
+
   /// Returns the newer of the bundled and saved copies.
   ///
   /// Never waits for sign-in or the network, so SOS can call it on a first

@@ -219,11 +219,13 @@ B. FLAT 4-TAB MOBILE NAVIGATION (ELIMINATING DEEP SCREEN MAZES):
         plus Ghana Emergency (112) (all stored as editable data).
       - Offline-ready nearest emergency map (`flutter_map` + OpenStreetMap) +
         ranked Nearest ER bottom sheet (distance, active trauma/maternity
-        capabilities, 1-tap Call & Navigate).
+        capabilities, 1-tap Call & Navigate). It lists only facilities with
+        24-hour emergency care that are not CLOSED.
       - Guided emergency category chips (Trauma/Bleeding, Maternal/Labor,
         Child Fever, Bites/Poison, Choking) + "Describe the emergency..." text/voice bar
         surfacing matching First-Aid Knowledge Packs with English or Twi audio.
-        The match is by keyword on the phone. The text is never saved or sent.
+        The match is by keyword on the phone, at the start of a word. The text is
+        never saved or sent.
       - One library screen with two headings: Emergency steps, most urgent first,
         and Health information. One guide screen: the red warning box, with a
         Call 193 button, is above the steps in emergency guides and below them
@@ -471,7 +473,8 @@ Clean Folder Structure (lib/):
   lib/
    ├── core/
    │    ├── theme/        (app_colors.dart, app_theme.dart — #0B8468 + semantics)
-   │    ├── router/       (go_router 4-tab SafeArea shell + onboarding/routes)
+   │    ├── router/       (go_router 4-tab SafeArea shell + onboarding/routes;
+   │    │                  app_routes.dart holds the paths)
    │    ├── utils/        (haversine_calculator.dart, intent_launchers.dart)
    │    └── repository_providers.dart (joins each repository interface to its
    │                       implementation; screens read these providers)
@@ -493,7 +496,8 @@ Clean Folder Structure (lib/):
         ├── auth/         (Guest anonymous entry + Patient Email/Password + Google)
         ├── home/         (Discovery feed, facility cards, search & NHIS filters)
         ├── nearby/       (hospitals ranked by distance or district; used by SOS and Home)
-        ├── sos/          (191/192/193 dialers, flutter_map, triage, Knowledge Packs)
+        ├── sos/          (emergency dialers, flutter_map, guide chips and keyword match)
+        ├── first_aid/    (Knowledge Pack guide screens)
         ├── hospital/     (Unified 4-tab Hospital Detail, Doctor Info Sheet, Shifts)
         ├── care/         (My Care tab: Appointments, Doctor Chats, Referrals switcher)
         ├── booking/      (3-step Appointment Booking + NHIS cover or cost preview)
