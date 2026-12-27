@@ -97,6 +97,8 @@ abstract final class AppTheme {
   // ── Outlined buttons: same pill, emerald border ────────────────────────────
   static final _outlinedButtonTheme = OutlinedButtonThemeData(
     style: OutlinedButton.styleFrom(
+      // White, because emerald text on the page colour is too faint to read.
+      backgroundColor: AppColors.card,
       foregroundColor: AppColors.primary,
       minimumSize: const Size(0, 48),
       shape: const StadiumBorder(),

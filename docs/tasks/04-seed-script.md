@@ -1,6 +1,6 @@
 ---
 title: "Task 4: Seed script"
-status: in-progress
+status: done
 owner: D1
 weeks: 4
 ---

@@ -11,6 +11,7 @@ weeks: 8 to 9
 
 - Turn on the Google provider in the Firebase console, and add the SHA-1 fingerprint of every laptop's debug key and of the release key. Google sign-in fails on Android builds signed with a key that is not listed.
 - Read the current docs for `google_sign_in` on pub.dev and for account linking on firebase.google.com. Do not write the calls from memory.
+- The app already refreshes facilities once at launch, before the guest is signed in, so that read is refused. Refresh again once sign-in succeeds (`facilitiesProvider.notifier.refresh()`).
 
 ## Inputs
 

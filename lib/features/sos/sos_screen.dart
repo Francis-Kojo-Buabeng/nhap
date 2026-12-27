@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nhap/features/nearby/nearest_facilities_view.dart';
 
 class SosScreen extends StatelessWidget {
   const SosScreen({super.key});
@@ -7,9 +8,7 @@ class SosScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Emergency')),
-      body: Center(
-        child: Text('SOS', style: Theme.of(context).textTheme.headlineSmall),
-      ),
+      body: const NearestFacilitiesView(),
     );
   }
 }

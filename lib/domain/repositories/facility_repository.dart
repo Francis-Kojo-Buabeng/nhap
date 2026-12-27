@@ -20,13 +20,15 @@ abstract interface class FacilityRepository {
   /// Returns one facility from the local copy, or null if the ID is unknown.
   Future<Facility?> getFacility(String facilityId);
 
-  /// Returns every service for the week, reading saved data first.
+  /// Returns every service for the week, reading saved data first. Saved data
+  /// is also updated in the background, once per launch, for the next visit.
   ///
   /// Throws a `DataUnavailableException` if nothing is saved and the server
   /// cannot be reached.
   Future<List<ServiceSchedule>> getServiceSchedules(String facilityId);
 
-  /// Returns up to [limit] reviews, newest first.
+  /// Returns up to [limit] reviews, newest first. Asks the server first, and
+  /// uses saved reviews when it cannot be reached.
   ///
   /// For the next page, pass the last review's `createdAt` as [before].
   /// Throws a `DataUnavailableException` if nothing is saved and the server
@@ -41,5 +43,8 @@ abstract interface class FacilityRepository {
   ///
   /// Registered patients only. The server sets `createdAt`. Clients cannot
   /// change the facility's `averageRating` or `reviewCount`.
+  ///
+  /// Returns as soon as the review is saved on the device, without waiting for
+  /// the server. If the server rejects it, it disappears from [getReviews].
   Future<void> saveReview(String facilityId, FacilityReview review);
 }
