@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nhap/core/device_providers.dart';
 import 'package:nhap/core/repository_providers.dart';
+import 'package:nhap/core/session_providers.dart';
 import 'package:nhap/core/theme/app_colors.dart';
 import 'package:nhap/domain/models/clinician.dart';
 import 'package:nhap/domain/models/month_shift_roster.dart';
@@ -26,7 +27,8 @@ final nearbyDoctorsProvider = FutureProvider.autoDispose<List<Clinician>>((
           .join('/'),
     ),
   );
-  // Look again when the internet comes back.
+  // Look again after sign-in, and when the internet comes back.
+  ref.watch(currentUidProvider);
   ref.watch(isConnectedProvider.select((connected) => connected.value));
   if (ids == null || ids.isEmpty) return const [];
   final roster = ref.watch(rosterRepositoryProvider);

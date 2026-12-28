@@ -10,6 +10,7 @@ import 'package:nhap/domain/models/knowledge_pack.dart';
 import 'package:nhap/domain/models/month_shift_roster.dart';
 import 'package:nhap/domain/models/operational_status.dart';
 import 'package:nhap/domain/models/service_schedule.dart';
+import 'package:nhap/domain/repositories/auth_repository.dart';
 import 'package:nhap/domain/repositories/clip_player.dart';
 import 'package:nhap/domain/repositories/connection_repository.dart';
 import 'package:nhap/domain/repositories/data_unavailable_exception.dart';
@@ -35,6 +36,7 @@ Facility buildFacility(
   double averageRating = 0,
   int reviewCount = 0,
   List<OpeningHours> openingHours = const [],
+  List<FacilityDepartment> departments = const [],
 }) => Facility(
   id: id,
   name: name ?? id,
@@ -47,7 +49,7 @@ Facility buildFacility(
   latitude: latitude,
   longitude: longitude,
   deskPhone: '0300000011',
-  whatsappPhone: '',
+  whatsappPhone: '233300000012',
   emergencyPhone: '0300000013',
   nhisAccredited: nhisAccredited,
   has24hrEmergency: has24hrEmergency,
@@ -56,7 +58,7 @@ Facility buildFacility(
   operationalStatus: operationalStatus,
   averageRating: averageRating,
   reviewCount: reviewCount,
-  departments: const [],
+  departments: departments,
   capabilities: const [],
   openingHours: openingHours,
   updatedAt: updatedAt ?? testDate,
@@ -65,10 +67,20 @@ Facility buildFacility(
 /// A phone with no internet: refreshing gives back [facilities] unless
 /// [refreshed] is set.
 class FakeFacilityRepository implements FacilityRepository {
-  FakeFacilityRepository({this.facilities = const [], this.refreshed});
+  FakeFacilityRepository({
+    this.facilities = const [],
+    this.refreshed,
+    this.services,
+    this.reviews,
+  });
 
   final List<Facility> facilities;
   final List<Facility>? refreshed;
+
+  /// Null means none are saved and there is no internet.
+  List<ServiceSchedule>? services;
+  List<FacilityReview>? reviews;
+  int refreshes = 0;
 
   @override
   Future<List<Facility>> getBundledFacilities() async => facilities;
@@ -77,26 +89,95 @@ class FakeFacilityRepository implements FacilityRepository {
   Future<List<Facility>> getFacilities() async => facilities;
 
   @override
-  Future<List<Facility>> refreshFacilities() async => refreshed ?? facilities;
+  Future<List<Facility>> refreshFacilities() async {
+    refreshes++;
+    return refreshed ?? facilities;
+  }
 
   @override
   Future<Facility?> getFacility(String facilityId) async =>
       facilities.where((f) => f.id == facilityId).firstOrNull;
 
   @override
-  Future<List<ServiceSchedule>> getServiceSchedules(String facilityId) =>
-      throw const DataUnavailableException();
+  Future<List<ServiceSchedule>> getServiceSchedules(String facilityId) async =>
+      services ?? (throw const DataUnavailableException());
 
   @override
   Future<List<FacilityReview>> getReviews(
     String facilityId, {
     int limit = 20,
     DateTime? before,
-  }) => throw const DataUnavailableException();
+  }) async => reviews ?? (throw const DataUnavailableException());
 
   @override
   Future<void> saveReview(String facilityId, FacilityReview review) =>
       throw const DataUnavailableException();
+}
+
+ServiceSchedule buildService(
+  String name, {
+  String departmentName = 'Eye care',
+  int dayOfWeek = 1,
+  String startTime = '08:00',
+  String endTime = '17:00',
+  bool nhisCovered = true,
+  double estimatedCostGhs = 20,
+  OperationalStatus operationalStatus = OperationalStatus.open,
+}) => ServiceSchedule(
+  id: '${name}_$dayOfWeek',
+  departmentName: departmentName,
+  serviceName: name,
+  iconKey: 'eye',
+  dayOfWeek: dayOfWeek,
+  startTime: startTime,
+  endTime: endTime,
+  nhisCovered: nhisCovered,
+  estimatedCostGhs: estimatedCostGhs,
+  operationalStatus: operationalStatus,
+  updatedAt: testDate,
+);
+
+FacilityReview buildReview(String name, int rating) => FacilityReview(
+  patientUid: name,
+  patientName: name,
+  rating: rating,
+  comment: 'Comment by $name',
+  createdAt: testDate,
+);
+
+/// Nobody is signed in until [signInAsGuest], unless [user] is given.
+class FakeAuthRepository implements AuthRepository {
+  FakeAuthRepository({this._user, this.isOnline = true});
+
+  AuthUser? _user;
+  bool isOnline;
+  int guestSignIns = 0;
+  final _changes = StreamController<AuthUser?>.broadcast();
+
+  void become(AuthUser user) => _changes.add(_user = user);
+
+  @override
+  AuthUser? get currentUser => _user;
+
+  @override
+  Stream<AuthUser?> watchUser() => Stream.multi((listener) {
+    listener.add(_user);
+    final changes = _changes.stream.listen(listener.add);
+    // Not returned: its future never ends inside a widget test's fake time.
+    listener.onCancel = () => unawaited(changes.cancel());
+  });
+
+  @override
+  Future<AuthUser> signInAsGuest() async {
+    guestSignIns++;
+    if (!isOnline) throw const AuthException(AuthFailure.networkUnavailable);
+    const guest = AuthUser(uid: 'guest', isGuest: true);
+    become(guest);
+    return guest;
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
 Clinician buildClinician(

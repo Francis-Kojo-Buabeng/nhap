@@ -488,6 +488,8 @@ Clean Folder Structure (lib/):
    │    │                  date_text.dart)
    │    ├── widgets/      (components shared by several features)
    │    ├── device_providers.dart (connection state, and the time in Ghana)
+   │    ├── session_providers.dart (who is signed in; signs in a guest in the
+   │    │                  background)
    │    └── repository_providers.dart (joins each repository interface to its
    │                       implementation; screens read these providers)
    ├── domain/
@@ -501,7 +503,7 @@ Clean Folder Structure (lib/):
    │                       ReferralRepository, LocationRepository,
    │                       SettingsRepository, ConnectionRepository, ClipPlayer)
    ├── data/
-   │    ├── firebase/     (Firestore repository implementations with
+   │    ├── firebase/     (Firebase sign-in, and Firestore repositories with
    │    │                  offline persistence enabled)
    │    ├── bundled/      (reads assets/data/ for a first launch with no internet)
    │    └── device/       (the phone's position, never saved or sent; saved

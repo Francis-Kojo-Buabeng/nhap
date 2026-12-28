@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nhap/core/router/app_router.dart';
+import 'package:nhap/core/session_providers.dart';
 import 'package:nhap/core/theme/app_theme.dart';
 
 void main() {
@@ -20,6 +21,8 @@ class NhapApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // Keeps the background guest sign-in running. No screen waits for it.
+    ref.listen(guestSignInProvider, (_, _) {});
     return MaterialApp.router(
       title: 'NHAP',
       theme: AppTheme.light,

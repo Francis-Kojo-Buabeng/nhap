@@ -26,6 +26,7 @@ Future<List<String>> pumpApp(
   WidgetTester tester, {
   required FacilityRepository facilities,
   FakeRosterRepository? roster,
+  FakeAuthRepository? auth,
   SettingsRepository? settings,
   DevicePosition? position,
   DevicePosition? lastKnown,
@@ -42,6 +43,7 @@ Future<List<String>> pumpApp(
         rosterRepositoryProvider.overrideWithValue(
           roster ?? FakeRosterRepository(),
         ),
+        authRepositoryProvider.overrideWithValue(auth ?? FakeAuthRepository()),
         emergencyRepositoryProvider.overrideWithValue(
           FakeEmergencyRepository(guides: [buildGuide('burns')]),
         ),

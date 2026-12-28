@@ -17,6 +17,7 @@ abstract final class AppRoutes {
   static const String homeGuides = '$home/guides';
 
   static String hospital(String facilityId) => '$hospitals/$facilityId';
+  static String reviews(String facilityId) => '${hospital(facilityId)}/reviews';
 
   // Holding screens until their tasks are built.
   static const String signIn = '/sign-in';

@@ -10,6 +10,7 @@ import 'package:nhap/features/home/home_screen.dart';
 import 'package:nhap/features/home/hospital_list_screen.dart';
 import 'package:nhap/features/home/search_screen.dart';
 import 'package:nhap/features/hospital/hospital_screen.dart';
+import 'package:nhap/features/hospital/reviews_screen.dart';
 import 'package:nhap/features/onboarding/onboarding_screen.dart';
 import 'package:nhap/features/onboarding/splash_screen.dart';
 import 'package:nhap/features/onboarding/welcome_screen.dart';
@@ -91,6 +92,14 @@ GoRouter _createRouter() {
                     builder: (context, state) => HospitalScreen(
                       facilityId: state.pathParameters['facilityId']!,
                     ),
+                    routes: [
+                      GoRoute(
+                        path: 'reviews',
+                        builder: (context, state) => ReviewsScreen(
+                          facilityId: state.pathParameters['facilityId']!,
+                        ),
+                      ),
+                    ],
                   ),
                   // The same library as in SOS, so Back returns to Home.
                   GoRoute(

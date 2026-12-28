@@ -169,6 +169,7 @@ void main() {
     );
     expect(find.text(hospitals.first.name), findsOneWidget);
     await tapOn(tester, find.text(hospitals.first.name));
+    await tapOn(tester, find.text('About'));
     expect(find.text(hospitals.first.aboutFullText), findsOneWidget);
   });
 
@@ -312,9 +313,9 @@ void main() {
       (find.text('Doctor chat'), 'You cannot chat with a doctor'),
       (find.text('First aid'), 'First-aid guides'),
       (find.text('See all'), 'Find a hospital'),
-      (find.text('KNUST').first, 'About'),
+      (find.text('KNUST').first, 'Directions'),
       (_button('Book at CHPS'), 'Call CHPS'),
-      (find.text('Dr. Mark', skipOffstage: false), 'About'),
+      (find.text('Dr. Mark', skipOffstage: false), 'Directions'),
       (
         find.text('Community forum', skipOffstage: false),
         'The forum is not open yet',
@@ -500,7 +501,7 @@ void main() {
     );
     await tapOn(tester, find.text('CHPS'));
     await expectAccessible(tester);
-    for (final label in ['Call desk', 'Navigate']) {
+    for (final label in ['Call desk', 'Directions']) {
       await tester.scrollUntilVisible(
         find.text(label),
         100,

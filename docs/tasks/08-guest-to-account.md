@@ -11,9 +11,9 @@ weeks: 8 to 9
 
 - Turn on the Google provider in the Firebase console, and add the SHA-1 fingerprint of every laptop's debug key and of the release key. Google sign-in fails on Android builds signed with a key that is not listed.
 - Read the current docs for `google_sign_in` on pub.dev and for account linking on firebase.google.com. Do not write the calls from memory.
-- The app already refreshes facilities once at launch, before the guest is signed in, so that read is refused. Refresh again once sign-in succeeds (`facilitiesProvider.notifier.refresh()`).
+- Guest sign-in is already done (Task 7): `guestSignInProvider` in `lib/core/session_providers.dart`. Facilities, services and doctors load again by themselves after sign-in. Fill in the methods of `FirebaseAuthRepository` that throw `UnimplementedError`.
 - Replace `SignInHoldingScreen` in `lib/features/coming_soon/`, and keep its route. Home always says "Browsing as guest": change it for signed-in people.
-- Doctors can be read only when signed in. Once sign-in succeeds, also run `ref.invalidate(nearbyDoctorsProvider)`, so "Doctors near you" appears.
+- Add the review form to `ReviewsScreen` ([About and reviews](../design/About%20and%20reviews.png)). It needs the person's first name, so today the screen has a "Sign in to write a review" button instead. `saveReview` is already in `FacilityRepository`.
 
 ## Inputs
 

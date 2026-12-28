@@ -16,6 +16,17 @@ String placeAndNhis(ListedFacility item) {
   return '$place, NHIS $nhis';
 }
 
+String levelName(FacilityLevel level) => switch (level) {
+  FacilityLevel.districtHospital => 'District hospital',
+  FacilityLevel.universityHospital => 'University hospital',
+  FacilityLevel.regionalHospital => 'Regional hospital',
+  FacilityLevel.communityHospital => 'Community hospital',
+  FacilityLevel.polyclinic => 'Polyclinic',
+  FacilityLevel.healthCentre => 'Health centre',
+  FacilityLevel.chps => 'Community clinic (CHPS)',
+  FacilityLevel.other => 'Health facility',
+};
+
 /// The status word in lists. Outside opening hours it says "Closed now",
 /// because "Open" at midnight would send someone to a locked door.
 (String, Color) statusOf(Facility facility, DateTime now) {
