@@ -182,12 +182,21 @@ class _DoctorRow extends StatelessWidget {
 }
 
 /// The two roster buttons, always in view under the Doctors tab. Hidden when
-/// there are no doctors to show in them. Large text is made to fit, so they do
-/// not cover the list on a small phone.
+/// there are no doctors to show in them. Large text wraps, and grows only a
+/// little, so they do not cover the list on a small phone.
 class DoctorsTabButtons extends ConsumerWidget {
   const DoctorsTabButtons(this.facilityId, {super.key});
 
   final String facilityId;
+
+  // Not a FittedBox: that shrinks large text back to about the normal size.
+  static Widget _label(String text) => MediaQuery.withClampedTextScaling(
+    maxScaleFactor: 1.3,
+    child: Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Text(text, textAlign: TextAlign.center),
+    ),
+  );
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -207,10 +216,7 @@ class DoctorsTabButtons extends ConsumerWidget {
               ),
               onPressed: () =>
                   unawaited(context.push(AppRoutes.shifts(facilityId))),
-              child: const FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text('Month calendar'),
-              ),
+              child: _label('Month calendar'),
             ),
           ),
           Expanded(
@@ -220,10 +226,7 @@ class DoctorsTabButtons extends ConsumerWidget {
               ),
               onPressed: () =>
                   unawaited(context.push(AppRoutes.rosters(facilityId))),
-              child: const FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text('Department rosters'),
-              ),
+              child: _label('Department rosters'),
             ),
           ),
         ],
