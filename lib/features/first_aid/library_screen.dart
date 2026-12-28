@@ -6,6 +6,7 @@ import 'package:nhap/core/theme/app_colors.dart';
 import 'package:nhap/core/widgets/screen_header.dart';
 import 'package:nhap/core/widgets/section_heading.dart';
 import 'package:nhap/domain/models/knowledge_pack.dart';
+import 'package:nhap/features/first_aid/guide_audio.dart';
 import 'package:nhap/features/sos/emergency_providers.dart';
 
 /// Every first-aid guide, most urgent first. Works with no internet.
@@ -15,8 +16,7 @@ class LibraryScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final guides = ref.watch(guidesProvider).value ?? const <KnowledgePack>[];
-    final hasAudio =
-        guides.isNotEmpty && guides.every((g) => g.audioAssets.isNotEmpty);
+    final hasAudio = guides.isNotEmpty && guides.every(hasRecording);
     return Scaffold(
       body: SafeArea(
         bottom: false,

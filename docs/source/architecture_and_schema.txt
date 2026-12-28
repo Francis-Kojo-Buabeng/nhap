@@ -488,23 +488,27 @@ Clean Folder Structure (lib/):
    ├── domain/
    │    ├── models/       (Facility, ServiceSchedule, Clinician, MonthShiftRoster,
    │    │                  Appointment, ConsultationThread, ChatMessage, KnowledgePack,
-   │    │                  Referral, EmergencyNumber, FacilityReview, UserProfile)
+   │    │                  Referral, EmergencyNumber, FacilityReview, UserProfile,
+   │    │                  AudioLanguage: the one language list)
    │    └── repositories/ (FacilityRepository, RosterRepository, BookingRepository,
    │                       ConsultationRepository, EmergencyRepository, AuthRepository,
    │                       ProfileRepository, AccountDeletionRepository,
-   │                       ReferralRepository, LocationRepository)
+   │                       ReferralRepository, LocationRepository,
+   │                       SettingsRepository, ConnectionRepository, ClipPlayer)
    ├── data/
    │    ├── firebase/     (Firestore repository implementations with
    │    │                  offline persistence enabled)
    │    ├── bundled/      (reads assets/data/ for a first launch with no internet)
-   │    └── device/       (the phone's position; never saved or sent)
+   │    └── device/       (the phone's position, never saved or sent; saved
+   │                       choices; connection state; audio player)
    └── features/
         ├── onboarding/   (Branded splash + 3-slide skippable onboarding tour)
         ├── auth/         (Guest anonymous entry + Patient Email/Password + Google)
         ├── home/         (Discovery feed, facility cards, search & NHIS filters)
         ├── nearby/       (hospitals ranked by distance or district; used by SOS and Home)
         ├── sos/          (emergency dialers, flutter_map, guide chips and keyword match)
-        ├── first_aid/    (Knowledge Pack library and guide screens)
+        ├── first_aid/    (Knowledge Pack library and guide screens, audio player
+        │                  and language picker)
         ├── hospital/     (Unified 4-tab Hospital Detail, Doctor Info Sheet, Shifts)
         ├── care/         (My Care tab: Appointments, Doctor Chats, Referrals switcher)
         ├── booking/      (3-step Appointment Booking + NHIS cover or cost preview)

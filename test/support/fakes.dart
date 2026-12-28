@@ -8,10 +8,13 @@ import 'package:nhap/domain/models/facility_review.dart';
 import 'package:nhap/domain/models/knowledge_pack.dart';
 import 'package:nhap/domain/models/operational_status.dart';
 import 'package:nhap/domain/models/service_schedule.dart';
+import 'package:nhap/domain/repositories/clip_player.dart';
+import 'package:nhap/domain/repositories/connection_repository.dart';
 import 'package:nhap/domain/repositories/data_unavailable_exception.dart';
 import 'package:nhap/domain/repositories/emergency_repository.dart';
 import 'package:nhap/domain/repositories/facility_repository.dart';
 import 'package:nhap/domain/repositories/location_repository.dart';
+import 'package:nhap/domain/repositories/settings_repository.dart';
 
 final testDate = DateTime.utc(2026, 12, 26, 12);
 
@@ -93,6 +96,7 @@ KnowledgePack buildGuide(
   KnowledgeKind kind = KnowledgeKind.emergency,
   int sortOrder = 1,
   List<String> keywords = const [],
+  Map<String, String> audioAssets = const {},
 }) => KnowledgePack(
   id: id,
   kind: kind,
@@ -104,7 +108,7 @@ KnowledgePack buildGuide(
   warningText: 'Get medical help if it does not stop.',
   sources: const [],
   keywords: keywords,
-  audioAssets: const {},
+  audioAssets: audioAssets,
   updatedAt: testDate,
 );
 
@@ -188,6 +192,93 @@ class FakeLocationRepository implements LocationRepository {
   @override
   Future<void> openSettings(LocationProblem problem) async =>
       openedSettings.add(problem);
+}
+
+class FakeSettingsRepository implements SettingsRepository {
+  FakeSettingsRepository([this.code]);
+
+  String? code;
+
+  /// Set this to hold back the saved code.
+  Future<void>? delay;
+
+  @override
+  Future<String?> getAudioLanguageCode() async {
+    final saved = code;
+    await delay;
+    return saved;
+  }
+
+  @override
+  Future<void> saveAudioLanguageCode(String code) async => this.code = code;
+}
+
+class FakeConnectionRepository implements ConnectionRepository {
+  FakeConnectionRepository({this.isConnected = true});
+
+  final bool isConnected;
+
+  @override
+  Stream<bool> watchIsConnected() => Stream.value(isConnected);
+}
+
+/// A 48 second clip that moves only when a test calls [moveTo].
+class FakeClipPlayer implements ClipPlayer {
+  FakeClipPlayer({this.unreadable = const {}});
+
+  static const duration = Duration(seconds: 48);
+
+  /// Listed files that will not open.
+  final Set<String> unreadable;
+  final _progress = StreamController<ClipProgress>.broadcast();
+  String? path;
+  bool isPlaying = false;
+  bool isDisposed = false;
+  Duration position = Duration.zero;
+
+  void moveTo(Duration time) {
+    position = time;
+    _progress.add((
+      isPlaying: isPlaying,
+      isFinished: time >= duration,
+      position: time,
+      duration: duration,
+    ));
+  }
+
+  @override
+  Future<bool> load(String assetPath) async {
+    path = assetPath;
+    return !unreadable.contains(assetPath);
+  }
+
+  @override
+  Future<void> play() async {
+    isPlaying = true;
+    moveTo(position);
+  }
+
+  @override
+  Future<void> pause() async {
+    isPlaying = false;
+    moveTo(position);
+  }
+
+  @override
+  Future<void> rewind() async {
+    isPlaying = false;
+    moveTo(Duration.zero);
+  }
+
+  @override
+  Stream<ClipProgress> get progress => _progress.stream;
+
+  @override
+  Future<void> dispose() async {
+    isDisposed = true;
+    isPlaying = false;
+    await _progress.close();
+  }
 }
 
 /// Firestore in memory. Like the real one, a server read fills the cache.

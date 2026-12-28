@@ -1,13 +1,19 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nhap/data/bundled/bundled_data.dart';
+import 'package:nhap/data/device/device_connection_repository.dart';
 import 'package:nhap/data/device/geolocator_location_repository.dart';
+import 'package:nhap/data/device/just_audio_clip_player.dart';
+import 'package:nhap/data/device/preferences_settings_repository.dart';
 import 'package:nhap/data/firebase/document_store.dart';
 import 'package:nhap/data/firebase/firestore_connection.dart';
 import 'package:nhap/data/firebase/firestore_emergency_repository.dart';
 import 'package:nhap/data/firebase/firestore_facility_repository.dart';
+import 'package:nhap/domain/repositories/clip_player.dart';
+import 'package:nhap/domain/repositories/connection_repository.dart';
 import 'package:nhap/domain/repositories/emergency_repository.dart';
 import 'package:nhap/domain/repositories/facility_repository.dart';
 import 'package:nhap/domain/repositories/location_repository.dart';
+import 'package:nhap/domain/repositories/settings_repository.dart';
 
 // The one place that joins the domain interfaces to their implementations.
 // Screens read these providers and see only the interfaces. Tests override them.
@@ -34,4 +40,17 @@ final emergencyRepositoryProvider = Provider<EmergencyRepository>(
 
 final locationRepositoryProvider = Provider<LocationRepository>(
   (ref) => const GeolocatorLocationRepository(),
+);
+
+final settingsRepositoryProvider = Provider<SettingsRepository>(
+  (ref) => PreferencesSettingsRepository(),
+);
+
+final connectionRepositoryProvider = Provider<ConnectionRepository>(
+  (ref) => DeviceConnectionRepository(),
+);
+
+/// Makes a new player. Whoever makes one must dispose it.
+final clipPlayerFactoryProvider = Provider<ClipPlayer Function()>(
+  (ref) => JustAudioClipPlayer.new,
 );

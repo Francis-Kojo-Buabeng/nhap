@@ -6,6 +6,7 @@ import 'package:nhap/core/theme/app_colors.dart';
 import 'package:nhap/core/utils/date_text.dart';
 import 'package:nhap/core/widgets/secondary_text.dart';
 import 'package:nhap/core/widgets/section_heading.dart';
+import 'package:nhap/core/widgets/sheet_header.dart';
 import 'package:nhap/domain/models/facility.dart';
 import 'package:nhap/domain/repositories/location_repository.dart';
 import 'package:nhap/features/nearby/facility_row.dart';
@@ -233,22 +234,9 @@ class _DistrictSheet extends ConsumerWidget {
       shrinkWrap: true,
       padding: const EdgeInsets.symmetric(vertical: 12),
       children: [
-        Padding(
-          padding: const EdgeInsets.only(left: 16, right: 8),
-          child: Row(
-            children: [
-              Expanded(
-                child: Text(
-                  'Choose your district',
-                  style: Theme.of(context).textTheme.titleLarge,
-                ),
-              ),
-              TextButton(
-                onPressed: () => Navigator.pop(context),
-                child: const Text('Close'),
-              ),
-            ],
-          ),
+        const Padding(
+          padding: EdgeInsets.only(left: 16, right: 8),
+          child: SheetHeader('Choose your district'),
         ),
         for (final district in districts)
           ListTile(

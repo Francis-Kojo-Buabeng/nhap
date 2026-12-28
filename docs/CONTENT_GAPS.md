@@ -25,7 +25,7 @@ It follows the [NHIA benefits page](https://www.nhis.gov.gh/benefits), read on 2
 
 ## Audio
 
-None is recorded yet. Each guide needs an English and a Twi file, 30 in all, named `assets/audio/<guide id>_en.mp3` and `assets/audio/<guide id>_tw.mp3`. Twi needs a fluent speaker, after the clinical review. When a file exists, add it to that guide's `audioAssets`. A test fails if a guide lists a file that is not there.
+None is recorded yet. Each guide needs an English and a Twi file, 30 in all, named `assets/audio/<guide id>_en.mp3` and `assets/audio/<guide id>_tw.mp3`. Twi needs a fluent speaker, after the clinical review. When the first files exist, add `- assets/audio/` under `assets:` in `pubspec.yaml`. Then list each file in its guide's `audioAssets`. A guide shows its audio controls only once it has an English file. Tests fail if a guide lists a file that is not there, or has Twi without English.
 
 ## Photos
 

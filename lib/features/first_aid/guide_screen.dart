@@ -8,6 +8,8 @@ import 'package:nhap/core/widgets/last_updated_label.dart';
 import 'package:nhap/core/widgets/screen_header.dart';
 import 'package:nhap/core/widgets/section_heading.dart';
 import 'package:nhap/domain/models/knowledge_pack.dart';
+import 'package:nhap/features/first_aid/audio_panel.dart';
+import 'package:nhap/features/first_aid/guide_audio.dart';
 import 'package:nhap/features/sos/emergency_providers.dart';
 import 'package:nhap/features/sos/sos_screen.dart';
 
@@ -70,16 +72,29 @@ class _Guide extends StatelessWidget {
   Widget build(BuildContext context) {
     final isEmergency = guide.kind == KnowledgeKind.emergency;
     final warning = _WarningBox(guide.warningText);
+    const sides = EdgeInsets.symmetric(horizontal: 16);
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
+      padding: const EdgeInsets.only(top: 4, bottom: 16),
       children: [
-        if (isEmergency) warning,
-        for (final (index, step) in guide.steps.indexed)
-          _StepCard(number: index + 1, step: step),
-        if (!isEmergency) warning,
-        _Sources(guide.sources),
-        const SizedBox(height: 8),
-        LastUpdatedLabel(guide.updatedAt),
+        if (isEmergency) Padding(padding: sides, child: warning),
+        if (hasRecording(guide)) ...[
+          AudioPanel(guide),
+          const SizedBox(height: 8),
+        ],
+        Padding(
+          padding: sides,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final (index, step) in guide.steps.indexed)
+                _StepCard(number: index + 1, step: step),
+              if (!isEmergency) warning,
+              _Sources(guide.sources),
+              const SizedBox(height: 8),
+              LastUpdatedLabel(guide.updatedAt),
+            ],
+          ),
+        ),
       ],
     );
   }
