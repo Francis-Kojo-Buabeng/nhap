@@ -24,6 +24,7 @@ class Appointment {
     this.clinicianId,
     this.clinicianName,
     required this.departmentName,
+    this.serviceName,
     required this.appointmentDate,
     required this.timeSlot,
     this.reason,
@@ -49,6 +50,7 @@ class Appointment {
       clinicianId: reader.stringOrNull('clinicianId'),
       clinicianName: reader.stringOrNull('clinicianName'),
       departmentName: reader.string('departmentName'),
+      serviceName: reader.stringOrNull('serviceName'),
       appointmentDate: reader.string('appointmentDate'),
       timeSlot: reader.string('timeSlot'),
       reason: reader.stringOrNull('reason'),
@@ -69,6 +71,10 @@ class Appointment {
   final String? clinicianId;
   final String? clinicianName;
   final String departmentName;
+
+  /// What the visit is for. One department can have services with different days
+  /// and costs.
+  final String? serviceName;
 
   /// "YYYY-MM-DD". Kept as text so a time zone can never shift the day.
   final String appointmentDate;
@@ -99,6 +105,7 @@ class Appointment {
     'clinicianId': ?clinicianId,
     'clinicianName': ?clinicianName,
     'departmentName': departmentName,
+    'serviceName': ?serviceName,
     'appointmentDate': appointmentDate,
     'timeSlot': timeSlot,
     'reason': ?reason,

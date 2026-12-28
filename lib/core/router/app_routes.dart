@@ -29,6 +29,10 @@ abstract final class AppRoutes {
 
   static const String book = '/book';
 
+  /// Under Home, so Back from it never returns to the finished booking.
+  static const String bookingResult = '$home/booking-result';
+  static const String healthConsent = '/health-consent';
+
   static String bookAt(String facilityId) => '$book/$facilityId';
 
   /// Without a [clinicianId], for anyone in the [department].

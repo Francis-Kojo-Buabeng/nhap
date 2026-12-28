@@ -132,7 +132,7 @@ service cloud.firestore {
           ['bookingReference', 'patientUid', 'facilityId', 'facilityName',
            'departmentName', 'appointmentDate', 'timeSlot', 'nhisCovered',
            'estimatedCostGhs', 'status', 'createdAt'],
-          ['clinicianId', 'clinicianName', 'reason'])
+          ['serviceName', 'clinicianId', 'clinicianName', 'reason'])
         && data.patientUid == request.auth.uid
         && data.status == 'PENDING'
         && isText(data.bookingReference, 1, 30)
@@ -146,6 +146,7 @@ service cloud.firestore {
         && data.estimatedCostGhs is number
         && data.estimatedCostGhs >= 0
         && data.estimatedCostGhs <= 1000000
+        && isOptionalText(data, 'serviceName', 200)
         && isOptionalText(data, 'clinicianId', 128)
         && isOptionalText(data, 'clinicianName', 200)
         && isOptionalText(data, 'reason', 1000)

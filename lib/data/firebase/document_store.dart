@@ -11,6 +11,9 @@ enum ReadFrom { cache, server }
 /// One Firestore document, with every `Timestamp` changed to a [DateTime].
 typedef StoredDocument = ({String id, Map<String, dynamic> data});
 
+/// A document that may have changes the server has not accepted yet.
+typedef WatchedDocument = ({StoredDocument document, bool isPending});
+
 /// The few Firestore calls the repositories need, so tests can replace them.
 ///
 /// Every read throws a [DataUnavailableException] when it cannot get an answer,
@@ -35,11 +38,27 @@ abstract interface class DocumentStore {
   /// Creates or replaces a document, with [serverTimeField] set by the server.
   ///
   /// Returns once the write is handed to Firestore, which saves it on the
-  /// device and sends it when there is internet.
+  /// device and sends it when there is internet. [onAnswer] then hears whether
+  /// the server accepted it.
   Future<void> set(
     String path,
     Map<String, dynamic> data, {
     required String serverTimeField,
+    void Function({required bool isAccepted})? onAnswer,
+  });
+
+  /// Changes some fields of a document. Returns early, like [set].
+  Future<void> update(String path, Map<String, dynamic> changes);
+
+  /// Watches the first [limit] documents where [field] is [isEqualTo], with the
+  /// highest [highestFirstBy] first. Emits saved data first, then every change,
+  /// including the server accepting a write.
+  Stream<List<WatchedDocument>> watch(
+    String collection, {
+    required String field,
+    required String isEqualTo,
+    required String highestFirstBy,
+    required int limit,
   });
 }
 
@@ -87,19 +106,71 @@ class FirestoreDocumentStore implements DocumentStore {
     String path,
     Map<String, dynamic> data, {
     required String serverTimeField,
-  }) async {
+    void Function({required bool isAccepted})? onAnswer,
+  }) => _write(
+    path,
+    (document) =>
+        document.set({...data, serverTimeField: FieldValue.serverTimestamp()}),
+    onAnswer,
+  );
+
+  @override
+  Future<void> update(String path, Map<String, dynamic> changes) =>
+      _write(path, (document) => document.update(changes), null);
+
+  Future<void> _write(
+    String path,
+    Future<void> Function(DocumentReference<Map<String, dynamic>>) write,
+    void Function({required bool isAccepted})? onAnswer,
+  ) async {
     final firestore = await _firestore;
     if (firestore == null) throw const DataUnavailableException();
     // Firestore's own future waits for the server, so offline it never ends.
     unawaited(
-      firestore
-          .doc(path)
-          .set({...data, serverTimeField: FieldValue.serverTimestamp()})
-          .catchError(
-            // The path holds a uid, so log only the kind of error.
-            (Object error) => debugPrint('Write rejected: ${_reason(error)}'),
-          ),
+      write(firestore.doc(path)).then(
+        (_) => onAnswer?.call(isAccepted: true),
+        onError: (Object error) {
+          // The path holds a uid, so log only the kind of error.
+          debugPrint('Write rejected: ${_reason(error)}');
+          onAnswer?.call(isAccepted: false);
+        },
+      ),
     );
+  }
+
+  @override
+  Stream<List<WatchedDocument>> watch(
+    String collection, {
+    required String field,
+    required String isEqualTo,
+    required String highestFirstBy,
+    required int limit,
+  }) async* {
+    final firestore = await _firestore;
+    if (firestore == null) throw const DataUnavailableException();
+    yield* firestore
+        .collection(collection)
+        .where(field, isEqualTo: isEqualTo)
+        .orderBy(highestFirstBy, descending: true)
+        .limit(limit)
+        // Without these, "accepted by the server" would not be a change.
+        .snapshots(includeMetadataChanges: true)
+        .handleError((Object error) {
+          debugPrint('Could not watch: ${_reason(error)}');
+          throw const DataUnavailableException();
+        })
+        .map(
+          (snapshot) => [
+            for (final document in snapshot.docs)
+              (
+                document: (
+                  id: document.id,
+                  data: datesFromTimestamps(document.data()),
+                ),
+                isPending: document.metadata.hasPendingWrites,
+              ),
+          ],
+        );
   }
 
   Future<T> _read<T>(

@@ -3,12 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nhap/core/router/app_routes.dart';
 import 'package:nhap/features/booking/booking_providers.dart';
+import 'package:nhap/features/booking/booking_result_screen.dart';
 import 'package:nhap/features/booking/choose_doctor_screen.dart';
 import 'package:nhap/features/booking/choose_hospital_screen.dart';
 import 'package:nhap/features/booking/choose_time_screen.dart';
 import 'package:nhap/features/booking/confirm_booking_screen.dart';
 import 'package:nhap/features/care/my_care_screen.dart';
 import 'package:nhap/features/coming_soon/coming_soon_screens.dart';
+import 'package:nhap/features/consent/health_consent_screen.dart';
 import 'package:nhap/features/first_aid/guide_screen.dart';
 import 'package:nhap/features/first_aid/library_screen.dart';
 import 'package:nhap/features/home/home_screen.dart';
@@ -57,6 +59,10 @@ GoRouter _createRouter() {
         builder: (context, state) => const SignInHoldingScreen(),
       ),
       GoRoute(
+        path: AppRoutes.healthConsent,
+        builder: (context, state) => const HealthConsentScreen(),
+      ),
+      GoRoute(
         path: AppRoutes.doctorChat,
         builder: (context, state) => const DoctorChatHoldingScreen(),
       ),
@@ -76,6 +82,17 @@ GoRouter _createRouter() {
                   GoRoute(
                     path: 'search',
                     builder: (context, state) => const SearchScreen(),
+                  ),
+                  GoRoute(
+                    path: 'booking-result',
+                    parentNavigatorKey: rootKey, // Covers the tab bar.
+                    // Nothing to show after a restart. My Care has the visit.
+                    redirect: (context, state) =>
+                        state.extra is BookingResult ? null : AppRoutes.home,
+                    builder: (context, state) {
+                      final (:booking, :who) = state.extra! as BookingResult;
+                      return BookingResultScreen(booking: booking, who: who);
+                    },
                   ),
                   GoRoute(
                     path: 'hospitals',

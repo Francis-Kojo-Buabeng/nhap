@@ -297,6 +297,8 @@ describe('appointments', () => {
     'create a PENDING request': () => create(ama, appointment()),
     'create with every optional field': () =>
       create(ama, appointment({ clinicianId: 'doc1', clinicianName: 'Dr. Test', reason: 'Check-up' })),
+    'create with a service name': () =>
+      create(ama, appointment({ serviceName: 'Outpatient clinic' })),
     'read own': () => getDoc(doc(ama, 'appointments/PENDING')),
     'list own': () => list(ama, 'ama'),
     'cancel own PENDING': () => cancel(ama, 'PENDING'),
@@ -319,6 +321,7 @@ describe('appointments', () => {
     'change to an unknown status': () => change(ama, 'PENDING', { status: 'BOOKED' }),
     'cancel a COMPLETED one': () => cancel(ama, 'COMPLETED'),
     'reopen a CANCELLED one': () => change(ama, 'CANCELLED', { status: 'PENDING' }),
+    'change the service': () => change(ama, 'PENDING', { serviceName: 'Eye test' }),
     'change the date': () => change(ama, 'PENDING', { appointmentDate: '2026-12-01' }),
     'change the date while cancelling': () =>
       change(ama, 'PENDING', { status: 'CANCELLED', appointmentDate: '2026-12-01' }),
@@ -330,6 +333,9 @@ describe('appointments', () => {
     'month 13': () => create(ama, appointment({ appointmentDate: '2026-13-01' })),
     'negative cost': () => create(ama, appointment({ estimatedCostGhs: -1 })),
     'cost as text': () => create(ama, appointment({ estimatedCostGhs: '50' })),
+    'service name too long': () => create(ama, appointment({ serviceName: 'a'.repeat(201) })),
+    'service name empty': () => create(ama, appointment({ serviceName: '' })),
+    'service name as a number': () => create(ama, appointment({ serviceName: 5 })),
     'reason too long': () => create(ama, appointment({ reason: 'a'.repeat(1001) })),
     'createdAt set by the device': () => create(ama, appointment({ createdAt: PAST })),
   });

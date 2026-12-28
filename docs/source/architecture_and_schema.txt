@@ -364,13 +364,15 @@ C. UNIFIED HOSPITAL DETAIL PAGE (REPLACING NHAP'S 3-CARD HUB + SUB-MENUS):
    - updatedAt: timestamp
 
 4. appointments/{appointmentId}
-   - bookingReference: string (e.g., "NHAP-8492")
+   - bookingReference: string (e.g., "NHAP-849213"; six digits, made on the phone)
    - patientUid: string
    - facilityId: string
    - facilityName: string
    - clinicianId: string (optional)
    - clinicianName: string (optional)
    - departmentName: string
+   - serviceName: string (optional, up to 200 characters; what the visit is for,
+     because services in one department differ in days and cost)
    - appointmentDate: string ("YYYY-MM-DD")
    - timeSlot: string ("09:00 AM - 09:30 AM")
    - reason: string (optional; health information)
@@ -521,7 +523,7 @@ Clean Folder Structure (lib/):
    └── features/
         ├── onboarding/   (Branded splash + 3-slide skippable tour + guest welcome,
         │                  shown once)
-        ├── coming_soon/  (short stand-in screens for Tasks 7, 8, 9 and 10b; each
+        ├── coming_soon/  (short stand-in screens for Tasks 8, 9 and 10b; each
         │                  task deletes its own)
         ├── auth/         (Guest anonymous entry + Patient Email/Password + Google)
         ├── home/         (Discovery feed, facility cards, search & NHIS filters)
@@ -534,6 +536,8 @@ Clean Folder Structure (lib/):
         ├── care/         (My Care tab: Appointments, Doctor Chats, Referrals switcher)
         ├── booking/      (3-step Appointment Booking + NHIS cover or cost preview;
         │                  roster_guard.dart decides which days can be booked)
+        ├── consent/      (Health information consent, asked once for each person on
+        │                  the phone, before the first booking or chat)
         ├── consultation/ (Message Doctor chat, voice recorder/player, Jitsi SDK)
         ├── referrals/    (Read-only My Care Referrals list, detail sheet,
         │                  prefilled booking hand-off)

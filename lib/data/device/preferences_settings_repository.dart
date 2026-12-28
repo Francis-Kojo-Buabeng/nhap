@@ -43,4 +43,27 @@ class PreferencesSettingsRepository implements SettingsRepository {
       debugPrint('Could not save the welcome setting: ${error.runtimeType}');
     }
   }
+
+  @override
+  Future<bool> hasHealthConsent(String uid) async {
+    try {
+      return await SharedPreferencesAsync().getBool(_healthConsent(uid)) ??
+          false;
+    } on Object catch (error) {
+      debugPrint('Could not read the consent: ${error.runtimeType}');
+      return false;
+    }
+  }
+
+  @override
+  Future<void> saveHealthConsent(String uid) async {
+    try {
+      await SharedPreferencesAsync().setBool(_healthConsent(uid), true);
+    } on Object catch (error) {
+      debugPrint('Could not save the consent: ${error.runtimeType}');
+    }
+  }
+
+  /// One for each person, because a phone can be shared.
+  static String _healthConsent(String uid) => 'health_consent_$uid';
 }

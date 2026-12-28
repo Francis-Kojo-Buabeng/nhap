@@ -4,13 +4,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nhap/core/device_providers.dart';
+import 'package:nhap/core/repository_providers.dart';
 import 'package:nhap/core/router/app_routes.dart';
+import 'package:nhap/core/session_providers.dart';
 import 'package:nhap/core/theme/app_colors.dart';
 import 'package:nhap/core/utils/date_text.dart';
 import 'package:nhap/core/widgets/screen_header.dart';
+import 'package:nhap/domain/models/service_schedule.dart';
+import 'package:nhap/domain/repositories/data_unavailable_exception.dart';
 import 'package:nhap/features/booking/booking_plan.dart';
 import 'package:nhap/features/booking/booking_providers.dart';
+import 'package:nhap/features/booking/booking_result_screen.dart';
 import 'package:nhap/features/booking/roster_guard.dart';
+import 'package:nhap/features/booking/time_slot.dart';
+import 'package:nhap/features/consent/health_consent_screen.dart';
 import 'package:nhap/features/hospital/info_card.dart';
 import 'package:nhap/features/hospital/nhis_cost_label.dart';
 import 'package:nhap/features/nearby/nearby_providers.dart';
@@ -42,6 +49,7 @@ class ConfirmBookingScreen extends ConsumerStatefulWidget {
 class _ConfirmBookingScreenState extends ConsumerState<ConfirmBookingScreen> {
   /// Health information: never log it.
   final _reason = TextEditingController();
+  bool _isSending = false;
 
   @override
   void dispose() {
@@ -49,25 +57,83 @@ class _ConfirmBookingScreenState extends ConsumerState<ConfirmBookingScreen> {
     super.dispose();
   }
 
+  /// The clinic for the chosen time, or null when it cannot be booked now.
+  ServiceSchedule? _clinic(BookingData data, DateTime now) => BookingPlan(
+    guard: data.guard,
+    clinicianIds: [for (final person in data.staff) person.id],
+    schedules: [
+      for (final schedule in data.services)
+        if (schedule.serviceName == widget.serviceName) schedule,
+    ],
+    now: now,
+  ).clinicAt(widget.day, widget.minute);
+
+  Future<void> _send() async {
+    final user = ref.read(currentUserProvider).value;
+    if (user == null || user.isGuest) {
+      // On top of this screen, so nothing typed is lost.
+      unawaited(context.push(AppRoutes.signIn));
+      return;
+    }
+    setState(() => _isSending = true);
+    try {
+      if (!await hasOrAsksHealthConsent(context, ref, user.uid)) return;
+      if (!mounted) return;
+      // The last check, because time passed while the person was reading.
+      final target = widget.target;
+      final data = ref.read(bookingDataProvider(_key)).value;
+      final facility = ref.read(facilityProvider(target.facilityId));
+      final clinic = data == null
+          ? null
+          : _clinic(data, ref.read(ghanaTimeProvider));
+      if (data == null || clinic == null || facility == null) return;
+      final doctor = target.clinicianId == null ? null : data.staff.single;
+      final booking = await ref
+          .read(bookingRepositoryProvider)
+          .requestBooking(
+            patientUid: user.uid,
+            facilityId: facility.id,
+            facilityName: facility.name,
+            departmentName: target.department,
+            serviceName: widget.serviceName,
+            clinicianId: doctor?.id,
+            clinicianName: doctor?.fullName,
+            appointmentDate: widget.day.toIso8601String().substring(0, 10),
+            timeSlot: timeSlotText(widget.minute),
+            nhisCovered: isNhisCovered(clinic, facility),
+            estimatedCostGhs: clinic.estimatedCostGhs,
+            reason: _reason.text,
+          );
+      if (!mounted) return;
+      final BookingResult result = (
+        booking: booking,
+        who: doctor?.fullName ?? anyoneText(data.staff),
+      );
+      context.go(AppRoutes.bookingResult, extra: result);
+    } on DataUnavailableException {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('We could not save your request. Call the hospital.'),
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => _isSending = false);
+    }
+  }
+
+  ({BookingTarget target, String monthKey}) get _key =>
+      (target: widget.target, monthKey: monthKeyOf(widget.day));
+
   @override
   Widget build(BuildContext context) {
     final ConfirmBookingScreen(:target, :serviceName, :day, :minute) = widget;
     final facility = ref.watch(facilityProvider(target.facilityId));
-    final loaded = ref.watch(
-      bookingDataProvider((target: target, monthKey: monthKeyOf(day))),
-    );
+    final loaded = ref.watch(bookingDataProvider(_key));
     final data = loaded.value;
     final clinic = data == null
         ? null
-        : BookingPlan(
-            guard: data.guard,
-            clinicianIds: [for (final person in data.staff) person.id],
-            schedules: [
-              for (final schedule in data.services)
-                if (schedule.serviceName == serviceName) schedule,
-            ],
-            now: ref.watch(ghanaTimeProvider),
-          ).clinicAt(day, minute);
+        : _clinic(data, ref.watch(ghanaTimeProvider));
     return Scaffold(
       body: SafeArea(
         child: Column(
@@ -155,10 +221,7 @@ class _ConfirmBookingScreenState extends ConsumerState<ConfirmBookingScreen> {
                 width: double.infinity,
                 child: clinic != null
                     ? FilledButton(
-                        // Slice 4 sends it for people with an account. Everyone
-                        // is a guest until Task 8.
-                        onPressed: () =>
-                            unawaited(context.push(AppRoutes.signIn)),
+                        onPressed: _isSending ? null : _send,
                         child: const Text('Send request'),
                       )
                     : OutlinedButton(

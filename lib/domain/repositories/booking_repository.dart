@@ -1,5 +1,14 @@
 import 'package:nhap/domain/models/appointment.dart';
 
+/// A new request, and the server's answer to it.
+typedef SentBooking = ({
+  Appointment appointment,
+
+  /// True when the server accepts the request, false when it refuses. Does not
+  /// finish while there is no internet.
+  Future<bool> isAccepted,
+});
+
 /// The patient's own booking requests.
 ///
 /// A booking is a request, not a reserved slot: the app cannot see other
@@ -14,15 +23,17 @@ abstract interface class BookingRepository {
     int limit = 20,
   });
 
-  /// Saves a new `PENDING` request and returns it.
+  /// Saves a new `PENDING` request.
   ///
   /// The repository creates the ID and booking reference. It returns as soon as
   /// the request is saved on the device, without waiting for the server. Until
   /// the server accepts it, `isWaitingToSend` is true. If the server rejects
   /// it, the appointment disappears from [watchAppointments].
   ///
+  /// Throws a `DataUnavailableException` when it cannot be saved at all.
+  ///
   /// Check the roster and ask for consent before calling this.
-  Future<Appointment> requestBooking({
+  Future<SentBooking> requestBooking({
     required String patientUid,
     required String facilityId,
     required String facilityName,
@@ -31,6 +42,7 @@ abstract interface class BookingRepository {
     required String timeSlot,
     required bool nhisCovered,
     required double estimatedCostGhs,
+    String? serviceName,
     String? clinicianId,
     String? clinicianName,
     String? reason,

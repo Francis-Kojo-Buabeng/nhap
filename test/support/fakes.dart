@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:nhap/data/firebase/document_store.dart';
+import 'package:nhap/domain/models/appointment.dart';
 import 'package:nhap/domain/models/clinician.dart';
 import 'package:nhap/domain/models/coordinates.dart';
 import 'package:nhap/domain/models/emergency_number.dart';
@@ -11,6 +12,7 @@ import 'package:nhap/domain/models/month_shift_roster.dart';
 import 'package:nhap/domain/models/operational_status.dart';
 import 'package:nhap/domain/models/service_schedule.dart';
 import 'package:nhap/domain/repositories/auth_repository.dart';
+import 'package:nhap/domain/repositories/booking_repository.dart';
 import 'package:nhap/domain/repositories/clip_player.dart';
 import 'package:nhap/domain/repositories/connection_repository.dart';
 import 'package:nhap/domain/repositories/data_unavailable_exception.dart';
@@ -368,6 +370,56 @@ class FakeLocationRepository implements LocationRepository {
       openedSettings.add(problem);
 }
 
+/// The server answers only when a test completes [answer].
+class FakeBookingRepository implements BookingRepository {
+  final sent = <Appointment>[];
+  final answer = Completer<bool>();
+
+  /// False when nothing can be saved, even on the phone.
+  bool isAvailable = true;
+
+  @override
+  Future<SentBooking> requestBooking({
+    required String patientUid,
+    required String facilityId,
+    required String facilityName,
+    required String departmentName,
+    required String appointmentDate,
+    required String timeSlot,
+    required bool nhisCovered,
+    required double estimatedCostGhs,
+    String? serviceName,
+    String? clinicianId,
+    String? clinicianName,
+    String? reason,
+  }) async {
+    if (!isAvailable) throw const DataUnavailableException();
+    final appointment = Appointment(
+      id: 'new',
+      bookingReference: 'NHAP-849213',
+      patientUid: patientUid,
+      facilityId: facilityId,
+      facilityName: facilityName,
+      clinicianId: clinicianId,
+      clinicianName: clinicianName,
+      departmentName: departmentName,
+      serviceName: serviceName,
+      appointmentDate: appointmentDate,
+      timeSlot: timeSlot,
+      reason: reason,
+      nhisCovered: nhisCovered,
+      estimatedCostGhs: estimatedCostGhs,
+      status: AppointmentStatus.pending,
+      isWaitingToSend: true,
+    );
+    sent.add(appointment);
+    return (appointment: appointment, isAccepted: answer.future);
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
 class FakeSettingsRepository implements SettingsRepository {
   FakeSettingsRepository([this.code, this.isWelcomeSeen = true]);
 
@@ -392,6 +444,14 @@ class FakeSettingsRepository implements SettingsRepository {
 
   @override
   Future<void> saveWelcomeSeen() async => isWelcomeSeen = true;
+
+  final consents = <String>{};
+
+  @override
+  Future<bool> hasHealthConsent(String uid) async => consents.contains(uid);
+
+  @override
+  Future<void> saveHealthConsent(String uid) async => consents.add(uid);
 }
 
 class FakeConnectionRepository implements ConnectionRepository {
@@ -514,7 +574,72 @@ class FakeDocumentStore implements DocumentStore {
     String path,
     Map<String, dynamic> data, {
     required String serverTimeField,
-  }) async => cache[path] = data;
+    void Function({required bool isAccepted})? onAnswer,
+  }) async {
+    if (!isAvailable) throw const DataUnavailableException();
+    cache[path] = data;
+    pending.add(path);
+    if (onAnswer != null) _waiting.add((path, onAnswer));
+    _changes.add(null);
+  }
+
+  /// Writes the server has not answered yet.
+  final pending = <String>{};
+  final _waiting = <(String, void Function({required bool isAccepted}))>[];
+  final _changes = StreamController<void>.broadcast();
+
+  /// The internet comes back. A refused write is undone, as Firestore does.
+  void answerWrites({required bool isAccepted}) {
+    for (final (path, onAnswer) in _waiting) {
+      if (!isAccepted) cache.remove(path);
+      onAnswer(isAccepted: isAccepted);
+    }
+    _waiting.clear();
+    pending.clear();
+    _changes.add(null);
+  }
+
+  @override
+  Future<void> update(String path, Map<String, dynamic> changes) async {
+    cache[path] = {...cache[path]!, ...changes};
+    pending.add(path);
+    _changes.add(null);
+  }
+
+  @override
+  Stream<List<WatchedDocument>> watch(
+    String collection, {
+    required String field,
+    required String isEqualTo,
+    required String highestFirstBy,
+    required int limit,
+  }) async* {
+    List<WatchedDocument> now() {
+      final found =
+          cache.entries
+              .where(
+                (entry) =>
+                    entry.key.startsWith('$collection/') &&
+                    entry.value[field] == isEqualTo,
+              )
+              .toList()
+            ..sort(
+              (a, b) => (b.value[highestFirstBy] as String).compareTo(
+                a.value[highestFirstBy] as String,
+              ),
+            );
+      return [
+        for (final MapEntry(key: path, value: data) in found.take(limit))
+          (
+            document: (id: path.split('/').last, data: data),
+            isPending: pending.contains(path),
+          ),
+      ];
+    }
+
+    yield now();
+    yield* _changes.stream.map((_) => now());
+  }
 
   Map<String, Map<String, dynamic>> _open(ReadFrom from, String path) {
     reads.add((from, path));

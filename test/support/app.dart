@@ -27,6 +27,7 @@ Future<List<String>> pumpApp(
   required FacilityRepository facilities,
   FakeRosterRepository? roster,
   FakeAuthRepository? auth,
+  FakeBookingRepository? booking,
   SettingsRepository? settings,
   DevicePosition? position,
   DevicePosition? lastKnown,
@@ -44,6 +45,9 @@ Future<List<String>> pumpApp(
           roster ?? FakeRosterRepository(),
         ),
         authRepositoryProvider.overrideWithValue(auth ?? FakeAuthRepository()),
+        bookingRepositoryProvider.overrideWithValue(
+          booking ?? FakeBookingRepository(),
+        ),
         emergencyRepositoryProvider.overrideWithValue(
           FakeEmergencyRepository(guides: [buildGuide('burns')]),
         ),

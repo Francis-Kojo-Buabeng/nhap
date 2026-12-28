@@ -14,4 +14,11 @@ abstract interface class SettingsRepository {
 
   /// Never throws. If it cannot be saved, the tour shows again next time.
   Future<void> saveWelcomeSeen();
+
+  /// Whether this person agreed to share health information, for bookings and
+  /// chats. Never throws. False when it cannot be read, so the app asks again.
+  Future<bool> hasHealthConsent(String uid);
+
+  /// Never throws. If it cannot be saved, the app asks again next time.
+  Future<void> saveHealthConsent(String uid);
 }

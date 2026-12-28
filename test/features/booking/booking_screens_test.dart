@@ -7,6 +7,7 @@ import 'package:nhap/core/router/app_routes.dart';
 import 'package:nhap/domain/models/facility.dart';
 import 'package:nhap/domain/models/month_shift_roster.dart';
 import 'package:nhap/domain/models/service_schedule.dart';
+import 'package:nhap/domain/repositories/auth_repository.dart';
 import 'package:nhap/features/home/home_screen.dart';
 
 import '../../support/app.dart';
@@ -86,6 +87,10 @@ Future<List<String>> _open(
   List<ServiceSchedule>? services,
   bool hasServices = true,
   bool nhisAccredited = true,
+  FakeAuthRepository? auth,
+  FakeBookingRepository? booking,
+  FakeSettingsRepository? settings,
+  bool isConnected = true,
 }) async {
   final links = await pumpApp(
     tester,
@@ -105,6 +110,10 @@ Future<List<String>> _open(
     ),
     position: kumasi,
     roster: roster ?? _roster(),
+    auth: auth,
+    booking: booking,
+    settings: settings,
+    isConnected: isConnected,
   );
   final home = tester.element(find.byType(HomeScreen));
   unawaited(GoRouter.of(home).push(route));
@@ -118,6 +127,18 @@ final _mark = AppRoutes.bookDate(
   department: 'Eye care',
   clinicianId: 'Mark',
 );
+
+final _confirmEsi = AppRoutes.bookConfirm(
+  'KNUST',
+  department: _opd,
+  clinicianId: 'Esi',
+  service: 'Clinic',
+  day: '2026-12-31',
+  minute: 9 * 60 + 30,
+);
+
+FakeAuthRepository _patient() =>
+    FakeAuthRepository(user: const AuthUser(uid: 'ama', isGuest: false));
 
 bool _isEnabled(WidgetTester tester, String label) => tester
     .widget<FilledButton>(find.widgetWithText(FilledButton, label))
@@ -263,6 +284,180 @@ void main() {
     expect(find.textContaining('can no longer be booked'), findsOneWidget);
     expect(find.text('Send request'), findsNothing);
     expect(find.text('Choose another time'), findsOneWidget);
+  });
+
+  testWidgets('a guest is stopped at Send', (tester) async {
+    useTallPhone(tester);
+    final booking = FakeBookingRepository();
+    await _open(tester, _confirmEsi, booking: booking);
+    await tapOn(tester, find.text('Send request'));
+    expect(find.textContaining('Accounts are not ready'), findsOneWidget);
+    expect(booking.sent, isEmpty);
+  });
+
+  testWidgets('asks for consent once, then sends the request', (tester) async {
+    useTallPhone(tester);
+    final booking = FakeBookingRepository();
+    final settings = FakeSettingsRepository();
+    await _open(
+      tester,
+      _confirmEsi,
+      auth: _patient(),
+      booking: booking,
+      settings: settings,
+    );
+    await tester.enterText(find.byType(TextField), 'Headache');
+    await tapOn(tester, find.text('Send request'));
+    expect(find.text('Your health information'), findsOneWidget);
+    expect(booking.sent, isEmpty);
+    await tapOn(tester, find.text('I agree'));
+
+    expect(settings.consents, {'ama'});
+    final sent = booking.sent.single;
+    expect(sent.toMap(), {
+      'bookingReference': 'NHAP-849213',
+      'patientUid': 'ama',
+      'facilityId': 'KNUST',
+      'facilityName': 'KNUST',
+      'clinicianId': 'Esi',
+      'clinicianName': 'Dr. Esi Eshun',
+      'departmentName': _opd,
+      'serviceName': 'Clinic',
+      'appointmentDate': '2026-12-31',
+      'timeSlot': '09:30 AM - 10:00 AM',
+      'reason': 'Headache',
+      'nhisCovered': true,
+      'estimatedCostGhs': 20,
+      'status': 'PENDING',
+    });
+    expect(find.text('We are sending your request now.'), findsOneWidget);
+    expect(find.text('Request sent'), findsNothing);
+
+    booking.answer.complete(true);
+    await tester.pumpAndSettle();
+    expect(find.text('Request sent'), findsOneWidget);
+    expect(find.text('Pending'), findsOneWidget);
+    expect(find.text('Reference NHAP-849213'), findsOneWidget);
+    expect(find.text('Thursday 31 December, 9:30 am'), findsOneWidget);
+    expect(find.textContaining('has not confirmed yet'), findsOneWidget);
+    // Back goes Home, not to a form that would send it twice.
+    await tapOn(tester, find.byTooltip('Back'));
+    expect(find.byType(HomeScreen), findsOneWidget);
+    expect(find.text('Send request'), findsNothing);
+  });
+
+  testWidgets('someone who agreed before is not asked again', (tester) async {
+    useTallPhone(tester);
+    final booking = FakeBookingRepository();
+    await _open(
+      tester,
+      _confirmEsi,
+      auth: _patient(),
+      booking: booking,
+      settings: FakeSettingsRepository()..consents.add('ama'),
+    );
+    await tapOn(tester, find.text('Send request'));
+    expect(find.text('Your health information'), findsNothing);
+    expect(booking.sent, hasLength(1));
+    expect(booking.sent.single.serviceName, 'Clinic');
+  });
+
+  testWidgets('"Not now", and Back, send and save nothing', (tester) async {
+    useTallPhone(tester);
+    final booking = FakeBookingRepository();
+    // Someone else on this phone agreed. That does not count.
+    final settings = FakeSettingsRepository()..consents.add('kofi');
+    await _open(
+      tester,
+      _confirmEsi,
+      auth: _patient(),
+      booking: booking,
+      settings: settings,
+    );
+    await tapOn(tester, find.text('Send request'));
+    await tapOn(tester, find.byTooltip('Back'));
+    expect(find.text('Send request'), findsOneWidget);
+    expect(_isEnabled(tester, 'Send request'), isTrue);
+    await tapOn(tester, find.text('Send request'));
+    await tapOn(tester, find.text('Not now'));
+    expect(find.byType(HomeScreen), findsOneWidget);
+    expect(booking.sent, isEmpty);
+    expect(settings.consents, {'kofi'});
+  });
+
+  testWidgets('offline, it waits, then says sent', (tester) async {
+    useTallPhone(tester);
+    final booking = FakeBookingRepository();
+    await _open(
+      tester,
+      _confirmEsi,
+      auth: _patient(),
+      booking: booking,
+      settings: FakeSettingsRepository()..consents.add('ama'),
+      isConnected: false,
+    );
+    await tapOn(tester, find.text('Send request'));
+    expect(find.text('Waiting to send'), findsNWidgets(2));
+    expect(find.textContaining('No internet. We will send'), findsOneWidget);
+    booking.answer.complete(true);
+    await tester.pumpAndSettle();
+    expect(find.text('Request sent'), findsOneWidget);
+    await tapOn(tester, find.text('See my visits'));
+    expect(find.text('My Care'), findsWidgets);
+  });
+
+  testWidgets('a refused request never looks sent', (tester) async {
+    useTallPhone(tester);
+    final booking = FakeBookingRepository();
+    final links = await _open(
+      tester,
+      _confirmEsi,
+      auth: _patient(),
+      booking: booking,
+      settings: FakeSettingsRepository()..consents.add('ama'),
+    );
+    await tapOn(tester, find.text('Send request'));
+    booking.answer.complete(false);
+    await tester.pumpAndSettle();
+    expect(find.text('Request not sent'), findsOneWidget);
+    expect(find.textContaining('NHAP-'), findsNothing);
+    await tapOn(tester, find.text('Call desk'));
+    expect(links, ['tel:0300000011']);
+    await tapOn(tester, find.text('Book again'));
+    expect(find.text('Step 1 of 3: KNUST'), findsOneWidget);
+  });
+
+  testWidgets('a request that cannot be saved says so', (tester) async {
+    useTallPhone(tester);
+    await _open(
+      tester,
+      _confirmEsi,
+      auth: _patient(),
+      booking: FakeBookingRepository()..isAvailable = false,
+      settings: FakeSettingsRepository()..consents.add('ama'),
+    );
+    await tapOn(tester, find.text('Send request'));
+    expect(find.textContaining('could not save your request'), findsOneWidget);
+    expect(_isEnabled(tester, 'Send request'), isTrue);
+  });
+
+  testWidgets('consent and the result fit a small phone with large text', (
+    tester,
+  ) async {
+    useSmallPhoneWithLargeText(tester);
+    final semantics = tester.ensureSemantics();
+    final booking = FakeBookingRepository();
+    await _open(tester, _confirmEsi, auth: _patient(), booking: booking);
+    await tapOn(tester, find.text('Send request'));
+    await expectAccessible(tester);
+    await tapOn(tester, find.text('I agree', skipOffstage: false));
+    await expectAccessible(tester);
+    booking.answer.complete(true);
+    await tester.pumpAndSettle();
+    await expectAccessible(tester);
+    await tester.scrollUntilVisible(find.text('See my visits'), 100);
+    await expectAccessible(tester);
+    semantics.dispose();
   });
 
   testWidgets('with nothing saved, the desk can still be called', (

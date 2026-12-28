@@ -13,6 +13,8 @@ weeks: 8 to 9
 - Read the current docs for `google_sign_in` on pub.dev and for account linking on firebase.google.com. Do not write the calls from memory.
 - Guest sign-in is already done (Task 7): `guestSignInProvider` in `lib/core/session_providers.dart`. Facilities, services and doctors load again by themselves after sign-in. Fill in the methods of `FirebaseAuthRepository` that throw `UnimplementedError`.
 - Replace `SignInHoldingScreen` in `lib/features/coming_soon/`, and keep its route. Home always says "Browsing as guest": change it for signed-in people.
+- "Send request" in `ConfirmBookingScreen` already sends for people with an account, and opens the sign-in route on top of itself for guests. After sign-in, go back to it instead of Home, so the typed reason is kept. Tapping "Send request" again then asks for consent.
+- Consent is saved on the phone for each uid (`SettingsRepository`). Decide whether deleting the account should clear it.
 - Add the review form to `ReviewsScreen` ([About and reviews](../design/About%20and%20reviews.png)). It needs the person's first name, so today the screen has a "Sign in to write a review" button instead. `saveReview` is already in `FacilityRepository`.
 
 ## Inputs
