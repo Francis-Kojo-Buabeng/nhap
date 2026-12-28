@@ -7,7 +7,7 @@ import 'package:nhap/domain/models/knowledge_pack.dart';
 import 'package:nhap/domain/repositories/clip_player.dart';
 import 'package:nhap/features/sos/emergency_providers.dart';
 
-/// Whether to show the audio controls. English is what the others fall back
+/// Whether the guide can be played. English is what the others fall back
 /// to, so a guide without it has no audio yet.
 bool hasRecording(KnowledgePack guide) =>
     guide.audioAssets.containsKey(AudioLanguage.english.code);

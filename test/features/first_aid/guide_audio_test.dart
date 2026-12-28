@@ -79,14 +79,33 @@ Future<void> _tap(WidgetTester tester, String text) async {
 }
 
 void main() {
-  testWidgets('a guide with no recording shows no audio controls', (
+  testWidgets('a guide with no recording says so, with nothing to tap', (
     tester,
   ) async {
-    await _open(tester, audio: const {});
-    expect(find.byType(AudioPanel), findsNothing);
     // English is what Twi falls back to, so Twi alone is not enough.
-    await _open(tester, audio: const {'tw': 'burns_tw.mp3'});
-    expect(find.byType(AudioPanel), findsNothing);
+    for (final audio in [
+      const <String, String>{},
+      const {'tw': 'burns_tw.mp3'},
+    ]) {
+      final phone = await _open(tester, audio: audio, isConnected: false);
+      final panel = find.byType(AudioPanel);
+      expect(
+        find.descendant(
+          of: panel,
+          matching: find.text('Audio coming soon. Follow the steps below.'),
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(
+          of: panel,
+          matching: find.bySubtype<ButtonStyleButton>(),
+        ),
+        findsNothing,
+      );
+      expect(find.textContaining('No internet'), findsNothing);
+      expect(phone.players, isEmpty);
+    }
   });
 
   testWidgets('listen, pause, resume, and start again at the end', (
@@ -299,6 +318,9 @@ void main() {
       savedCode: 'tw',
     );
     await show('Play in English');
+    await check();
+    await _open(tester, audio: const {}, kind: KnowledgeKind.information);
+    await show('Audio coming soon. Follow the steps below.');
     await check();
     semantics.dispose();
   });

@@ -9,7 +9,6 @@ import 'package:nhap/core/widgets/screen_header.dart';
 import 'package:nhap/core/widgets/section_heading.dart';
 import 'package:nhap/domain/models/knowledge_pack.dart';
 import 'package:nhap/features/first_aid/audio_panel.dart';
-import 'package:nhap/features/first_aid/guide_audio.dart';
 import 'package:nhap/features/sos/emergency_providers.dart';
 import 'package:nhap/features/sos/sos_screen.dart';
 
@@ -77,10 +76,8 @@ class _Guide extends StatelessWidget {
       padding: const EdgeInsets.only(top: 4, bottom: 16),
       children: [
         if (isEmergency) Padding(padding: sides, child: warning),
-        if (hasRecording(guide)) ...[
-          AudioPanel(guide),
-          const SizedBox(height: 8),
-        ],
+        AudioPanel(guide),
+        const SizedBox(height: 8),
         Padding(
           padding: sides,
           child: Column(

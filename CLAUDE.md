@@ -58,6 +58,7 @@ Video calls: the public meet.jit.si server needs a signed-in moderator to start 
   - Define the languages once (code, name, isAvailable), in that order, and have every screen read that list. Adding one later should need only its audio files, asset entries and `isAvailable = true`.
   - Guests: save the choice on the device. Signed-in users: also save it to `users.preferredLanguage`. Keep a guest's choice on sign-up.
   - Unknown or unavailable saved value: use English. Missing Twi file: show a short notice with "Play in English".
+  - Every guide uses the same audio panel. With no recordings, it shows "Audio coming soon. Follow the steps below." and no buttons.
   - Audio is bundled and must play offline. Never generate or invent audio; list any missing files.
 - The community forum is required, because the old app has it, but it has no schema yet. Add its collections to section 5 of the architecture file before coding it, and build it after the core features.
 

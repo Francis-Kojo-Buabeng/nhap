@@ -9,9 +9,26 @@ import 'package:nhap/domain/models/knowledge_pack.dart';
 import 'package:nhap/features/first_aid/audio_language_sheet.dart';
 import 'package:nhap/features/first_aid/guide_audio.dart';
 
-/// Chooses the audio language and plays the guide. Needs no internet.
-class AudioPanel extends ConsumerWidget {
+/// The audio area of every guide. A guide with no recordings gets one short
+/// line and no buttons, so nobody taps a button that does nothing.
+class AudioPanel extends StatelessWidget {
   const AudioPanel(this.guide, {super.key});
+
+  final KnowledgePack guide;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    color: AppColors.primaryTint,
+    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+    child: hasRecording(guide)
+        ? _Controls(guide)
+        : const SecondaryText('Audio coming soon. Follow the steps below.'),
+  );
+}
+
+/// Chooses the audio language and plays the guide. Needs no internet.
+class _Controls extends ConsumerWidget {
+  const _Controls(this.guide);
 
   final KnowledgePack guide;
 
@@ -23,40 +40,36 @@ class AudioPanel extends ConsumerWidget {
     final recorded = AudioLanguage.values
         .where((l) => l.isAvailable && guide.audioAssets.containsKey(l.code))
         .map((l) => l.label);
-    return Container(
-      color: AppColors.primaryTint,
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: 8,
-        children: [
-          if (isOffline)
-            _Notice(
-              recorded.length == 1
-                  ? 'No internet. ${recorded.first} audio still plays.'
-                  : 'No internet. ${recorded.join(' and ')} audio still play.',
-            ),
-          _LanguageButton(
-            language: language,
-            onPressed: () => _openPicker(context, ref),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: 8,
+      children: [
+        if (isOffline)
+          _Notice(
+            recorded.length == 1
+                ? 'No internet. ${recorded.first} audio still plays.'
+                : 'No internet. ${recorded.join(' and ')} audio still play.',
           ),
-          if (audio.isMissing)
-            _Notice(
-              '${language.label} audio is not available for this guide.',
-              action: language == AudioLanguage.english
-                  ? null
-                  : FilledButton(
-                      style: _buttonStyle,
-                      onPressed: () => _playInEnglish(ref),
-                      child: const Text('Play in English'),
-                    ),
-            )
-          else ...[
-            _PlayButton(guideId: guide.id, language: language, audio: audio),
-            if (audio.isStarted) _Progress(language: language, audio: audio),
-          ],
+        _LanguageButton(
+          language: language,
+          onPressed: () => _openPicker(context, ref),
+        ),
+        if (audio.isMissing)
+          _Notice(
+            '${language.label} audio is not available for this guide.',
+            action: language == AudioLanguage.english
+                ? null
+                : FilledButton(
+                    style: _buttonStyle,
+                    onPressed: () => _playInEnglish(ref),
+                    child: const Text('Play in English'),
+                  ),
+          )
+        else ...[
+          _PlayButton(guideId: guide.id, language: language, audio: audio),
+          if (audio.isStarted) _Progress(language: language, audio: audio),
         ],
-      ),
+      ],
     );
   }
 
