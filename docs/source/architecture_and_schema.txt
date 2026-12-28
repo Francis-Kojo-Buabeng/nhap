@@ -149,8 +149,13 @@ B. PATIENT-SIDE UPGRADES LAYERED ON TOP:
         facilities, first-aid text and emergency numbers are also bundled in
         assets/data/. The app uses whichever copy is newer. SOS never waits for
         sign-in, the network or the Firestore quota.
-      - Zero-cost in-app map using `flutter_map` (OpenStreetMap with package
-        `userAgentPackageName`) + free external Google Maps URL deep links
+      - Zero-cost in-app map using `flutter_map` with small tiles bundled in
+        assets/tiles/: all of Ghana, plus streets around Kumasi, Prestea and
+        Takoradi. Made by tools/tiles/, never downloaded from a tile server.
+        The map must credit OpenStreetMap contributors and OpenMapTiles.
+      - SOS shows a still map with numbered pins that match the list. "Open map"
+        opens a full map to drag, zoom and tap. The dashed line is straight,
+        and says so. Directions use free external Google Maps URL deep links
         (`https://www.google.com/maps/dir/?api=1&destination=lat,lng`) for
         turn-by-turn navigation.
    2. Smart Booking & Zero-Physician Guardrail:
@@ -219,15 +224,17 @@ B. FLAT 4-TAB MOBILE NAVIGATION (ELIMINATING DEEP SCREEN MAZES):
         plus Ghana Emergency (112) (all stored as editable data).
       - Offline-ready nearest emergency map (`flutter_map` + OpenStreetMap) +
         ranked Nearest ER bottom sheet (distance, active trauma/maternity
-        capabilities, 1-tap Call & Navigate).
+        capabilities, 1-tap Call & Navigate). It lists only facilities with
+        24-hour emergency care that are not CLOSED.
       - Guided emergency category chips (Trauma/Bleeding, Maternal/Labor,
         Child Fever, Bites/Poison, Choking) + "Describe the emergency..." text/voice bar
         surfacing matching First-Aid Knowledge Packs with English or Twi audio.
-        The match is by keyword on the phone. The text is never saved or sent.
+        The match is by keyword on the phone, at the start of a word. The text is
+        never saved or sent.
       - One library screen with two headings: Emergency steps, most urgent first,
         and Health information. One guide screen: the red warning box, with a
-        Call 193 button, is above the steps in emergency guides and below them
-        in information guides. Every guide shows its sources and last updated.
+        Call 193 button, is at the top of every guide, then the audio, then the
+        steps. Every guide shows its sources and last updated.
    3. My Care (Consults, Bookings & Referrals):
       - Clean 3-segment switcher:
         * Appointments: Upcoming & past visits with NHIS cover or cost & status.
@@ -471,29 +478,37 @@ Clean Folder Structure (lib/):
   lib/
    ├── core/
    │    ├── theme/        (app_colors.dart, app_theme.dart — #0B8468 + semantics)
-   │    ├── router/       (go_router 4-tab SafeArea shell + onboarding/routes)
-   │    ├── utils/        (haversine_calculator.dart, intent_launchers.dart)
+   │    ├── router/       (go_router 4-tab SafeArea shell + onboarding/routes;
+   │    │                  app_routes.dart holds the paths)
+   │    ├── utils/        (haversine_calculator.dart, intent_launchers.dart,
+   │    │                  date_text.dart)
+   │    ├── widgets/      (components shared by several features)
    │    └── repository_providers.dart (joins each repository interface to its
    │                       implementation; screens read these providers)
    ├── domain/
    │    ├── models/       (Facility, ServiceSchedule, Clinician, MonthShiftRoster,
    │    │                  Appointment, ConsultationThread, ChatMessage, KnowledgePack,
-   │    │                  Referral, EmergencyNumber, FacilityReview, UserProfile)
+   │    │                  Referral, EmergencyNumber, FacilityReview, UserProfile,
+   │    │                  AudioLanguage: the one language list)
    │    └── repositories/ (FacilityRepository, RosterRepository, BookingRepository,
    │                       ConsultationRepository, EmergencyRepository, AuthRepository,
    │                       ProfileRepository, AccountDeletionRepository,
-   │                       ReferralRepository, LocationRepository)
+   │                       ReferralRepository, LocationRepository,
+   │                       SettingsRepository, ConnectionRepository, ClipPlayer)
    ├── data/
    │    ├── firebase/     (Firestore repository implementations with
    │    │                  offline persistence enabled)
    │    ├── bundled/      (reads assets/data/ for a first launch with no internet)
-   │    └── device/       (the phone's position; never saved or sent)
+   │    └── device/       (the phone's position, never saved or sent; saved
+   │                       choices; connection state; audio player)
    └── features/
         ├── onboarding/   (Branded splash + 3-slide skippable onboarding tour)
         ├── auth/         (Guest anonymous entry + Patient Email/Password + Google)
         ├── home/         (Discovery feed, facility cards, search & NHIS filters)
         ├── nearby/       (hospitals ranked by distance or district; used by SOS and Home)
-        ├── sos/          (191/192/193 dialers, flutter_map, triage, Knowledge Packs)
+        ├── sos/          (emergency dialers, flutter_map, guide chips and keyword match)
+        ├── first_aid/    (Knowledge Pack library and guide screens, audio player
+        │                  and language picker)
         ├── hospital/     (Unified 4-tab Hospital Detail, Doctor Info Sheet, Shifts)
         ├── care/         (My Care tab: Appointments, Doctor Chats, Referrals switcher)
         ├── booking/      (3-step Appointment Booking + NHIS cover or cost preview)
@@ -503,6 +518,7 @@ Clean Folder Structure (lib/):
         └── profile/      (Patient profile, Edit Profile w/ Cancel, offline packs)
 
 Outside lib/:
+  assets/tiles/    bundled map tiles, made by tools/tiles/
   assets/data/     bundled departments, facilities, guides and emergency numbers
   tools/seed/      admin seed script (Firebase Admin SDK, team laptop only)
   firebase/        rules, indexes and emulator tests

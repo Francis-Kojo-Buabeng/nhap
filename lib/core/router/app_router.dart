@@ -1,18 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:nhap/core/router/app_routes.dart';
 import 'package:nhap/features/care/my_care_screen.dart';
+import 'package:nhap/features/first_aid/guide_screen.dart';
+import 'package:nhap/features/first_aid/library_screen.dart';
 import 'package:nhap/features/home/home_screen.dart';
 import 'package:nhap/features/profile/profile_screen.dart';
+import 'package:nhap/features/sos/map_screen.dart';
 import 'package:nhap/features/sos/sos_screen.dart';
-
-/// Every route path. Use these instead of writing paths in screens.
-abstract final class AppRoutes {
-  static const String home = '/home';
-  static const String sos = '/sos';
-  static const String care = '/care';
-  static const String profile = '/profile';
-}
 
 /// The app's router. A provider, not a global, so each test gets a fresh one
 /// and it is disposed with its scope.
@@ -22,48 +18,71 @@ final appRouterProvider = Provider<GoRouter>((ref) {
   return router;
 });
 
-GoRouter _createRouter() => GoRouter(
-  initialLocation: AppRoutes.home,
-  routes: [
-    StatefulShellRoute.indexedStack(
-      builder: (context, state, shell) => _ShellScaffold(shell: shell),
-      branches: [
-        StatefulShellBranch(
-          routes: [
-            GoRoute(
-              path: AppRoutes.home,
-              builder: (context, state) => const HomeScreen(),
-            ),
-          ],
-        ),
-        StatefulShellBranch(
-          routes: [
-            GoRoute(
-              path: AppRoutes.sos,
-              builder: (context, state) => const SosScreen(),
-            ),
-          ],
-        ),
-        StatefulShellBranch(
-          routes: [
-            GoRoute(
-              path: AppRoutes.care,
-              builder: (context, state) => const MyCareScreen(),
-            ),
-          ],
-        ),
-        StatefulShellBranch(
-          routes: [
-            GoRoute(
-              path: AppRoutes.profile,
-              builder: (context, state) => const ProfileScreen(),
-            ),
-          ],
-        ),
-      ],
-    ),
-  ],
-);
+GoRouter _createRouter() {
+  final rootKey = GlobalKey<NavigatorState>();
+  return GoRouter(
+    navigatorKey: rootKey,
+    initialLocation: AppRoutes.home,
+    routes: [
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, shell) => _ShellScaffold(shell: shell),
+        branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.home,
+                builder: (context, state) => const HomeScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.sos,
+                builder: (context, state) => const SosScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'map',
+                    parentNavigatorKey: rootKey, // Covers the tab bar.
+                    builder: (context, state) => const MapScreen(),
+                  ),
+                  GoRoute(
+                    path: 'guides',
+                    builder: (context, state) => const LibraryScreen(),
+                  ),
+                  // Beside the library, not inside it, so Back from a guide
+                  // returns to the screen that opened it.
+                  GoRoute(
+                    path: 'guides/:guideId',
+                    parentNavigatorKey: rootKey, // Covers the tab bar.
+                    builder: (context, state) =>
+                        GuideScreen(guideId: state.pathParameters['guideId']!),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.care,
+                builder: (context, state) => const MyCareScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.profile,
+                builder: (context, state) => const ProfileScreen(),
+              ),
+            ],
+          ),
+        ],
+      ),
+    ],
+  );
+}
 
 /// Four-tab shell. Wraps the active tab body in SafeArea so content never
 /// sits behind the system status bar or gesture navigation bar.

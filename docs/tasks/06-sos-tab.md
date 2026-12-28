@@ -1,6 +1,6 @@
 ---
 title: "Task 6: SOS tab with bundled map"
-status: todo
+status: in-progress
 owner: D1
 weeks: 6 to 8
 ---

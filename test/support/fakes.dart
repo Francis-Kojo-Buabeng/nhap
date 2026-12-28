@@ -2,13 +2,19 @@ import 'dart:async';
 
 import 'package:nhap/data/firebase/document_store.dart';
 import 'package:nhap/domain/models/coordinates.dart';
+import 'package:nhap/domain/models/emergency_number.dart';
 import 'package:nhap/domain/models/facility.dart';
 import 'package:nhap/domain/models/facility_review.dart';
+import 'package:nhap/domain/models/knowledge_pack.dart';
 import 'package:nhap/domain/models/operational_status.dart';
 import 'package:nhap/domain/models/service_schedule.dart';
+import 'package:nhap/domain/repositories/clip_player.dart';
+import 'package:nhap/domain/repositories/connection_repository.dart';
 import 'package:nhap/domain/repositories/data_unavailable_exception.dart';
+import 'package:nhap/domain/repositories/emergency_repository.dart';
 import 'package:nhap/domain/repositories/facility_repository.dart';
 import 'package:nhap/domain/repositories/location_repository.dart';
+import 'package:nhap/domain/repositories/settings_repository.dart';
 
 final testDate = DateTime.utc(2026, 12, 26, 12);
 
@@ -19,6 +25,8 @@ Facility buildFacility(
   String district = 'Oforikrom',
   String? name,
   DateTime? updatedAt,
+  bool has24hrEmergency = true,
+  OperationalStatus operationalStatus = OperationalStatus.open,
 }) => Facility(
   id: id,
   name: name ?? id,
@@ -32,12 +40,12 @@ Facility buildFacility(
   longitude: longitude,
   deskPhone: '',
   whatsappPhone: '',
-  emergencyPhone: '',
+  emergencyPhone: '0300000013',
   nhisAccredited: true,
-  has24hrEmergency: true,
+  has24hrEmergency: has24hrEmergency,
   hasAmbulance: false,
   availableBeds: 0,
-  operationalStatus: OperationalStatus.open,
+  operationalStatus: operationalStatus,
   averageRating: 0,
   reviewCount: 0,
   departments: const [],
@@ -53,6 +61,9 @@ class FakeFacilityRepository implements FacilityRepository {
 
   final List<Facility> facilities;
   final List<Facility>? refreshed;
+
+  @override
+  Future<List<Facility>> getBundledFacilities() async => facilities;
 
   @override
   Future<List<Facility>> getFacilities() async => facilities;
@@ -78,6 +89,82 @@ class FakeFacilityRepository implements FacilityRepository {
   @override
   Future<void> saveReview(String facilityId, FacilityReview review) =>
       throw const DataUnavailableException();
+}
+
+KnowledgePack buildGuide(
+  String id, {
+  KnowledgeKind kind = KnowledgeKind.emergency,
+  int sortOrder = 1,
+  List<String> keywords = const [],
+  Map<String, String> audioAssets = const {},
+  int stepCount = 1,
+}) => KnowledgePack(
+  id: id,
+  kind: kind,
+  sortOrder: sortOrder,
+  category: KnowledgeCategory.injuries,
+  title: 'Title of $id',
+  summary: '',
+  steps: List.filled(
+    stepCount,
+    const GuideStep(title: 'Press', text: 'Press hard.'),
+  ),
+  warningText: 'Get medical help if it does not stop.',
+  sources: const [],
+  keywords: keywords,
+  audioAssets: audioAssets,
+  updatedAt: testDate,
+);
+
+EmergencyNumberList buildNumbers({String ambulance = '193'}) =>
+    EmergencyNumberList(
+      numbers: [
+        EmergencyNumber(
+          code: 'AMBULANCE',
+          label: 'Ambulance',
+          number: ambulance,
+        ),
+        const EmergencyNumber(
+          code: 'ALL_SERVICES',
+          label: 'All services',
+          number: '112',
+        ),
+        const EmergencyNumber(code: 'POLICE', label: 'Police', number: '191'),
+        const EmergencyNumber(code: 'FIRE', label: 'Fire', number: '192'),
+      ],
+      updatedAt: testDate,
+    );
+
+/// [saved] stands for the Firestore cache, which can be slow to answer.
+class FakeEmergencyRepository implements EmergencyRepository {
+  FakeEmergencyRepository({this.saved, this.guides = const []});
+
+  final Future<EmergencyNumberList>? saved;
+  final List<KnowledgePack> guides;
+  int numberRefreshes = 0;
+
+  @override
+  Future<EmergencyNumberList> getBundledEmergencyNumbers() async =>
+      buildNumbers();
+
+  @override
+  Future<EmergencyNumberList> getEmergencyNumbers() async =>
+      await saved ?? buildNumbers();
+
+  @override
+  Future<EmergencyNumberList> refreshEmergencyNumbers() {
+    numberRefreshes++;
+    return getEmergencyNumbers();
+  }
+
+  @override
+  Future<List<KnowledgePack>> getBundledKnowledgePacks() async => guides;
+
+  @override
+  Future<List<KnowledgePack>> getKnowledgePacks() async => guides;
+
+  @override
+  Future<List<KnowledgePack>> refreshKnowledgePacks() async => guides;
 }
 
 class FakeLocationRepository implements LocationRepository {
@@ -109,6 +196,93 @@ class FakeLocationRepository implements LocationRepository {
   @override
   Future<void> openSettings(LocationProblem problem) async =>
       openedSettings.add(problem);
+}
+
+class FakeSettingsRepository implements SettingsRepository {
+  FakeSettingsRepository([this.code]);
+
+  String? code;
+
+  /// Set this to hold back the saved code.
+  Future<void>? delay;
+
+  @override
+  Future<String?> getAudioLanguageCode() async {
+    final saved = code;
+    await delay;
+    return saved;
+  }
+
+  @override
+  Future<void> saveAudioLanguageCode(String code) async => this.code = code;
+}
+
+class FakeConnectionRepository implements ConnectionRepository {
+  FakeConnectionRepository({this.isConnected = true});
+
+  final bool isConnected;
+
+  @override
+  Stream<bool> watchIsConnected() => Stream.value(isConnected);
+}
+
+/// A 48 second clip that moves only when a test calls [moveTo].
+class FakeClipPlayer implements ClipPlayer {
+  FakeClipPlayer({this.unreadable = const {}});
+
+  static const duration = Duration(seconds: 48);
+
+  /// Listed files that will not open.
+  final Set<String> unreadable;
+  final _progress = StreamController<ClipProgress>.broadcast();
+  String? path;
+  bool isPlaying = false;
+  bool isDisposed = false;
+  Duration position = Duration.zero;
+
+  void moveTo(Duration time) {
+    position = time;
+    _progress.add((
+      isPlaying: isPlaying,
+      isFinished: time >= duration,
+      position: time,
+      duration: duration,
+    ));
+  }
+
+  @override
+  Future<bool> load(String assetPath) async {
+    path = assetPath;
+    return !unreadable.contains(assetPath);
+  }
+
+  @override
+  Future<void> play() async {
+    isPlaying = true;
+    moveTo(position);
+  }
+
+  @override
+  Future<void> pause() async {
+    isPlaying = false;
+    moveTo(position);
+  }
+
+  @override
+  Future<void> rewind() async {
+    isPlaying = false;
+    moveTo(Duration.zero);
+  }
+
+  @override
+  Stream<ClipProgress> get progress => _progress.stream;
+
+  @override
+  Future<void> dispose() async {
+    isDisposed = true;
+    isPlaying = false;
+    await _progress.close();
+  }
 }
 
 /// Firestore in memory. Like the real one, a server read fills the cache.

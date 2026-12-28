@@ -3,6 +3,7 @@
 
 # Binary files — never touch line endings.
 *.png binary
+*.webp binary
 *.ttf binary
 *.jar binary
 *.keystore binary

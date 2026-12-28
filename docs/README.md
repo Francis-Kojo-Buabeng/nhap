@@ -30,6 +30,7 @@ nhap/
     emulator_tests/          # rules tests
   tools/
     seed/                    # admin seed script, never part of the app
+    tiles/                   # makes the bundled map tiles
   assets/
     data/                    # departments, facilities, guides and emergency numbers for a first launch offline
     tiles/                   # bundled regional map tiles

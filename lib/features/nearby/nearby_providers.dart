@@ -8,8 +8,8 @@ import 'package:nhap/domain/models/facility.dart';
 import 'package:nhap/domain/repositories/location_repository.dart';
 import 'package:nhap/features/nearby/rank_facilities.dart';
 
-/// All facilities. Shows the local copy at once, then asks the server for newer
-/// data one time per launch.
+/// All facilities. Shows the bundled copy at once, then the saved copy if it is
+/// newer, then asks the server one time per launch.
 final facilitiesProvider =
     AsyncNotifierProvider<FacilitiesNotifier, List<Facility>>(
       FacilitiesNotifier.new,
@@ -18,9 +18,19 @@ final facilitiesProvider =
 class FacilitiesNotifier extends AsyncNotifier<List<Facility>> {
   @override
   Future<List<Facility>> build() async {
-    final local = await ref.watch(facilityRepositoryProvider).getFacilities();
-    unawaited(Future(refresh)); // After build, so it cannot be overwritten.
-    return local;
+    final bundled = await ref
+        .watch(facilityRepositoryProvider)
+        .getBundledFacilities();
+    unawaited(Future(_update)); // After build, so it cannot be overwritten.
+    return bundled;
+  }
+
+  Future<void> _update() async {
+    if (!ref.mounted) return;
+    final saved = await ref.read(facilityRepositoryProvider).getFacilities();
+    if (!ref.mounted) return;
+    state = AsyncData(saved);
+    await refresh();
   }
 
   /// Asks the server for newer data. Offline, it keeps what is shown.
@@ -176,3 +186,14 @@ final nearestFacilitiesProvider = FutureProvider<List<RankedFacility>?>((
       : districtCentre(facilities, district);
   return from == null ? null : rankFacilities(facilities, from);
 });
+
+/// The part of [nearestFacilitiesProvider] that can treat an emergency.
+final nearestEmergencyUnitsProvider =
+    Provider<AsyncValue<List<RankedFacility>?>>(
+      (ref) => ref
+          .watch(nearestFacilitiesProvider)
+          .whenData(
+            (ranked) =>
+                ranked?.where((r) => isEmergencyUnit(r.facility)).toList(),
+          ),
+    );

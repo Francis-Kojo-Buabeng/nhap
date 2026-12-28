@@ -163,6 +163,14 @@ void main() {
       for (final MapEntry(:key, :value) in guide.audioAssets.entries) {
         expect(key, isIn(['en', 'tw']), reason: guide.id);
         expect(File(value).existsSync(), isTrue, reason: value);
+        // Flutter bundles a folder only when pubspec.yaml names it.
+        expect(
+          File('pubspec.yaml').readAsStringSync(),
+          contains('- assets/audio/'),
+        );
+      }
+      if (guide.audioAssets.isNotEmpty) {
+        expect(guide.audioAssets, contains('en'), reason: guide.id);
       }
     }
   });

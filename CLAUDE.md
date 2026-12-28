@@ -43,6 +43,11 @@ Video calls: the public meet.jit.si server needs a signed-in moderator to start 
 - **The emergency path works on a first launch with no internet.** Facilities, first-aid text and emergency numbers ship inside the app in `assets/data/`. Use saved Firestore data when it is newer. Never make startup or SOS wait for sign-in or the network.
 - The seed script is an admin tool in `tools/seed/`, not app code. The app's security rules block those writes, so it cannot run from the app.
 - Folder layout is in `docs/source/architecture_and_schema.txt` section 6. Keep to it. Referrals live in `features/referrals/`.
+- **Reuse components; do not rebuild them.** Before writing a widget, look in `lib/core/widgets/`.
+  - Share a piece only when it already appears in two or more places with the same look and the same job. Used by one feature: keep it in that feature's folder. Used by several: `lib/core/widgets/`.
+  - Do not share on a guess, for one-off pieces, or when two things only look alike. If a component needs a growing list of options to fit every use, split it.
+  - Shared widgets take plain values and callbacks. They never read providers or repositories, or import from `features`, `data` or `domain`.
+  - Colours, text styles and button shapes go in `core/theme`, not in a new widget.
 - Models are immutable, null-safe, with `fromMap` and `toMap`. Schema field names must match section 5 of the architecture file exactly. If the schema must change, update the doc in the same change.
 - One shared plain-English department list. Never display raw abbreviations alone (for example "ENT: Ear, Nose and Throat Care").
 - Emergency numbers (112, 191, 192, 193) are editable data, not hardcoded in widgets: bundled defaults, replaced by `app_config/emergency_numbers` when it is available.
@@ -53,6 +58,7 @@ Video calls: the public meet.jit.si server needs a signed-in moderator to start 
   - Define the languages once (code, name, isAvailable), in that order, and have every screen read that list. Adding one later should need only its audio files, asset entries and `isAvailable = true`.
   - Guests: save the choice on the device. Signed-in users: also save it to `users.preferredLanguage`. Keep a guest's choice on sign-up.
   - Unknown or unavailable saved value: use English. Missing Twi file: show a short notice with "Play in English".
+  - Every guide uses the same audio panel. With no recordings, it shows "Audio coming soon. Follow the steps below." and no buttons.
   - Audio is bundled and must play offline. Never generate or invent audio; list any missing files.
 - The community forum is required, because the old app has it, but it has no schema yet. Add its collections to section 5 of the architecture file before coding it, and build it after the core features.
 

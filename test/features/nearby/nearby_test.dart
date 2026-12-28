@@ -7,6 +7,7 @@ import 'package:nhap/core/repository_providers.dart';
 import 'package:nhap/core/theme/app_theme.dart';
 import 'package:nhap/domain/models/coordinates.dart';
 import 'package:nhap/domain/models/facility.dart';
+import 'package:nhap/domain/models/operational_status.dart';
 import 'package:nhap/domain/repositories/location_repository.dart';
 import 'package:nhap/features/nearby/nearby_providers.dart';
 import 'package:nhap/features/nearby/nearest_facilities_view.dart';
@@ -41,7 +42,9 @@ Widget _app(FakeLocationRepository location, {List<Facility>? refreshed}) =>
       ],
       child: MaterialApp(
         theme: AppTheme.light,
-        home: const Scaffold(body: NearestFacilitiesView()),
+        home: const Scaffold(
+          body: SingleChildScrollView(child: NearestFacilitiesView()),
+        ),
       ),
     );
 
@@ -88,6 +91,26 @@ void main() {
     expect(ranked.first.facility.id, 'Prestea');
   });
 
+  test('emergency units need 24-hour care and must not be closed', () {
+    expect(isEmergencyUnit(buildFacility('a')), isTrue);
+    expect(
+      isEmergencyUnit(buildFacility('b', has24hrEmergency: false)),
+      isFalse,
+    );
+    expect(
+      isEmergencyUnit(
+        buildFacility('c', operationalStatus: OperationalStatus.closed),
+      ),
+      isFalse,
+    );
+    expect(
+      isEmergencyUnit(
+        buildFacility('d', operationalStatus: OperationalStatus.equipmentDown),
+      ),
+      isTrue,
+    );
+  });
+
   test('a district centre is the average of its facilities', () {
     final centre = districtCentre(_facilities, 'Oforikrom')!;
     expect(centre.latitude, closeTo(6.67395, 1e-6));
@@ -111,7 +134,7 @@ void main() {
     await tester.pumpAndSettle();
 
     _expectInOrder(tester, ['KNUST', 'Emena', 'Prestea']);
-    expect(find.text('1.9 km, Oforikrom'), findsOneWidget);
+    expect(find.text('1.9 km, emergency'), findsOneWidget);
     expect(find.text('Last updated Dec 26, 2026'), findsNWidgets(3));
     expect(find.text('From where you are now'), findsOneWidget);
   });

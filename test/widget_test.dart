@@ -11,6 +11,9 @@ Future<void> _pumpApp(WidgetTester tester) async {
     ProviderScope(
       overrides: [
         facilityRepositoryProvider.overrideWithValue(FakeFacilityRepository()),
+        emergencyRepositoryProvider.overrideWithValue(
+          FakeEmergencyRepository(),
+        ),
         locationRepositoryProvider.overrideWithValue(FakeLocationRepository()),
       ],
       child: const NhapApp(),
@@ -36,7 +39,6 @@ void main() {
   });
 
   for (final (label, title) in [
-    ('SOS', 'Emergency'),
     ('My Care', 'My Care'),
     ('Profile', 'Profile'),
   ]) {
@@ -49,6 +51,13 @@ void main() {
       expect(_title(title), findsOneWidget);
     });
   }
+
+  testWidgets('the SOS tab opens its screen', (tester) async {
+    await _pumpApp(tester);
+    await tester.tap(_tab('SOS'));
+    await tester.pumpAndSettle();
+    expect(find.text('Emergency'), findsOneWidget);
+  });
 
   testWidgets('tabs are labelled, readable and at least 48dp', (tester) async {
     final semantics = tester.ensureSemantics();

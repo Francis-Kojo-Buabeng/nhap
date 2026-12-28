@@ -20,6 +20,10 @@ class FirestoreEmergencyRepository implements EmergencyRepository {
   static const _maxGuides = 100;
 
   @override
+  Future<EmergencyNumberList> getBundledEmergencyNumbers() =>
+      _bundled.emergencyNumbers;
+
+  @override
   Future<EmergencyNumberList> getEmergencyNumbers() async {
     final bundled = await _bundled.emergencyNumbers;
     try {
@@ -45,6 +49,10 @@ class FirestoreEmergencyRepository implements EmergencyRepository {
     }
     return getEmergencyNumbers();
   }
+
+  @override
+  Future<List<KnowledgePack>> getBundledKnowledgePacks() =>
+      _bundled.knowledgePacks;
 
   @override
   Future<List<KnowledgePack>> getKnowledgePacks() async {
