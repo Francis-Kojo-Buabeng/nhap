@@ -164,6 +164,11 @@ B. PATIENT-SIDE UPGRADES LAYERED ON TOP:
         and shows "NHIS covered" or "Not covered by NHIS, estimated cost"
         (`nhisCovered`, `estimatedCostGhs`) before the request is sent. Never
         "co-pay": the NHIA says covered services have no co-payment.
+        A hospital with `nhisAccredited == false` never shows "NHIS covered",
+        whatever its services say.
+      - Times are 30 minutes long, inside the clinic hours and the shifts of
+        the people on duty. Round-the-clock services, such as Emergency, are not
+        booked.
       - A booking is a request (PENDING). The app cannot see other patients'
         bookings, and transactions fail offline, so it cannot reserve a slot.
         Offline bookings show "Waiting to send" until the server accepts them.

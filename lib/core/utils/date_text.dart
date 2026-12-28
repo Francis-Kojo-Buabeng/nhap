@@ -53,3 +53,7 @@ String datesText(List<DateTime> dates) {
       '${[if (days.length > 1) days.sublist(0, days.length - 1).join(', '), days.last].join(' and ')} ${monthNames[month - 1]}',
   ].join(', ');
 }
+
+/// "Tuesday 22 December".
+String dayText(DateTime date) =>
+    '${dayNames[date.weekday - 1]} ${date.day} ${monthNames[date.month - 1]}';

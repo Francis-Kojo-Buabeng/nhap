@@ -229,7 +229,7 @@ void main() {
     expect(find.text('Does not take messages in the app'), findsOneWidget);
     expect(find.text('Message doctor'), findsNothing);
     await tapOn(tester, find.text('Book a visit'));
-    expect(find.textContaining('You cannot book'), findsOneWidget);
+    expect(find.text('Pick a date and time'), findsOneWidget);
   });
 
   testWidgets('the calendar warns about days with nobody', (tester) async {

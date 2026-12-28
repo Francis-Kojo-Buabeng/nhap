@@ -64,7 +64,7 @@ class _ServicesTabState extends ConsumerState<ServicesTab> {
             service: service.serviceName,
             details:
                 '${hoursText(service)}. '
-                '${nhisCostLabel(nhisCovered: service.nhisCovered, estimatedCostGhs: service.estimatedCostGhs)}',
+                '${nhisCostLabel(nhisCovered: isNhisCovered(service, facility), estimatedCostGhs: service.estimatedCostGhs)}',
             status: serviceStatus(service, facility, now),
           ),
         for (final department in rows.closed)

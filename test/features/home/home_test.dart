@@ -299,12 +299,12 @@ void main() {
       (find.byTooltip('Sign in'), 'Accounts are not ready yet'),
       (find.text('Search hospitals and doctors'), 'Search'),
       (find.text('Hospitals'), 'Find a hospital'),
-      (find.text('Book').first, 'You cannot book in the app yet'),
+      (find.text('Book').first, 'Which hospital?'),
       (find.text('Doctor chat'), 'You cannot chat with a doctor'),
       (find.text('First aid'), 'First-aid guides'),
       (find.text('See all'), 'Find a hospital'),
       (find.text('KNUST').first, 'Directions'),
-      (_button('Book at CHPS'), 'Call CHPS'),
+      (_button('Book at CHPS'), 'Step 1 of 3: CHPS'),
       (find.text('Dr. Mark', skipOffstage: false), 'This week'),
       (
         find.text('Community forum', skipOffstage: false),
@@ -448,7 +448,7 @@ void main() {
     for (final (open, last) in [
       ('Search hospitals and doctors', 'Dr. Mark'),
       ('Hospitals', 'Emena'),
-      ('Book', 'Find a hospital'),
+      ('Book', 'Emena'),
     ]) {
       await tester.drag(find.byType(ListView).first, const Offset(0, 5000));
       await tester.pumpAndSettle();

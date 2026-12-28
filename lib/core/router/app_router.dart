@@ -2,6 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nhap/core/router/app_routes.dart';
+import 'package:nhap/features/booking/booking_providers.dart';
+import 'package:nhap/features/booking/choose_doctor_screen.dart';
+import 'package:nhap/features/booking/choose_hospital_screen.dart';
+import 'package:nhap/features/booking/choose_time_screen.dart';
+import 'package:nhap/features/booking/confirm_booking_screen.dart';
 import 'package:nhap/features/care/my_care_screen.dart';
 import 'package:nhap/features/coming_soon/coming_soon_screens.dart';
 import 'package:nhap/features/first_aid/guide_screen.dart';
@@ -58,18 +63,6 @@ GoRouter _createRouter() {
       GoRoute(
         path: AppRoutes.forum,
         builder: (context, state) => const ForumHoldingScreen(),
-      ),
-      GoRoute(
-        path: AppRoutes.book,
-        builder: (context, state) => const BookingHoldingScreen(),
-        routes: [
-          GoRoute(
-            path: ':facilityId',
-            builder: (context, state) => BookingHoldingScreen(
-              facilityId: state.pathParameters['facilityId'],
-            ),
-          ),
-        ],
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => _ShellScaffold(shell: shell),
@@ -129,6 +122,39 @@ GoRouter _createRouter() {
                   ),
                 ],
               ),
+              GoRoute(
+                path: AppRoutes.book,
+                builder: (context, state) => const ChooseHospitalScreen(),
+                routes: [
+                  GoRoute(
+                    path: ':facilityId',
+                    builder: (context, state) => ChooseDoctorScreen(
+                      facilityId: state.pathParameters['facilityId']!,
+                    ),
+                    routes: [
+                      GoRoute(
+                        path: 'date',
+                        parentNavigatorKey: rootKey, // Covers the tab bar.
+                        builder: (context, state) =>
+                            ChooseTimeScreen(_bookingTarget(state)),
+                      ),
+                      GoRoute(
+                        path: 'confirm',
+                        parentNavigatorKey: rootKey,
+                        builder: (context, state) {
+                          final chosen = state.uri.queryParameters;
+                          return ConfirmBookingScreen(
+                            target: _bookingTarget(state),
+                            serviceName: chosen['service'] ?? '',
+                            day: DateTime.parse('${chosen['day']}T00:00:00Z'),
+                            minute: int.parse(chosen['minute']!),
+                          );
+                        },
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ],
           ),
           StatefulShellBranch(
@@ -179,6 +205,12 @@ GoRouter _createRouter() {
     ],
   );
 }
+
+BookingTarget _bookingTarget(GoRouterState state) => (
+  facilityId: state.pathParameters['facilityId']!,
+  department: state.uri.queryParameters['department'] ?? '',
+  clinicianId: state.uri.queryParameters['doctor'],
+);
 
 /// Four-tab shell. Wraps the active tab body in SafeArea so content never
 /// sits behind the system status bar or gesture navigation bar.

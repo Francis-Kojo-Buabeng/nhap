@@ -1,11 +1,9 @@
-import 'dart:convert';
-import 'dart:io';
-
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nhap/domain/models/month_shift_roster.dart';
 import 'package:nhap/features/booking/roster_guard.dart';
 
 import '../../support/fakes.dart';
+import '../../support/seed_rosters.dart';
 
 ClinicianMonth _month(
   String id,
@@ -127,31 +125,7 @@ void main() {
   });
 
   test('no zero-physician day in the seed can be booked', () {
-    final seed =
-        (jsonDecode(File('test/fixtures/seed_rosters.json').readAsStringSync())
-                as List)
-            .cast<Map<String, dynamic>>();
-    final codes = <(String, String), List<String>>{}; // As written in the seed.
-    final groups = <String, List<String>>{}; // Each clinician and department.
-    for (final clinician in seed) {
-      final id = clinician['id'] as String;
-      groups['clinician $id'] = [id];
-      final department =
-          '${clinician['facilityId']}, ${clinician['departmentName']}';
-      groups.putIfAbsent(department, () => []).add(id);
-      (clinician['months'] as Map<String, dynamic>).forEach((month, days) {
-        codes[(id, month)] = (days as String).split(' ');
-      });
-    }
-    final guard = RosterGuard([
-      for (final MapEntry(key: (id, month), value: days) in codes.entries)
-        _month(id, key: month, {
-          for (final (index, code) in days.indexed)
-            '${index + 1}'.padLeft(2, '0'): ShiftCode.values.firstWhere(
-              (value) => value.wireValue == code,
-            ),
-        }),
-    ]);
+    final (:codes, :groups, :guard) = seedRosters();
 
     var zeroDays = 0;
     for (final MapEntry(key: name, value: ids) in groups.entries) {

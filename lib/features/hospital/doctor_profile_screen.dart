@@ -146,7 +146,13 @@ class _Profile extends ConsumerWidget {
             children: [
               FilledButton(
                 onPressed: () => unawaited(
-                  context.push(AppRoutes.bookAt(doctor.facilityId)),
+                  context.push(
+                    AppRoutes.bookDate(
+                      doctor.facilityId,
+                      department: doctor.departmentName,
+                      clinicianId: doctor.id,
+                    ),
+                  ),
                 ),
                 child: const Text('Book a visit'),
               ),
