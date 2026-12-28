@@ -3,9 +3,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nhap/core/router/app_routes.dart';
 import 'package:nhap/features/care/my_care_screen.dart';
+import 'package:nhap/features/coming_soon/coming_soon_screens.dart';
 import 'package:nhap/features/first_aid/guide_screen.dart';
 import 'package:nhap/features/first_aid/library_screen.dart';
 import 'package:nhap/features/home/home_screen.dart';
+import 'package:nhap/features/home/hospital_list_screen.dart';
+import 'package:nhap/features/home/search_screen.dart';
+import 'package:nhap/features/hospital/hospital_screen.dart';
+import 'package:nhap/features/onboarding/onboarding_screen.dart';
+import 'package:nhap/features/onboarding/splash_screen.dart';
+import 'package:nhap/features/onboarding/welcome_screen.dart';
 import 'package:nhap/features/profile/profile_screen.dart';
 import 'package:nhap/features/sos/map_screen.dart';
 import 'package:nhap/features/sos/sos_screen.dart';
@@ -22,8 +29,44 @@ GoRouter _createRouter() {
   final rootKey = GlobalKey<NavigatorState>();
   return GoRouter(
     navigatorKey: rootKey,
-    initialLocation: AppRoutes.home,
+    initialLocation: AppRoutes.splash,
     routes: [
+      GoRoute(
+        path: AppRoutes.splash,
+        builder: (context, state) => const SplashScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.onboarding,
+        builder: (context, state) => const OnboardingScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.welcome,
+        builder: (context, state) => const WelcomeScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.signIn,
+        builder: (context, state) => const SignInHoldingScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.doctorChat,
+        builder: (context, state) => const DoctorChatHoldingScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.forum,
+        builder: (context, state) => const ForumHoldingScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.book,
+        builder: (context, state) => const BookingHoldingScreen(),
+        routes: [
+          GoRoute(
+            path: ':facilityId',
+            builder: (context, state) => BookingHoldingScreen(
+              facilityId: state.pathParameters['facilityId'],
+            ),
+          ),
+        ],
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => _ShellScaffold(shell: shell),
         branches: [
@@ -32,6 +75,29 @@ GoRouter _createRouter() {
               GoRoute(
                 path: AppRoutes.home,
                 builder: (context, state) => const HomeScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'search',
+                    builder: (context, state) => const SearchScreen(),
+                  ),
+                  GoRoute(
+                    path: 'hospitals',
+                    builder: (context, state) => const HospitalListScreen(),
+                  ),
+                  // Beside the list, not inside it, so Back returns to the
+                  // screen that opened the hospital.
+                  GoRoute(
+                    path: 'hospitals/:facilityId',
+                    builder: (context, state) => HospitalScreen(
+                      facilityId: state.pathParameters['facilityId']!,
+                    ),
+                  ),
+                  // The same library as in SOS, so Back returns to Home.
+                  GoRoute(
+                    path: 'guides',
+                    builder: (context, state) => const LibraryScreen(),
+                  ),
+                ],
               ),
             ],
           ),

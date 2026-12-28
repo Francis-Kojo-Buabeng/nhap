@@ -78,7 +78,7 @@ class _OriginHeader extends ConsumerWidget {
           spacing: 8,
           children: [
             OutlinedButton(
-              onPressed: () => _chooseDistrict(context, ref),
+              onPressed: () => chooseDistrict(context, ref),
               child: Text(
                 district == null ? 'Choose your district' : 'Change district',
               ),
@@ -156,7 +156,7 @@ class _LocationNeeded extends ConsumerWidget {
           const SizedBox(height: 10),
         ],
         OutlinedButton(
-          onPressed: () => _chooseDistrict(context, ref),
+          onPressed: () => chooseDistrict(context, ref),
           child: const Text('Choose your district'),
         ),
       ],
@@ -208,7 +208,8 @@ void _fixLocation(WidgetRef ref, LocationProblem? problem) {
   );
 }
 
-Future<void> _chooseDistrict(BuildContext context, WidgetRef ref) async {
+/// Opens the list of districts, to stand in for the phone's position.
+Future<void> chooseDistrict(BuildContext context, WidgetRef ref) async {
   // Take the notifier first: this widget may be gone when the sheet closes.
   final origin = ref.read(nearbyOriginProvider.notifier);
   final district = await showModalBottomSheet<String>(

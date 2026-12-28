@@ -1,6 +1,6 @@
 ---
 title: "Task 6b: Home and first-run screens"
-status: todo
+status: in-progress
 owner: D2
 weeks: 5 to 7
 ---

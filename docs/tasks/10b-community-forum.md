@@ -20,6 +20,8 @@ Agree the forum collections, add them to section 5 of the architecture file, and
   - [Ask a question](../design/Ask%20a%20question.png), `ForumAsk.dc.html`
   - [Report a post sheet](../design/Report%20a%20post%20sheet.png), `ReportPost.dc.html`
 
+Replace `ForumHoldingScreen` in `lib/features/coming_soon/`, and keep its route.
+
 ## Prompt
 
 Build the forum screens from docs/design/ through a ForumRepository, with limits on every query, security rules and emulator tests.

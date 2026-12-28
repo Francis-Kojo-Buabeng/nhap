@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
-import 'package:nhap/core/router/app_routes.dart';
 import 'package:nhap/core/theme/app_colors.dart';
 import 'package:nhap/core/utils/intent_launchers.dart';
 import 'package:nhap/core/widgets/last_updated_label.dart';
@@ -44,7 +42,7 @@ class GuideScreen extends ConsumerWidget {
               child: SizedBox(
                 width: double.infinity,
                 child: FilledButton(
-                  onPressed: () => _showNearest(context, ref),
+                  onPressed: () => openSos(context, ref),
                   child: const Text('Find the nearest hospital'),
                 ),
               ),
@@ -53,12 +51,6 @@ class GuideScreen extends ConsumerWidget {
         ),
       ),
     );
-  }
-
-  void _showNearest(BuildContext context, WidgetRef ref) {
-    final scroll = ref.read(sosScrollProvider);
-    if (scroll.hasClients) scroll.jumpTo(0);
-    context.go(AppRoutes.sos);
   }
 }
 

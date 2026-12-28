@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:nhap/core/router/app_routes.dart';
 import 'package:nhap/core/theme/app_colors.dart';
 import 'package:nhap/features/nearby/nearest_facilities_view.dart';
 import 'package:nhap/features/sos/call_buttons.dart';
@@ -13,6 +15,13 @@ final sosScrollProvider = Provider<ScrollController>((ref) {
   ref.onDispose(controller.dispose);
   return controller;
 });
+
+/// Opens the SOS tab at the top.
+void openSos(BuildContext context, WidgetRef ref) {
+  final scroll = ref.read(sosScrollProvider);
+  if (scroll.hasClients) scroll.jumpTo(0);
+  context.go(AppRoutes.sos);
+}
 
 /// Everything here works with no internet, and the call buttons never wait for
 /// the network or a position.

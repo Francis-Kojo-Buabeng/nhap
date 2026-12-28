@@ -187,6 +187,34 @@ final nearestFacilitiesProvider = FutureProvider<List<RankedFacility>?>((
   return from == null ? null : rankFacilities(facilities, from);
 });
 
+/// A facility for a list. The distance is null when it was not measured from the
+/// person: there is no position, or they chose a district.
+typedef ListedFacility = ({Facility facility, double? distanceKm});
+
+/// Every facility, nearest first once there is a position or a district. Unlike
+/// [nearestFacilitiesProvider], it never waits for one.
+final listedFacilitiesProvider = Provider<AsyncValue<List<ListedFacility>>>((
+  ref,
+) {
+  final hasDistrict = ref.watch(
+    nearbyOriginProvider.select((origin) => origin.district != null),
+  );
+  if (ref.watch(nearestFacilitiesProvider).value case final ranked?) {
+    return AsyncData([
+      for (final (:facility, :distanceKm) in ranked)
+        (facility: facility, distanceKm: hasDistrict ? null : distanceKm),
+    ]);
+  }
+  return ref
+      .watch(facilitiesProvider)
+      .whenData(
+        (facilities) => [
+          for (final facility in facilities)
+            (facility: facility, distanceKm: null),
+        ],
+      );
+});
+
 /// The part of [nearestFacilitiesProvider] that can treat an emergency.
 final nearestEmergencyUnitsProvider =
     Provider<AsyncValue<List<RankedFacility>?>>(

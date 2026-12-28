@@ -215,10 +215,14 @@ A. BRAND & CONVENTIONAL SEMANTIC COLOR PALETTE:
 B. FLAT 4-TAB MOBILE NAVIGATION (ELIMINATING DEEP SCREEN MAZES):
    1. Home (Discover & Care):
       - Non-overlapping top SOS / Nearest Emergency quick-access banner.
-      - 4 clear, labeled quick-action cards: Find Hospital, Talk to a Doctor,
-        Book Visit, First-Aid Guides.
-      - Nearby Facilities list with distinct hospital thumbnails, live status
-        ("Open · 24/7"), distance, "NHIS Accepted" badge, and 1-tap Call / Book.
+      - 4 clear, labeled quick-action cards: Hospitals, Book, Doctor chat,
+        First aid.
+      - Nearby Facilities list with distinct hospital thumbnails, hours
+        ("Open 24 hours", "Closes 4:00 pm", worked out from openingHours in Ghana
+        time), distance, "NHIS accepted", and 1-tap Call / Book. Without a
+        position, shows the district and offers "Choose your district".
+      - "Doctors near you" row with today's shift, hidden when no doctors are
+        saved. Search covers hospitals and doctors, under separate headings.
    2. SOS (Emergency Hub):
       - 1-tap national dispatch pills: Ambulance (193), Police (191), Fire (192),
         plus Ghana Emergency (112) (all stored as editable data).
@@ -483,6 +487,7 @@ Clean Folder Structure (lib/):
    │    ├── utils/        (haversine_calculator.dart, intent_launchers.dart,
    │    │                  date_text.dart)
    │    ├── widgets/      (components shared by several features)
+   │    ├── device_providers.dart (connection state, and the time in Ghana)
    │    └── repository_providers.dart (joins each repository interface to its
    │                       implementation; screens read these providers)
    ├── domain/
@@ -502,10 +507,14 @@ Clean Folder Structure (lib/):
    │    └── device/       (the phone's position, never saved or sent; saved
    │                       choices; connection state; audio player)
    └── features/
-        ├── onboarding/   (Branded splash + 3-slide skippable onboarding tour)
+        ├── onboarding/   (Branded splash + 3-slide skippable tour + guest welcome,
+        │                  shown once)
+        ├── coming_soon/  (short stand-in screens for Tasks 7, 8, 9 and 10b; each
+        │                  task deletes its own)
         ├── auth/         (Guest anonymous entry + Patient Email/Password + Google)
         ├── home/         (Discovery feed, facility cards, search & NHIS filters)
-        ├── nearby/       (hospitals ranked by distance or district; used by SOS and Home)
+        ├── nearby/       (hospitals ranked by distance or district, opening hours,
+        │                  search match, photo; used by SOS, Home and hospital)
         ├── sos/          (emergency dialers, flutter_map, guide chips and keyword match)
         ├── first_aid/    (Knowledge Pack library and guide screens, audio player
         │                  and language picker)

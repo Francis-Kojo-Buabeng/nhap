@@ -32,7 +32,7 @@ void main() {
   testWidgets('opens on Home with four tabs', (tester) async {
     await _pumpApp(tester);
 
-    expect(_title('Home'), findsOneWidget);
+    expect(find.text('Emergency help'), findsOneWidget);
     for (final label in ['Home', 'SOS', 'My Care', 'Profile']) {
       expect(_tab(label), findsOneWidget);
     }
