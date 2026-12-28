@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nhap/core/device_providers.dart';
 import 'package:nhap/core/theme/app_colors.dart';
+import 'package:nhap/core/utils/date_text.dart';
 import 'package:nhap/core/widgets/last_updated_label.dart';
 import 'package:nhap/core/widgets/secondary_text.dart';
 import 'package:nhap/core/widgets/status_text.dart';

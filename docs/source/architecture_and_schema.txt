@@ -169,6 +169,11 @@ B. PATIENT-SIDE UPGRADES LAYERED ON TOP:
         Offline bookings show "Waiting to send" until the server accepts them.
       - A month without a shifts document means "roster not published yet": warn,
         do not treat it as zero physicians.
+      - Any listed clinician counts as on duty, including nurses, midwives and
+        physician assistants, because some clinics have no doctor (team
+        decision). A night shift alone does not make a day bookable. A roster
+        that cannot be read means "not known", and is not bookable either.
+        The rule is in features/booking/roster_guard.dart.
    3. Upgraded Guest-to-Account Flow:
       - Preserves NHAP's Guest browsing (`signInAnonymously()`) while making SOS,
         maps, facility search, and Knowledge Packs work offline and within 1–2
@@ -522,7 +527,8 @@ Clean Folder Structure (lib/):
         │                  and language picker)
         ├── hospital/     (Unified 4-tab Hospital Detail, Doctor Info Sheet, Shifts)
         ├── care/         (My Care tab: Appointments, Doctor Chats, Referrals switcher)
-        ├── booking/      (3-step Appointment Booking + NHIS cover or cost preview)
+        ├── booking/      (3-step Appointment Booking + NHIS cover or cost preview;
+        │                  roster_guard.dart decides which days can be booked)
         ├── consultation/ (Message Doctor chat, voice recorder/player, Jitsi SDK)
         ├── referrals/    (Read-only My Care Referrals list, detail sheet,
         │                  prefilled booking hand-off)

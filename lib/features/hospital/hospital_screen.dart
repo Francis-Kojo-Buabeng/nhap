@@ -11,12 +11,13 @@ import 'package:nhap/core/widgets/screen_header.dart';
 import 'package:nhap/domain/models/coordinates.dart';
 import 'package:nhap/domain/models/facility.dart';
 import 'package:nhap/features/hospital/about_tab.dart';
+import 'package:nhap/features/hospital/doctors_tab.dart';
 import 'package:nhap/features/hospital/services_tab.dart';
 import 'package:nhap/features/nearby/facility_photo.dart';
 import 'package:nhap/features/nearby/facility_text.dart';
 import 'package:nhap/features/nearby/nearby_providers.dart';
 
-enum _Tab { services, about }
+enum _Tab { services, doctors, about }
 
 /// One hospital. The top part and the About tab are bundled, so calling the
 /// desk works on a first launch with no internet.
@@ -70,61 +71,71 @@ class _HospitalState extends State<_Hospital> {
   @override
   Widget build(BuildContext context) {
     final facility = widget.item.facility;
-    return ListView(
-      padding: EdgeInsets.zero,
+    return Column(
       children: [
-        Stack(
-          children: [
-            FacilityPhoto(
-              facility.photoUrl,
-              width: double.infinity,
-              height: 160,
-            ),
-            Positioned(
-              left: 16,
-              top: 12,
-              child: RoundIconButton(
-                icon: Icons.chevron_left,
-                label: 'Back',
-                background: AppColors.card,
-                foreground: AppColors.ink,
-                onPressed: () => Navigator.maybePop(context),
-              ),
-            ),
-          ],
-        ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+        Expanded(
+          child: ListView(
+            padding: EdgeInsets.zero,
             children: [
-              Semantics(
-                header: true,
-                child: Text(
-                  facility.name,
-                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                    fontSize: 24,
-                    fontWeight: FontWeight.w800,
+              Stack(
+                children: [
+                  FacilityPhoto(
+                    facility.photoUrl,
+                    width: double.infinity,
+                    height: 160,
                   ),
+                  Positioned(
+                    left: 16,
+                    top: 12,
+                    child: RoundIconButton(
+                      icon: Icons.chevron_left,
+                      label: 'Back',
+                      background: AppColors.card,
+                      foreground: AppColors.ink,
+                      onPressed: () => Navigator.maybePop(context),
+                    ),
+                  ),
+                ],
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Semantics(
+                      header: true,
+                      child: Text(
+                        facility.name,
+                        style: Theme.of(context).textTheme.headlineSmall
+                            ?.copyWith(
+                              fontSize: 24,
+                              fontWeight: FontWeight.w800,
+                            ),
+                      ),
+                    ),
+                    Text(
+                      '${levelName(facility.level)}, ${placeAndNhis(widget.item)}',
+                      style: const TextStyle(color: AppColors.secondary),
+                    ),
+                  ],
                 ),
               ),
-              Text(
-                '${levelName(facility.level)}, ${placeAndNhis(widget.item)}',
-                style: const TextStyle(color: AppColors.secondary),
+              _Contacts(facility),
+              _TabBar(
+                tab: _tab,
+                onPick: (tab) => setState(() => _tab = tab),
+                onBook: () =>
+                    unawaited(context.push(AppRoutes.bookAt(facility.id))),
               ),
+              switch (_tab) {
+                _Tab.services => ServicesTab(facility),
+                _Tab.doctors => DoctorsTab(facility),
+                _Tab.about => AboutTab(facility),
+              },
             ],
           ),
         ),
-        _Contacts(facility),
-        _TabBar(
-          tab: _tab,
-          onPick: (tab) => setState(() => _tab = tab),
-          onBook: () => unawaited(context.push(AppRoutes.bookAt(facility.id))),
-        ),
-        switch (_tab) {
-          _Tab.services => ServicesTab(facility),
-          _Tab.about => AboutTab(facility),
-        },
+        if (_tab == _Tab.doctors) DoctorsTabButtons(facility.id),
       ],
     );
   }
@@ -234,6 +245,7 @@ class _TabBar extends StatelessWidget {
     child: Row(
       children: [
         _button('Services', _Tab.services),
+        _button('Doctors', _Tab.doctors),
         _button('Book', null),
         _button('About', _Tab.about),
       ],

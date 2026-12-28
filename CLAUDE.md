@@ -114,6 +114,7 @@ A task is done only when:
 ## Working style for the assistant
 
 - Build on existing code and docs. Read before writing. Do not restructure or rename things that already work.
+- **Load the skills first.** Before starting any task or slice, check the list of available skills and load every one that fits the work, before writing any code. Say which ones were loaded. If a skill disagrees with this file, this file wins.
 - Work in small slices: one task per change. State the plan in a few lines, then implement.
 - Never invent package APIs, Firebase limits or citations. If unsure, say so and check pub.dev or the official docs.
 - Do not add dependencies without saying why.

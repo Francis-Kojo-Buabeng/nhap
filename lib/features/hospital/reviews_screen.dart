@@ -8,7 +8,6 @@ import 'package:nhap/core/theme/app_colors.dart';
 import 'package:nhap/core/utils/date_text.dart';
 import 'package:nhap/core/widgets/screen_header.dart';
 import 'package:nhap/core/widgets/secondary_text.dart';
-import 'package:nhap/domain/models/facility.dart';
 import 'package:nhap/domain/models/facility_review.dart';
 import 'package:nhap/features/hospital/hospital_providers.dart';
 import 'package:nhap/features/hospital/not_saved_card.dart';
@@ -22,9 +21,7 @@ class ReviewsScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final facility = (ref.watch(facilitiesProvider).value ?? const <Facility>[])
-        .where((facility) => facility.id == facilityId)
-        .firstOrNull;
+    final facility = ref.watch(facilityProvider(facilityId));
     final loaded = ref.watch(reviewsProvider(facilityId));
     final reviews = loaded.value;
     return Scaffold(

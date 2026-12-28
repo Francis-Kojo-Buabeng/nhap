@@ -9,8 +9,11 @@ import 'package:nhap/features/first_aid/library_screen.dart';
 import 'package:nhap/features/home/home_screen.dart';
 import 'package:nhap/features/home/hospital_list_screen.dart';
 import 'package:nhap/features/home/search_screen.dart';
+import 'package:nhap/features/hospital/department_rosters_screen.dart';
+import 'package:nhap/features/hospital/doctor_profile_screen.dart';
 import 'package:nhap/features/hospital/hospital_screen.dart';
 import 'package:nhap/features/hospital/reviews_screen.dart';
+import 'package:nhap/features/hospital/shift_calendar_screen.dart';
 import 'package:nhap/features/onboarding/onboarding_screen.dart';
 import 'package:nhap/features/onboarding/splash_screen.dart';
 import 'package:nhap/features/onboarding/welcome_screen.dart';
@@ -99,7 +102,25 @@ GoRouter _createRouter() {
                           facilityId: state.pathParameters['facilityId']!,
                         ),
                       ),
+                      GoRoute(
+                        path: 'shifts',
+                        builder: (context, state) => ShiftCalendarScreen(
+                          facilityId: state.pathParameters['facilityId']!,
+                        ),
+                      ),
+                      GoRoute(
+                        path: 'rosters',
+                        builder: (context, state) => DepartmentRostersScreen(
+                          facilityId: state.pathParameters['facilityId']!,
+                        ),
+                      ),
                     ],
+                  ),
+                  GoRoute(
+                    path: 'doctors/:clinicianId',
+                    builder: (context, state) => DoctorProfileScreen(
+                      clinicianId: state.pathParameters['clinicianId']!,
+                    ),
                   ),
                   // The same library as in SOS, so Back returns to Home.
                   GoRoute(

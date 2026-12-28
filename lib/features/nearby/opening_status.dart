@@ -1,3 +1,4 @@
+import 'package:nhap/core/utils/date_text.dart';
 import 'package:nhap/domain/models/facility.dart';
 
 enum OpeningKind { allDay, open, closed, unknown }
@@ -7,17 +8,6 @@ typedef OpeningStatus = ({OpeningKind kind, String label});
 
 const int _day = 24 * 60;
 const int _week = 7 * _day;
-
-/// Monday first, so a weekday number less one is its place.
-const dayNames = [
-  'Monday',
-  'Tuesday',
-  'Wednesday',
-  'Thursday',
-  'Friday',
-  'Saturday',
-  'Sunday',
-];
 
 /// Whether a facility with these [hours] is open at [now], in Ghana time.
 ///

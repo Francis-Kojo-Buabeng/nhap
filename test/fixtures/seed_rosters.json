@@ -1,0 +1,342 @@
+[
+ {
+  "id": "knust_faustina_eshun",
+  "facilityId": "knust_hospital",
+  "departmentName": "General outpatient",
+  "months": {
+   "2026-12": "MS WD MS HO OF OF AS WD NS WD MS OF OF NS WD MS AS WD OF OF WD MS WD NS HO HO OF WD MS WD MS",
+   "2027-01": "HO OF OF AS WD NS HO MS OF OF NS WD MS AS WD OF OF WD MS WD NS WD OF OF WD MS WD MS WD OF OF",
+   "2027-02": "AS WD NS WD MS OF OF NS WD MS AS WD OF OF WD MS WD NS WD OF OF WD MS WD MS WD OF OF"
+  }
+ },
+ {
+  "id": "knust_kwabena_owusu",
+  "facilityId": "knust_hospital",
+  "departmentName": "General outpatient",
+  "months": {
+   "2026-12": "MS WD MS HO OF OF MS MS AS OF LV OF OF LV MS WD MS OF OF OF MS MS AS OF HO HO OF AS MS WD MS",
+   "2027-01": "HO OF OF MS MS AS HO MS OF OF AS MS WD MS OF OF OF MS MS AS OF MS OF OF AS MS WD MS OF OF OF",
+   "2027-02": "MS MS AS OF MS OF OF AS MS WD MS OF OF OF MS MS AS OF MS OF OF AS MS WD MS OF OF OF"
+  }
+ },
+ {
+  "id": "knust_mark",
+  "facilityId": "knust_hospital",
+  "departmentName": "Child health",
+  "months": {
+   "2026-12": "WD MS AS HO OF OF MS WD MS AS OF OF OF MS WD MS AS OF OF OF MS WD MS AS HO HO OF MS WD MS AS",
+   "2027-01": "HO OF OF MS WD MS HO OF OF OF MS WD MS AS OF OF OF MS WD MS AS OF OF OF MS WD MS AS OF OF OF",
+   "2027-02": "MS WD MS AS OF OF OF MS WD MS AS OF OF OF MS WD MS AS OF OF OF MS WD MS AS OF OF OF"
+  }
+ },
+ {
+  "id": "knust_dzomeku",
+  "facilityId": "knust_hospital",
+  "departmentName": "Eye care",
+  "months": {
+   "2026-12": "MS WD MS HO OF OF OF MS WD MS NA OF OF OF MS WD MS NA OF OF OF MS WD MS HO HO OF OF MS WD MS",
+   "2027-01": "HO OF OF OF MS WD HO NA OF OF OF MS WD MS NA OF OF OF MS WD MS NA OF OF OF MS WD MS NA OF OF",
+   "2027-02": "OF MS WD MS NA OF OF OF MS WD MS NA OF OF OF MS WD MS NA OF OF OF MS WD MS NA OF OF"
+  }
+ },
+ {
+  "id": "knust_abena_sarpong",
+  "facilityId": "knust_hospital",
+  "departmentName": "Maternity and childbirth",
+  "months": {
+   "2026-12": "MS OF WD HO OF OF MS WD OF MS WD NS OF WD MS OF WD MS OF OF MS WD OF MS HO HO OF WD MS OF WD",
+   "2027-01": "HO OF OF MS WD OF HO WD NS OF WD MS OF WD MS OF OF MS WD OF MS WD NS OF WD MS OF WD MS OF OF",
+   "2027-02": "MS WD OF MS WD NS OF WD MS OF WD MS OF OF MS WD OF MS WD NS OF WD MS OF WD MS OF OF"
+  }
+ },
+ {
+  "id": "knust_comfort_boateng",
+  "facilityId": "knust_hospital",
+  "departmentName": "Maternity and childbirth",
+  "months": {
+   "2026-12": "NS WD OF NS WD MS OF NS WD OF NS WD MS OF NS WD OF NS WD MS OF NS WD OF NS WD MS OF NS WD OF",
+   "2027-01": "NS WD MS OF NS WD OF NS WD MS OF NS WD OF NS WD MS OF NS WD OF NS WD MS OF NS WD OF NS WD MS",
+   "2027-02": "OF NS WD OF NS WD MS OF NS WD OF NS WD MS OF NS WD OF NS WD MS OF NS WD OF NS WD MS"
+  }
+ },
+ {
+  "id": "knust_yaw_asante",
+  "facilityId": "knust_hospital",
+  "departmentName": "Emergency",
+  "months": {
+   "2026-12": "NS OF WD NS OF MS WD NS OF WD NS OF MS WD NS OF WD NS OF MS WD NS OF WD NS OF MS WD NS OF WD",
+   "2027-01": "NS OF MS WD NS OF WD NS OF MS WD NS OF WD NS OF MS WD NS OF WD NS OF MS WD NS OF WD NS OF MS",
+   "2027-02": "WD NS OF WD NS OF MS WD NS OF WD NS OF MS WD NS OF WD NS OF MS WD NS OF WD NS OF MS"
+  }
+ },
+ {
+  "id": "knust_linda_ofori",
+  "facilityId": "knust_hospital",
+  "departmentName": "Emergency",
+  "months": {
+   "2026-12": "WD NS OF WD NS OF OF WD NS OF WD NS OF OF WD NS OF WD NS OF OF WD NS OF WD NS OF OF WD NS OF",
+   "2027-01": "WD NS OF OF WD NS OF WD NS OF OF WD NS OF WD NS OF OF WD NS OF WD NS OF OF WD NS OF WD NS OF",
+   "2027-02": "OF WD NS OF WD NS OF OF WD NS OF WD NS OF OF WD NS OF WD NS OF OF WD NS OF WD NS OF"
+  }
+ },
+ {
+  "id": "knust_samuel_adjei",
+  "facilityId": "knust_hospital",
+  "departmentName": "Cancer care",
+  "months": {
+   "2026-12": "MS NA MS HO OF OF NA MS NA MS NA OF OF NA MS NA MS NA OF OF NA MS NA MS HO HO OF NA MS NA MS",
+   "2027-01": "HO OF OF NA MS NA HO NA OF OF NA MS NA MS NA OF OF NA MS NA MS NA OF OF NA MS NA MS NA OF OF",
+   "2027-02": "NA MS NA MS NA OF OF NA MS NA MS NA OF OF NA MS NA MS NA OF OF NA MS NA MS NA OF OF"
+  }
+ },
+ {
+  "id": "knust_grace_amponsah",
+  "facilityId": "knust_hospital",
+  "departmentName": "Dental care",
+  "months": {
+   "2026-12": "MS WD MS HO OF OF MS MS WD MS MS OF OF MS MS WD MS MS OF OF MS MS WD MS HO HO OF MS MS WD MS",
+   "2027-01": "HO OF OF MS MS WD HO MS OF OF MS MS WD MS MS OF OF MS MS WD MS MS OF OF MS MS WD MS MS OF OF",
+   "2027-02": "MS MS WD MS MS OF OF MS MS WD MS MS OF OF MS MS WD LV LV OF OF LV MS WD MS MS OF OF"
+  }
+ },
+ {
+  "id": "ayeduase_mercy_osei",
+  "facilityId": "ayeduase_chps",
+  "departmentName": "General outpatient",
+  "months": {
+   "2026-12": "WD WD WD HO OF OF WD WD WD WD MS OF OF WD WD WD WD MS OF OF WD WD WD WD HO HO OF WD WD WD WD",
+   "2027-01": "HO OF OF WD WD WD HO MS OF OF WD WD WD WD LV OF OF WD WD WD WD MS OF OF WD WD WD WD MS OF OF",
+   "2027-02": "WD WD WD WD MS OF OF WD WD WD WD MS OF OF WD WD WD WD MS OF OF WD WD WD WD MS OF OF"
+  }
+ },
+ {
+  "id": "ayeduase_joyce_appiah",
+  "facilityId": "ayeduase_chps",
+  "departmentName": "Maternity and childbirth",
+  "months": {
+   "2026-12": "MS NA MS HO OF OF NA MS NA MS NA OF OF NA MS NA MS NA OF OF NA MS NA MS HO HO OF NA MS NA MS",
+   "2027-01": "HO OF OF NA MS NA HO NA OF OF NA MS NA MS NA OF OF NA MS NA MS NA OF OF NA MS NA MS NA OF OF",
+   "2027-02": "NA MS NA MS NA OF OF NA MS NA MS NA OF OF NA MS NA MS NA OF OF NA MS NA MS NA OF OF"
+  }
+ },
+ {
+  "id": "ayeduase_daniel_kusi",
+  "facilityId": "ayeduase_chps",
+  "departmentName": "Child health",
+  "months": {
+   "2026-12": "OF MS OF HO OF OF MS OF MS OF MS OF OF MS OF MS OF MS OF OF MS OF MS OF HO HO OF MS OF MS OF",
+   "2027-01": "HO OF OF MS OF MS HO MS OF OF MS OF MS OF MS OF OF MS OF MS OF MS OF OF MS OF MS OF MS OF OF",
+   "2027-02": "MS OF MS OF MS OF OF MS OF MS OF MS OF OF MS OF MS OF MS OF OF MS OF MS OF MS OF OF"
+  }
+ },
+ {
+  "id": "emena_peter_agyeman",
+  "facilityId": "emena_community_hospital",
+  "departmentName": "General outpatient",
+  "months": {
+   "2026-12": "MS OF WD HO MS OF WD MS OF WD MS MS OF WD MS OF WD MS MS OF WD MS OF WD HO HO OF WD MS OF WD",
+   "2027-01": "HO MS OF WD MS OF HO MS MS OF WD MS OF WD MS MS OF WD MS OF WD MS MS OF WD MS OF WD MS MS OF",
+   "2027-02": "WD MS OF WD MS MS OF WD MS OF WD MS MS OF WD MS OF WD MS MS OF WD MS OF WD MS MS OF"
+  }
+ },
+ {
+  "id": "emena_ruth_danso",
+  "facilityId": "emena_community_hospital",
+  "departmentName": "General outpatient",
+  "months": {
+   "2026-12": "OF WD MS HO OF OF MS OF WD MS AS OF OF MS OF WD MS AS OF OF MS OF WD MS HO HO OF MS OF WD MS",
+   "2027-01": "HO OF OF LV OF LV HO LV OF OF MS OF WD MS AS OF OF MS OF WD MS AS OF OF MS OF WD MS AS OF OF",
+   "2027-02": "MS OF WD MS AS OF OF MS OF WD MS AS OF OF MS OF WD MS AS OF OF MS OF WD MS AS OF OF"
+  }
+ },
+ {
+  "id": "emena_isaac_frimpong",
+  "facilityId": "emena_community_hospital",
+  "departmentName": "Emergency",
+  "months": {
+   "2026-12": "OF WD NS OF WD NS NS OF WD NS OF WD NS NS OF WD NS OF WD NS NS OF WD NS OF WD NS NS OF WD NS",
+   "2027-01": "OF WD NS NS OF WD NS OF WD NS NS OF WD NS OF WD NS NS OF WD NS OF WD NS NS OF WD NS OF WD NS",
+   "2027-02": "NS OF WD NS OF WD NS NS OF WD NS OF WD NS NS OF WD NS OF WD NS NS OF WD NS OF WD NS"
+  }
+ },
+ {
+  "id": "emena_vida_antwi",
+  "facilityId": "emena_community_hospital",
+  "departmentName": "Emergency",
+  "months": {
+   "2026-12": "WD OF WD WD OF OF WD WD OF WD WD OF OF WD WD OF WD WD OF OF WD WD OF WD WD OF OF WD WD OF WD",
+   "2027-01": "WD OF OF WD WD OF WD WD OF OF WD WD OF WD WD OF OF WD WD OF WD WD OF OF WD WD OF WD WD OF OF",
+   "2027-02": "WD WD OF WD WD OF OF WD WD OF WD WD OF OF WD WD OF WD WD OF OF WD WD OF WD WD OF OF"
+  }
+ },
+ {
+  "id": "emena_naana_quaye",
+  "facilityId": "emena_community_hospital",
+  "departmentName": "Child health",
+  "months": {
+   "2026-12": "MS OF WD HO OF OF MS MS OF WD MS OF OF MS MS OF WD MS OF OF MS MS OF WD HO HO OF MS MS OF WD",
+   "2027-01": "HO OF OF MS MS OF HO MS OF OF MS MS OF WD MS OF OF MS MS OF WD MS OF OF MS MS OF WD MS OF OF",
+   "2027-02": "MS MS OF WD MS OF OF MS MS OF WD MS OF OF MS MS OF WD MS OF OF MS MS OF WD MS OF OF"
+  }
+ },
+ {
+  "id": "emena_joseph_tetteh",
+  "facilityId": "emena_community_hospital",
+  "departmentName": "Dental care",
+  "months": {
+   "2026-12": "NA WD NA HO OF OF MS NA WD NA MS OF OF MS NA WD NA MS OF OF MS NA WD NA HO HO OF MS NA WD NA",
+   "2027-01": "HO OF OF MS NA WD HO MS OF OF MS NA WD NA MS OF OF MS NA WD NA MS OF OF MS NA WD NA MS OF OF",
+   "2027-02": "MS NA WD NA MS OF OF MS NA WD NA MS OF OF MS NA WD NA MS OF OF MS NA WD NA MS OF OF"
+  }
+ },
+ {
+  "id": "effia_ebo_mensah",
+  "facilityId": "effia_nkwanta_regional_hospital",
+  "departmentName": "General outpatient",
+  "months": {
+   "2026-12": "MS WD OF HO OF OF MS WD OF WD MS OF OF WD MS WD OF MS OF OF MS WD OF WD HO HO OF WD MS WD OF",
+   "2027-01": "HO OF OF MS WD OF HO MS OF OF WD MS WD OF MS OF OF MS WD OF WD MS OF OF WD MS WD OF MS OF OF",
+   "2027-02": "MS WD OF WD MS OF OF WD MS WD OF MS OF OF MS WD OF WD MS OF OF WD MS WD OF MS OF OF"
+  }
+ },
+ {
+  "id": "effia_adjoa_arthur",
+  "facilityId": "effia_nkwanta_regional_hospital",
+  "departmentName": "General outpatient",
+  "months": {
+   "2026-12": "MS MS WD HO OF OF OF MS MS WD AS OF OF OF MS MS WD AS OF OF OF MS MS WD HO HO OF OF MS MS WD",
+   "2027-01": "HO OF OF OF MS MS HO AS OF OF OF MS MS WD AS OF OF OF MS MS WD AS OF OF OF MS MS WD AS OF OF",
+   "2027-02": "OF MS MS WD LV OF OF OF LV MS WD AS OF OF OF MS MS WD AS OF OF OF MS MS WD AS OF OF"
+  }
+ },
+ {
+  "id": "effia_kofi_essien",
+  "facilityId": "effia_nkwanta_regional_hospital",
+  "departmentName": "Emergency",
+  "months": {
+   "2026-12": "NS OF WD NS OF MS WD NS OF WD NS OF MS WD NS OF WD NS OF MS WD NS OF WD NS OF MS WD NS OF WD",
+   "2027-01": "NS OF MS WD NS OF WD NS OF MS WD NS OF WD NS OF MS WD NS OF WD NS OF MS WD NS OF WD NS OF MS",
+   "2027-02": "WD NS OF WD NS OF MS WD NS OF WD NS OF MS WD NS OF WD NS OF MS WD NS OF WD NS OF MS"
+  }
+ },
+ {
+  "id": "effia_maame_dadzie",
+  "facilityId": "effia_nkwanta_regional_hospital",
+  "departmentName": "Emergency",
+  "months": {
+   "2026-12": "WD NS OF WD NS OF OF WD NS OF WD NS OF OF WD NS OF WD NS OF OF WD NS OF WD NS OF OF WD NS OF",
+   "2027-01": "WD NS OF OF WD NS OF WD NS OF OF WD NS OF WD NS OF OF WD NS OF WD NS OF OF WD NS OF WD NS OF",
+   "2027-02": "OF WD NS OF WD NS OF OF WD NS OF WD NS OF OF WD NS OF WD NS OF OF WD NS OF WD NS OF"
+  }
+ },
+ {
+  "id": "effia_esther_bentil",
+  "facilityId": "effia_nkwanta_regional_hospital",
+  "departmentName": "Maternity and childbirth",
+  "months": {
+   "2026-12": "MS NS OF WD OF MS WD MS NS OF WD OF MS WD MS NS OF WD OF MS WD MS NS OF WD OF MS WD MS NS OF",
+   "2027-01": "WD OF MS WD MS NS OF WD OF MS WD MS NS OF WD OF MS WD MS NS OF WD OF MS WD MS NS OF WD OF MS",
+   "2027-02": "WD MS NS OF WD OF MS WD MS NS OF WD OF MS WD MS NS OF WD OF MS WD MS NS OF WD OF MS"
+  }
+ },
+ {
+  "id": "effia_john_aidoo",
+  "facilityId": "effia_nkwanta_regional_hospital",
+  "departmentName": "Child health",
+  "months": {
+   "2026-12": "WD MS OF HO OF OF MS WD MS OF WD OF OF MS WD MS OF WD OF OF MS WD MS OF HO HO OF MS WD MS OF",
+   "2027-01": "HO OF OF MS WD MS HO WD OF OF MS WD MS OF WD OF OF MS WD MS OF WD OF OF MS WD MS OF WD OF OF",
+   "2027-02": "MS WD MS OF WD OF OF MS WD MS OF WD OF OF MS WD MS OF WD OF OF MS WD MS OF WD OF OF"
+  }
+ },
+ {
+  "id": "effia_sarah_blay",
+  "facilityId": "effia_nkwanta_regional_hospital",
+  "departmentName": "Eye care",
+  "months": {
+   "2026-12": "OF MS OF HO OF OF MS OF MS OF NA OF OF MS OF MS OF NA OF OF MS OF MS OF HO HO OF MS OF MS OF",
+   "2027-01": "HO OF OF MS OF MS HO NA OF OF MS OF MS OF NA OF OF MS OF MS OF NA OF OF MS OF MS OF NA OF OF",
+   "2027-02": "MS OF MS OF NA OF OF MS OF MS OF NA OF OF MS OF MS OF NA OF OF MS OF MS OF NA OF OF"
+  }
+ },
+ {
+  "id": "prestea_francis_nyarko",
+  "facilityId": "prestea_government_hospital",
+  "departmentName": "General outpatient",
+  "months": {
+   "2026-12": "MS WD MS HO OF OF WD MS WD MS OF OF OF WD MS WD MS OF OF OF LV LV LV LV HO HO OF WD MS WD MS",
+   "2027-01": "HO OF OF WD MS WD HO OF OF OF WD MS WD MS OF OF OF WD MS WD MS OF OF OF WD MS WD MS OF OF OF",
+   "2027-02": "WD MS WD MS OF OF OF WD MS WD MS OF OF OF WD MS WD MS OF OF OF WD MS WD MS OF OF OF"
+  }
+ },
+ {
+  "id": "prestea_gifty_amoah",
+  "facilityId": "prestea_government_hospital",
+  "departmentName": "Emergency",
+  "months": {
+   "2026-12": "NS OF WD NS OF MS WD NS OF WD NS OF MS WD NS OF WD NS OF MS WD NS OF WD NS OF MS WD NS OF WD",
+   "2027-01": "NS OF MS WD NS OF WD NS OF MS WD NS OF WD NS OF MS WD NS OF WD NS OF MS WD NS OF WD NS OF MS",
+   "2027-02": "WD NS OF WD NS OF MS WD NS OF WD NS OF MS WD NS OF WD NS OF MS WD NS OF WD NS OF MS"
+  }
+ },
+ {
+  "id": "prestea_eric_donkor",
+  "facilityId": "prestea_government_hospital",
+  "departmentName": "Emergency",
+  "months": {
+   "2026-12": "WD NS OF WD NS OF OF WD NS OF WD NS OF OF WD NS OF WD NS OF OF WD NS OF WD NS OF OF WD NS OF",
+   "2027-01": "WD NS OF OF WD NS OF WD NS OF OF WD NS OF WD NS OF OF WD NS OF WD NS OF OF WD NS OF WD NS OF",
+   "2027-02": "OF WD NS OF WD NS OF OF WD NS OF WD NS OF OF WD NS OF WD NS OF OF WD NS OF WD NS OF"
+  }
+ },
+ {
+  "id": "prestea_beatrice_koomson",
+  "facilityId": "prestea_government_hospital",
+  "departmentName": "Maternity and childbirth",
+  "months": {
+   "2026-12": "OF NS WD OF WD OF WD OF NS WD OF WD OF WD OF NS WD OF WD OF WD OF NS WD OF WD OF WD OF NS WD",
+   "2027-01": "OF WD OF WD OF NS WD OF WD OF WD OF NS WD OF WD OF WD OF NS WD OF WD OF WD OF NS WD OF WD OF",
+   "2027-02": "WD OF NS WD OF WD OF WD OF NS WD OF WD OF WD OF NS WD OF WD OF WD OF NS WD OF WD OF"
+  }
+ },
+ {
+  "id": "prestea_patrick_ackah",
+  "facilityId": "prestea_government_hospital",
+  "departmentName": "Child health",
+  "months": {
+   "2026-12": "NA MS NA HO OF OF MS NA MS NA MS OF OF MS NA MS NA MS OF OF MS NA MS NA HO HO OF MS NA MS NA",
+   "2027-01": "HO OF OF MS NA MS HO MS OF OF MS NA MS NA MS OF OF MS NA MS NA MS OF OF MS NA MS NA MS OF OF",
+   "2027-02": "MS NA MS NA MS OF OF MS NA MS NA MS OF OF MS NA MS NA MS OF OF MS NA MS NA MS OF OF"
+  }
+ },
+ {
+  "id": "himan_rebecca_eduah",
+  "facilityId": "himan_chps",
+  "departmentName": "General outpatient",
+  "months": {
+   "2026-12": "MS WD MS HO OF OF WD MS WD MS OF OF OF WD MS WD MS OF OF OF WD MS WD MS HO HO OF WD MS WD MS",
+   "2027-01": "HO OF OF WD MS WD HO OF OF OF WD MS WD MS OF OF OF WD MS WD MS OF OF OF WD MS WD MS OF OF OF",
+   "2027-02": "WD MS WD MS OF OF OF WD MS WD MS OF OF OF WD MS WD MS OF OF OF WD MS WD MS OF OF OF"
+  }
+ },
+ {
+  "id": "himan_philomena_cudjoe",
+  "facilityId": "himan_chps",
+  "departmentName": "Maternity and childbirth",
+  "months": {
+   "2026-12": "OF MS OF HO OF OF MS OF MS OF OF OF OF MS OF MS OF OF OF OF MS OF MS OF HO HO OF MS OF MS OF",
+   "2027-01": "HO OF OF MS OF MS HO OF OF OF MS OF MS OF OF OF OF MS OF MS OF OF OF OF MS OF MS OF OF OF OF",
+   "2027-02": "MS OF MS OF OF OF OF MS OF MS OF OF OF OF MS OF MS OF OF OF OF MS OF MS OF OF OF OF"
+  }
+ },
+ {
+  "id": "himan_emmanuel_baidoo",
+  "facilityId": "himan_chps",
+  "departmentName": "Child health",
+  "months": {
+   "2026-12": "MS OF MS HO OF OF OF MS OF MS OF OF OF OF MS OF MS OF OF OF OF MS OF MS HO HO OF OF MS OF MS",
+   "2027-01": "HO OF OF OF MS OF HO OF OF OF OF MS OF MS OF OF OF OF MS OF MS OF OF OF OF MS OF MS OF OF OF",
+   "2027-02": "OF MS OF MS OF OF OF OF MS OF MS OF OF OF OF MS OF MS OF OF OF OF MS OF MS OF OF OF"
+  }
+ }
+]

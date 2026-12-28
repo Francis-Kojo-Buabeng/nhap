@@ -5,14 +5,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nhap/core/device_providers.dart';
+import 'package:nhap/core/router/app_routes.dart';
 import 'package:nhap/data/bundled/bundled_data.dart';
 import 'package:nhap/data/firebase/firestore_facility_repository.dart';
 import 'package:nhap/domain/models/facility.dart';
 import 'package:nhap/domain/models/month_shift_roster.dart';
 import 'package:nhap/domain/models/operational_status.dart';
 import 'package:nhap/domain/repositories/connection_repository.dart';
-import 'package:nhap/features/home/doctor_providers.dart';
 import 'package:nhap/features/home/home_screen.dart';
 
 import '../../support/app.dart';
@@ -87,28 +88,18 @@ class _BrokenFacilities extends FakeFacilityRepository {
 
 Finder _button(String label) => find.bySemanticsLabel(label);
 
+Future<void> _openHospital(WidgetTester tester, String id) async {
+  final context = tester.element(find.byType(HomeScreen));
+  unawaited(GoRouter.of(context).push(AppRoutes.hospital(id)));
+  await tester.pumpAndSettle();
+}
+
 void main() {
   test('greets by the time of day', () {
     expect(greeting(0), 'Good morning');
     expect(greeting(11), 'Good morning');
     expect(greeting(12), 'Good afternoon');
     expect(greeting(17), 'Good evening');
-  });
-
-  test('every shift code has plain words', () {
-    for (final code in ShiftCode.values) {
-      final roster = MonthShiftRoster(
-        clinicianId: 'a',
-        monthKey: '2026-12',
-        dailyCodes: {'04': code},
-        updatedAt: testDate,
-      );
-      final (label, _) = dutyOn(4, roster);
-      expect(label, isNot(contains(code.wireValue)));
-      expect(label, contains('today'));
-      expect(dutyOn(5, roster).$1, 'Shift not listed today');
-    }
-    expect(dutyOn(4, null).$1, 'Roster not published yet');
   });
 
   testWidgets('shows hospitals nearest first, with hours and the nearest '
@@ -272,8 +263,7 @@ void main() {
   ) async {
     useTallPhone(tester);
     await pumpApp(tester, facilities: _BrokenFacilities(), roster: _roster());
-    await tapOn(tester, find.text('Search hospitals and doctors'));
-    await tapOn(tester, find.text('Dr. Mark'));
+    await _openHospital(tester, 'KNUST');
     expect(find.textContaining('We could not load the hospital.'), findsOne);
     expect(find.byType(CircularProgressIndicator), findsNothing);
   });
@@ -315,7 +305,7 @@ void main() {
       (find.text('See all'), 'Find a hospital'),
       (find.text('KNUST').first, 'Directions'),
       (_button('Book at CHPS'), 'Call CHPS'),
-      (find.text('Dr. Mark', skipOffstage: false), 'Directions'),
+      (find.text('Dr. Mark', skipOffstage: false), 'This week'),
       (
         find.text('Community forum', skipOffstage: false),
         'The forum is not open yet',
@@ -428,8 +418,7 @@ void main() {
         clinicians: [buildClinician('Ama', facilityId: 'Unknown')],
       ),
     );
-    await tapOn(tester, find.text('Search hospitals and doctors'));
-    await tapOn(tester, find.text('Dr. Ama'));
+    await _openHospital(tester, 'Unknown');
     expect(
       find.text('This hospital is not saved on this phone.'),
       findsOneWidget,

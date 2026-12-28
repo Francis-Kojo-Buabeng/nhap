@@ -4,14 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nhap/core/router/app_routes.dart';
-import 'package:nhap/core/theme/app_colors.dart';
 import 'package:nhap/core/widgets/secondary_text.dart';
 import 'package:nhap/core/widgets/status_text.dart';
 import 'package:nhap/domain/models/clinician.dart';
-import 'package:nhap/features/home/doctor_providers.dart';
+import 'package:nhap/features/hospital/duty_providers.dart';
 
-/// One doctor, with today's shift. Opens their hospital until Task 7 adds the
-/// doctor profile.
+/// One doctor, with today's shift. Opens their profile.
 class DoctorCard extends ConsumerWidget {
   const DoctorCard(this.doctor, {super.key});
 
@@ -19,15 +17,12 @@ class DoctorCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final (duty, color) =
-        ref.watch(dutyTodayProvider(doctor.id)).value ??
-        ('Checking today\'s shift', AppColors.secondary);
+    final (duty, color) = ref.watch(dutyTodayProvider(doctor.id));
     return Card(
       margin: EdgeInsets.zero,
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: () =>
-            unawaited(context.push(AppRoutes.hospital(doctor.facilityId))),
+        onTap: () => unawaited(context.push(AppRoutes.doctor(doctor.id))),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
           child: Column(

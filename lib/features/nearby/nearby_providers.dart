@@ -227,3 +227,12 @@ final nearestEmergencyUnitsProvider =
                 ranked?.where((r) => isEmergencyUnit(r.facility)).toList(),
           ),
     );
+
+/// One hospital, or null while loading or when nobody has this ID.
+final facilityProvider = Provider.autoDispose.family<Facility?, String>(
+  (ref, facilityId) => ref
+      .watch(facilitiesProvider)
+      .value
+      ?.where((facility) => facility.id == facilityId)
+      .firstOrNull,
+);

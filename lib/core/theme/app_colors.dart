@@ -22,6 +22,10 @@ abstract final class AppColors {
   ); // pending / cost notice (amber)
   static const Color pendingTint = Color(0xFFFEF3C7); // behind pending text
   static const Color scheduled = Color(0xFF1D4ED8); // scheduled / info (blue)
+  static const Color scheduledTint = Color(0xFFDBEAFE); // morning shift
+  static const Color scheduledText = Color(0xFF1E3A8A);
+  static const Color naTint = Color(0xFFE2E8F0); // "not available" shift
+  static const Color naText = Color(0xFF334155);
 
   // ── Neutral ────────────────────────────────────────────────────────────────
   static const Color secondary = Color(0xFF475569); // off-duty, secondary text

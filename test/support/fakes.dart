@@ -184,28 +184,41 @@ Clinician buildClinician(
   String id, {
   String facilityId = 'KNUST',
   String departmentName = 'Eye care',
+  String? fullName,
+  bool acceptingTeleconsults = true,
 }) => Clinician(
   id: id,
   facilityId: facilityId,
   facilityName: facilityId,
   departmentName: departmentName,
-  fullName: 'Dr. $id',
+  fullName: fullName ?? 'Dr. $id',
   roleTitle: 'Medical officer',
   specialty: 'Eye health',
   bio: '',
   avatarUrl: '',
-  acceptingTeleconsults: true,
+  acceptingTeleconsults: acceptingTeleconsults,
   updatedAt: testDate,
 );
 
 /// With no [clinicians], a phone that has none saved and no internet.
 class FakeRosterRepository implements RosterRepository {
-  FakeRosterRepository({this.clinicians = const [], this.dailyCodes});
+  FakeRosterRepository({
+    this.clinicians = const [],
+    this.dailyCodes,
+    this.codesOf = const {},
+    this.unreadable = const {},
+  });
 
   List<Clinician> clinicians;
 
   /// Every clinician's shifts, every month. Null means not published.
   Map<String, ShiftCode>? dailyCodes;
+
+  /// One clinician's own shifts, used in place of [dailyCodes].
+  final Map<String, Map<String, ShiftCode>> codesOf;
+
+  /// Clinicians whose rosters are not saved, with no internet.
+  Set<String> unreadable;
 
   final searches = <String>[];
 
@@ -235,7 +248,9 @@ class FakeRosterRepository implements RosterRepository {
   Future<MonthShiftRoster?> getRoster(
     String clinicianId,
     String monthKey,
-  ) async => switch (dailyCodes) {
+  ) async => switch (codesOf[clinicianId] ?? dailyCodes) {
+    _ when unreadable.contains(clinicianId) =>
+      throw const DataUnavailableException(),
     final codes? => MonthShiftRoster(
       clinicianId: clinicianId,
       monthKey: monthKey,
