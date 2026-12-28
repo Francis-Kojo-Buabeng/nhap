@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nhap/core/repository_providers.dart';
+import 'package:nhap/core/session_providers.dart';
 import 'package:nhap/domain/models/emergency_number.dart';
 import 'package:nhap/domain/models/knowledge_pack.dart';
 
@@ -17,6 +18,7 @@ final emergencyNumbersProvider =
 class EmergencyNumbersNotifier extends AsyncNotifier<EmergencyNumberList> {
   @override
   Future<EmergencyNumberList> build() async {
+    onFirstSignIn(ref, () => unawaited(_update()));
     final bundled = await ref
         .watch(emergencyRepositoryProvider)
         .getBundledEmergencyNumbers();
@@ -56,6 +58,7 @@ final guidesProvider =
 class GuidesNotifier extends AsyncNotifier<List<KnowledgePack>> {
   @override
   Future<List<KnowledgePack>> build() async {
+    onFirstSignIn(ref, () => unawaited(_update()));
     final bundled = await ref
         .watch(emergencyRepositoryProvider)
         .getBundledKnowledgePacks();

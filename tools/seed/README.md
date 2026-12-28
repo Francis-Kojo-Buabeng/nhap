@@ -16,6 +16,14 @@ It also creates a test patient, who owns the referrals: `patient@example.com`, p
 
 Running it again is safe. Every document has a fixed ID, so nothing is duplicated. It resets the seeded documents, but keeps the test patient's profile, visits and chats.
 
+## After changing the clinicians
+
+The Dart booking tests read a copy of the seed rosters. Update it after changing `data/clinicians.json`, `data/holidays.json` or the roster code, or a seed test fails:
+
+```
+npm --prefix tools/seed run roster-fixture
+```
+
 ## Remove a test user
 
 Deletes the account, profile, visits, chats with their messages, reviews and referrals:

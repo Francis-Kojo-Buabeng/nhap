@@ -1,3 +1,4 @@
+import 'package:nhap/core/utils/date_text.dart';
 import 'package:nhap/domain/models/facility.dart';
 
 enum OpeningKind { allDay, open, closed, unknown }
@@ -7,15 +8,6 @@ typedef OpeningStatus = ({OpeningKind kind, String label});
 
 const int _day = 24 * 60;
 const int _week = 7 * _day;
-const _dayNames = [
-  'Monday',
-  'Tuesday',
-  'Wednesday',
-  'Thursday',
-  'Friday',
-  'Saturday',
-  'Sunday',
-];
 
 /// Whether a facility with these [hours] is open at [now], in Ghana time.
 ///
@@ -34,16 +26,16 @@ OpeningStatus openingStatus(List<OpeningHours> hours, DateTime now) {
     if (next.end - minute >= _day) {
       return (kind: OpeningKind.allDay, label: 'Open 24 hours');
     }
-    return (kind: OpeningKind.open, label: 'Closes ${_clock(next.end)}');
+    return (kind: OpeningKind.open, label: 'Closes ${clockText(next.end)}');
   }
   final day = switch (next.start ~/ _day - minute ~/ _day) {
     0 => '',
     1 => 'tomorrow ',
-    _ => '${_dayNames[next.start ~/ _day % 7]} ',
+    _ => '${dayNames[next.start ~/ _day % 7]} ',
   };
   return (
     kind: OpeningKind.closed,
-    label: 'Closed, opens $day${_clock(next.start)}',
+    label: 'Closed, opens $day${clockText(next.start)}',
   );
 }
 
@@ -71,8 +63,8 @@ List<_Period> _openPeriods(List<OpeningHours> hours) {
 
 /// Null for a day or time that makes no sense, so one bad entry is skipped.
 _Period? _period(OpeningHours entry) {
-  final start = _minutes(entry.startTime);
-  final end = _minutes(entry.endTime);
+  final start = minutesOfDay(entry.startTime);
+  final end = minutesOfDay(entry.endTime);
   if (start == null || end == null || start == end) return null;
   if (entry.dayOfWeek < 1 || entry.dayOfWeek > 7) return null;
   final midnight = (entry.dayOfWeek - 1) * _day;
@@ -83,15 +75,16 @@ _Period? _period(OpeningHours entry) {
   );
 }
 
-int? _minutes(String time) {
+/// "08:30" as 510. Null when it is not a time.
+int? minutesOfDay(String time) {
   final match = RegExp(r'^(\d{2}):(\d{2})$').firstMatch(time);
   if (match == null) return null;
   final minutes = int.parse(match[1]!) * 60 + int.parse(match[2]!);
   return int.parse(match[2]!) < 60 && minutes <= _day ? minutes : null;
 }
 
-/// "4:00 pm", or "midnight".
-String _clock(int minuteOfWeek) {
+/// "4:00 pm", or "midnight". Also takes a minute of the week.
+String clockText(int minuteOfWeek) {
   final minute = minuteOfWeek % _day;
   if (minute == 0) return 'midnight';
   final hour = minute ~/ 60;

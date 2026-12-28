@@ -164,11 +164,21 @@ B. PATIENT-SIDE UPGRADES LAYERED ON TOP:
         and shows "NHIS covered" or "Not covered by NHIS, estimated cost"
         (`nhisCovered`, `estimatedCostGhs`) before the request is sent. Never
         "co-pay": the NHIA says covered services have no co-payment.
+        A hospital with `nhisAccredited == false` never shows "NHIS covered",
+        whatever its services say.
+      - Times are 30 minutes long, inside the clinic hours and the shifts of
+        the people on duty. Round-the-clock services, such as Emergency, are not
+        booked.
       - A booking is a request (PENDING). The app cannot see other patients'
         bookings, and transactions fail offline, so it cannot reserve a slot.
         Offline bookings show "Waiting to send" until the server accepts them.
       - A month without a shifts document means "roster not published yet": warn,
         do not treat it as zero physicians.
+      - Any listed clinician counts as on duty, including nurses, midwives and
+        physician assistants, because some clinics have no doctor (team
+        decision). A night shift alone does not make a day bookable. A roster
+        that cannot be read means "not known", and is not bookable either.
+        The rule is in features/booking/roster_guard.dart.
    3. Upgraded Guest-to-Account Flow:
       - Preserves NHAP's Guest browsing (`signInAnonymously()`) while making SOS,
         maps, facility search, and Knowledge Packs work offline and within 1–2
@@ -354,13 +364,15 @@ C. UNIFIED HOSPITAL DETAIL PAGE (REPLACING NHAP'S 3-CARD HUB + SUB-MENUS):
    - updatedAt: timestamp
 
 4. appointments/{appointmentId}
-   - bookingReference: string (e.g., "NHAP-8492")
+   - bookingReference: string (e.g., "NHAP-849213"; six digits, made on the phone)
    - patientUid: string
    - facilityId: string
    - facilityName: string
    - clinicianId: string (optional)
    - clinicianName: string (optional)
    - departmentName: string
+   - serviceName: string (optional, up to 200 characters; what the visit is for,
+     because services in one department differ in days and cost)
    - appointmentDate: string ("YYYY-MM-DD")
    - timeSlot: string ("09:00 AM - 09:30 AM")
    - reason: string (optional; health information)
@@ -488,6 +500,8 @@ Clean Folder Structure (lib/):
    │    │                  date_text.dart)
    │    ├── widgets/      (components shared by several features)
    │    ├── device_providers.dart (connection state, and the time in Ghana)
+   │    ├── session_providers.dart (who is signed in; signs in a guest in the
+   │    │                  background)
    │    └── repository_providers.dart (joins each repository interface to its
    │                       implementation; screens read these providers)
    ├── domain/
@@ -501,7 +515,7 @@ Clean Folder Structure (lib/):
    │                       ReferralRepository, LocationRepository,
    │                       SettingsRepository, ConnectionRepository, ClipPlayer)
    ├── data/
-   │    ├── firebase/     (Firestore repository implementations with
+   │    ├── firebase/     (Firebase sign-in, and Firestore repositories with
    │    │                  offline persistence enabled)
    │    ├── bundled/      (reads assets/data/ for a first launch with no internet)
    │    └── device/       (the phone's position, never saved or sent; saved
@@ -509,7 +523,7 @@ Clean Folder Structure (lib/):
    └── features/
         ├── onboarding/   (Branded splash + 3-slide skippable tour + guest welcome,
         │                  shown once)
-        ├── coming_soon/  (short stand-in screens for Tasks 7, 8, 9 and 10b; each
+        ├── coming_soon/  (short stand-in screens for Tasks 8, 9 and 10b; each
         │                  task deletes its own)
         ├── auth/         (Guest anonymous entry + Patient Email/Password + Google)
         ├── home/         (Discovery feed, facility cards, search & NHIS filters)
@@ -520,7 +534,10 @@ Clean Folder Structure (lib/):
         │                  and language picker)
         ├── hospital/     (Unified 4-tab Hospital Detail, Doctor Info Sheet, Shifts)
         ├── care/         (My Care tab: Appointments, Doctor Chats, Referrals switcher)
-        ├── booking/      (3-step Appointment Booking + NHIS cover or cost preview)
+        ├── booking/      (3-step Appointment Booking + NHIS cover or cost preview;
+        │                  roster_guard.dart decides which days can be booked)
+        ├── consent/      (Health information consent, asked once for each person on
+        │                  the phone, before the first booking or chat)
         ├── consultation/ (Message Doctor chat, voice recorder/player, Jitsi SDK)
         ├── referrals/    (Read-only My Care Referrals list, detail sheet,
         │                  prefilled booking hand-off)

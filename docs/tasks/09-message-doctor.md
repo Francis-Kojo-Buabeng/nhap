@@ -23,6 +23,8 @@ Test that a Jitsi call can actually be started. The public meet.jit.si server ne
   - [New chat](../design/New%20chat.png), `NewChat.dc.html`
   - [Chat, Dr. Dzomeku](../design/Chat,%20Dr.%20Dzomeku.png), `ChatDzomeku.dc.html` (a chat with no messages yet)
 
+The consent screen is built (Task 7): call `hasOrAsksHealthConsent` in `lib/features/consent/` before the first message.
+
 Replace `DoctorChatHoldingScreen` in `lib/features/coming_soon/`, and keep its route.
 
 ## Prompt

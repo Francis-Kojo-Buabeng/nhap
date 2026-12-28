@@ -16,6 +16,8 @@ weeks: 9 to 10
   - [Cancel visit sheet](../design/Cancel%20visit%20sheet.png), `CancelVisit.dc.html`
   - [Visit cancelled](../design/Visit%20cancelled.png), `MyCareCancelled.dc.html`
 
+`FirestoreBookingRepository` is built (Task 7), with `watchAppointments` and `cancelBooking`. The booking screens already say "Check My Care for updates" and open this tab.
+
 ## Prompt
 
 Build the Appointments segment of My Care: upcoming and past visits with status, NHIS cover or estimated cost, and booking reference, read through BookingRepository with a limit. Show "Waiting to send" until the server has the booking, and let the patient cancel.

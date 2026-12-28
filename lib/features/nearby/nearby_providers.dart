@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nhap/core/repository_providers.dart';
+import 'package:nhap/core/session_providers.dart';
 import 'package:nhap/domain/models/coordinates.dart';
 import 'package:nhap/domain/models/facility.dart';
 import 'package:nhap/domain/repositories/location_repository.dart';
@@ -18,6 +19,7 @@ final facilitiesProvider =
 class FacilitiesNotifier extends AsyncNotifier<List<Facility>> {
   @override
   Future<List<Facility>> build() async {
+    onFirstSignIn(ref, () => unawaited(refresh()));
     final bundled = await ref
         .watch(facilityRepositoryProvider)
         .getBundledFacilities();
@@ -225,3 +227,12 @@ final nearestEmergencyUnitsProvider =
                 ranked?.where((r) => isEmergencyUnit(r.facility)).toList(),
           ),
     );
+
+/// One hospital, or null while loading or when nobody has this ID.
+final facilityProvider = Provider.autoDispose.family<Facility?, String>(
+  (ref, facilityId) => ref
+      .watch(facilitiesProvider)
+      .value
+      ?.where((facility) => facility.id == facilityId)
+      .firstOrNull,
+);

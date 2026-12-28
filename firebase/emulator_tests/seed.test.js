@@ -10,6 +10,7 @@ import { collection, doc, getDoc, getDocs, query, setLogLevel, where } from 'fir
 import { buildDocuments } from '../../tools/seed/lib/documents.js';
 import { holidaysIn } from '../../tools/seed/lib/holidays.js';
 import { removeUser } from '../../tools/seed/lib/remove-user.js';
+import { FIXTURE_URL, rosterFixture } from '../../tools/seed/lib/roster-fixture.js';
 import { monthCodes, ON_DUTY_CODES, rosterMonths, SHIFT_CODES } from '../../tools/seed/lib/roster.js';
 import { seed, TEST_PATIENT } from '../../tools/seed/lib/seed.js';
 import { chooseTarget, connect } from '../../tools/seed/lib/target.js';
@@ -147,6 +148,14 @@ describe('rosters', () => {
       const used = only(build(date), 'shifts').flatMap(({ data }) => Object.values(data.dailyCodes));
       assert.deepEqual([...new Set(used)].sort(), [...SHIFT_CODES].sort(), date.toISOString());
     }
+  });
+
+  test('match the copy that the Dart booking tests read', () => {
+    assert.equal(
+      readFileSync(FIXTURE_URL, 'utf8').replaceAll('\r\n', '\n'),
+      rosterFixture(),
+      'Run: npm --prefix tools/seed run roster-fixture',
+    );
   });
 
   test('always include days with no clinician, but never in an emergency unit', () => {

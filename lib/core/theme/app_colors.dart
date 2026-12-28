@@ -22,6 +22,10 @@ abstract final class AppColors {
   ); // pending / cost notice (amber)
   static const Color pendingTint = Color(0xFFFEF3C7); // behind pending text
   static const Color scheduled = Color(0xFF1D4ED8); // scheduled / info (blue)
+  static const Color scheduledTint = Color(0xFFDBEAFE); // morning shift
+  static const Color scheduledText = Color(0xFF1E3A8A);
+  static const Color naTint = Color(0xFFE2E8F0); // "not available" shift
+  static const Color naText = Color(0xFF334155);
 
   // ── Neutral ────────────────────────────────────────────────────────────────
   static const Color secondary = Color(0xFF475569); // off-duty, secondary text
@@ -33,5 +37,6 @@ abstract final class AppColors {
   static const Color ink = Color(0xFF0F172A); // primary text
   static const Color page = Color(0xFFF1F5F4); // page background
   static const Color card = Color(0xFFFFFFFF); // elevated cards
+  static const Color segmentTrack = Color(0xFFDDE7E4); // behind tabs
   static const Color mapLand = Color(0xFFDFE6E1); // same as the map tiles
 }

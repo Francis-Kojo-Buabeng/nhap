@@ -30,6 +30,15 @@ Uri directionsLink(Coordinates destination) =>
       'destination': '${destination.latitude},${destination.longitude}',
     });
 
+/// A WhatsApp chat with [number]. WhatsApp needs the country code and digits only.
+Uri whatsAppLink(String number) {
+  final digits = number.replaceAll(RegExp(r'\D'), '');
+  final international = digits.startsWith('0')
+      ? '233${digits.substring(1)}'
+      : digits;
+  return Uri.https('wa.me', '/$international');
+}
+
 /// Opens the dialler. If that fails, shows the number so it can be typed in.
 void callNumber(BuildContext context, WidgetRef ref, String number) =>
     unawaited(
@@ -38,6 +47,16 @@ void callNumber(BuildContext context, WidgetRef ref, String number) =>
         ref,
         phoneLink(number),
         'We could not open the phone app. Call $number.',
+      ),
+    );
+
+void openWhatsApp(BuildContext context, WidgetRef ref, String number) =>
+    unawaited(
+      _open(
+        context,
+        ref,
+        whatsAppLink(number),
+        'We could not open WhatsApp. Call the desk instead.',
       ),
     );
 

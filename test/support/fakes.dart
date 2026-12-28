@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:nhap/data/firebase/document_store.dart';
+import 'package:nhap/domain/models/appointment.dart';
 import 'package:nhap/domain/models/clinician.dart';
 import 'package:nhap/domain/models/coordinates.dart';
 import 'package:nhap/domain/models/emergency_number.dart';
@@ -10,6 +11,8 @@ import 'package:nhap/domain/models/knowledge_pack.dart';
 import 'package:nhap/domain/models/month_shift_roster.dart';
 import 'package:nhap/domain/models/operational_status.dart';
 import 'package:nhap/domain/models/service_schedule.dart';
+import 'package:nhap/domain/repositories/auth_repository.dart';
+import 'package:nhap/domain/repositories/booking_repository.dart';
 import 'package:nhap/domain/repositories/clip_player.dart';
 import 'package:nhap/domain/repositories/connection_repository.dart';
 import 'package:nhap/domain/repositories/data_unavailable_exception.dart';
@@ -35,6 +38,7 @@ Facility buildFacility(
   double averageRating = 0,
   int reviewCount = 0,
   List<OpeningHours> openingHours = const [],
+  List<FacilityDepartment> departments = const [],
 }) => Facility(
   id: id,
   name: name ?? id,
@@ -47,7 +51,7 @@ Facility buildFacility(
   latitude: latitude,
   longitude: longitude,
   deskPhone: '0300000011',
-  whatsappPhone: '',
+  whatsappPhone: '233300000012',
   emergencyPhone: '0300000013',
   nhisAccredited: nhisAccredited,
   has24hrEmergency: has24hrEmergency,
@@ -56,7 +60,7 @@ Facility buildFacility(
   operationalStatus: operationalStatus,
   averageRating: averageRating,
   reviewCount: reviewCount,
-  departments: const [],
+  departments: departments,
   capabilities: const [],
   openingHours: openingHours,
   updatedAt: updatedAt ?? testDate,
@@ -65,10 +69,20 @@ Facility buildFacility(
 /// A phone with no internet: refreshing gives back [facilities] unless
 /// [refreshed] is set.
 class FakeFacilityRepository implements FacilityRepository {
-  FakeFacilityRepository({this.facilities = const [], this.refreshed});
+  FakeFacilityRepository({
+    this.facilities = const [],
+    this.refreshed,
+    this.services,
+    this.reviews,
+  });
 
   final List<Facility> facilities;
   final List<Facility>? refreshed;
+
+  /// Null means none are saved and there is no internet.
+  List<ServiceSchedule>? services;
+  List<FacilityReview>? reviews;
+  int refreshes = 0;
 
   @override
   Future<List<Facility>> getBundledFacilities() async => facilities;
@@ -77,54 +91,136 @@ class FakeFacilityRepository implements FacilityRepository {
   Future<List<Facility>> getFacilities() async => facilities;
 
   @override
-  Future<List<Facility>> refreshFacilities() async => refreshed ?? facilities;
+  Future<List<Facility>> refreshFacilities() async {
+    refreshes++;
+    return refreshed ?? facilities;
+  }
 
   @override
   Future<Facility?> getFacility(String facilityId) async =>
       facilities.where((f) => f.id == facilityId).firstOrNull;
 
   @override
-  Future<List<ServiceSchedule>> getServiceSchedules(String facilityId) =>
-      throw const DataUnavailableException();
+  Future<List<ServiceSchedule>> getServiceSchedules(String facilityId) async =>
+      services ?? (throw const DataUnavailableException());
 
   @override
   Future<List<FacilityReview>> getReviews(
     String facilityId, {
     int limit = 20,
     DateTime? before,
-  }) => throw const DataUnavailableException();
+  }) async => reviews ?? (throw const DataUnavailableException());
 
   @override
   Future<void> saveReview(String facilityId, FacilityReview review) =>
       throw const DataUnavailableException();
 }
 
+ServiceSchedule buildService(
+  String name, {
+  String departmentName = 'Eye care',
+  int dayOfWeek = 1,
+  String startTime = '08:00',
+  String endTime = '17:00',
+  bool nhisCovered = true,
+  double estimatedCostGhs = 20,
+  OperationalStatus operationalStatus = OperationalStatus.open,
+}) => ServiceSchedule(
+  id: '${name}_$dayOfWeek',
+  departmentName: departmentName,
+  serviceName: name,
+  iconKey: 'eye',
+  dayOfWeek: dayOfWeek,
+  startTime: startTime,
+  endTime: endTime,
+  nhisCovered: nhisCovered,
+  estimatedCostGhs: estimatedCostGhs,
+  operationalStatus: operationalStatus,
+  updatedAt: testDate,
+);
+
+FacilityReview buildReview(String name, int rating) => FacilityReview(
+  patientUid: name,
+  patientName: name,
+  rating: rating,
+  comment: 'Comment by $name',
+  createdAt: testDate,
+);
+
+/// Nobody is signed in until [signInAsGuest], unless [user] is given.
+class FakeAuthRepository implements AuthRepository {
+  FakeAuthRepository({this._user, this.isOnline = true});
+
+  AuthUser? _user;
+  bool isOnline;
+  int guestSignIns = 0;
+  final _changes = StreamController<AuthUser?>.broadcast();
+
+  void become(AuthUser user) => _changes.add(_user = user);
+
+  @override
+  AuthUser? get currentUser => _user;
+
+  @override
+  Stream<AuthUser?> watchUser() => Stream.multi((listener) {
+    listener.add(_user);
+    final changes = _changes.stream.listen(listener.add);
+    // Not returned: its future never ends inside a widget test's fake time.
+    listener.onCancel = () => unawaited(changes.cancel());
+  });
+
+  @override
+  Future<AuthUser> signInAsGuest() async {
+    guestSignIns++;
+    if (!isOnline) throw const AuthException(AuthFailure.networkUnavailable);
+    const guest = AuthUser(uid: 'guest', isGuest: true);
+    become(guest);
+    return guest;
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
 Clinician buildClinician(
   String id, {
   String facilityId = 'KNUST',
   String departmentName = 'Eye care',
+  String? fullName,
+  bool acceptingTeleconsults = true,
 }) => Clinician(
   id: id,
   facilityId: facilityId,
   facilityName: facilityId,
   departmentName: departmentName,
-  fullName: 'Dr. $id',
+  fullName: fullName ?? 'Dr. $id',
   roleTitle: 'Medical officer',
   specialty: 'Eye health',
   bio: '',
   avatarUrl: '',
-  acceptingTeleconsults: true,
+  acceptingTeleconsults: acceptingTeleconsults,
   updatedAt: testDate,
 );
 
 /// With no [clinicians], a phone that has none saved and no internet.
 class FakeRosterRepository implements RosterRepository {
-  FakeRosterRepository({this.clinicians = const [], this.dailyCodes});
+  FakeRosterRepository({
+    this.clinicians = const [],
+    this.dailyCodes,
+    this.codesOf = const {},
+    this.unreadable = const {},
+  });
 
   List<Clinician> clinicians;
 
   /// Every clinician's shifts, every month. Null means not published.
   Map<String, ShiftCode>? dailyCodes;
+
+  /// One clinician's own shifts, used in place of [dailyCodes].
+  final Map<String, Map<String, ShiftCode>> codesOf;
+
+  /// Clinicians whose rosters are not saved, with no internet.
+  Set<String> unreadable;
 
   final searches = <String>[];
 
@@ -154,7 +250,9 @@ class FakeRosterRepository implements RosterRepository {
   Future<MonthShiftRoster?> getRoster(
     String clinicianId,
     String monthKey,
-  ) async => switch (dailyCodes) {
+  ) async => switch (codesOf[clinicianId] ?? dailyCodes) {
+    _ when unreadable.contains(clinicianId) =>
+      throw const DataUnavailableException(),
     final codes? => MonthShiftRoster(
       clinicianId: clinicianId,
       monthKey: monthKey,
@@ -272,6 +370,56 @@ class FakeLocationRepository implements LocationRepository {
       openedSettings.add(problem);
 }
 
+/// The server answers only when a test completes [answer].
+class FakeBookingRepository implements BookingRepository {
+  final sent = <Appointment>[];
+  final answer = Completer<bool>();
+
+  /// False when nothing can be saved, even on the phone.
+  bool isAvailable = true;
+
+  @override
+  Future<SentBooking> requestBooking({
+    required String patientUid,
+    required String facilityId,
+    required String facilityName,
+    required String departmentName,
+    required String appointmentDate,
+    required String timeSlot,
+    required bool nhisCovered,
+    required double estimatedCostGhs,
+    String? serviceName,
+    String? clinicianId,
+    String? clinicianName,
+    String? reason,
+  }) async {
+    if (!isAvailable) throw const DataUnavailableException();
+    final appointment = Appointment(
+      id: 'new',
+      bookingReference: 'NHAP-849213',
+      patientUid: patientUid,
+      facilityId: facilityId,
+      facilityName: facilityName,
+      clinicianId: clinicianId,
+      clinicianName: clinicianName,
+      departmentName: departmentName,
+      serviceName: serviceName,
+      appointmentDate: appointmentDate,
+      timeSlot: timeSlot,
+      reason: reason,
+      nhisCovered: nhisCovered,
+      estimatedCostGhs: estimatedCostGhs,
+      status: AppointmentStatus.pending,
+      isWaitingToSend: true,
+    );
+    sent.add(appointment);
+    return (appointment: appointment, isAccepted: answer.future);
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
 class FakeSettingsRepository implements SettingsRepository {
   FakeSettingsRepository([this.code, this.isWelcomeSeen = true]);
 
@@ -296,6 +444,14 @@ class FakeSettingsRepository implements SettingsRepository {
 
   @override
   Future<void> saveWelcomeSeen() async => isWelcomeSeen = true;
+
+  final consents = <String>{};
+
+  @override
+  Future<bool> hasHealthConsent(String uid) async => consents.contains(uid);
+
+  @override
+  Future<void> saveHealthConsent(String uid) async => consents.add(uid);
 }
 
 class FakeConnectionRepository implements ConnectionRepository {
@@ -418,7 +574,72 @@ class FakeDocumentStore implements DocumentStore {
     String path,
     Map<String, dynamic> data, {
     required String serverTimeField,
-  }) async => cache[path] = data;
+    void Function({required bool isAccepted})? onAnswer,
+  }) async {
+    if (!isAvailable) throw const DataUnavailableException();
+    cache[path] = data;
+    pending.add(path);
+    if (onAnswer != null) _waiting.add((path, onAnswer));
+    _changes.add(null);
+  }
+
+  /// Writes the server has not answered yet.
+  final pending = <String>{};
+  final _waiting = <(String, void Function({required bool isAccepted}))>[];
+  final _changes = StreamController<void>.broadcast();
+
+  /// The internet comes back. A refused write is undone, as Firestore does.
+  void answerWrites({required bool isAccepted}) {
+    for (final (path, onAnswer) in _waiting) {
+      if (!isAccepted) cache.remove(path);
+      onAnswer(isAccepted: isAccepted);
+    }
+    _waiting.clear();
+    pending.clear();
+    _changes.add(null);
+  }
+
+  @override
+  Future<void> update(String path, Map<String, dynamic> changes) async {
+    cache[path] = {...cache[path]!, ...changes};
+    pending.add(path);
+    _changes.add(null);
+  }
+
+  @override
+  Stream<List<WatchedDocument>> watch(
+    String collection, {
+    required String field,
+    required String isEqualTo,
+    required String highestFirstBy,
+    required int limit,
+  }) async* {
+    List<WatchedDocument> now() {
+      final found =
+          cache.entries
+              .where(
+                (entry) =>
+                    entry.key.startsWith('$collection/') &&
+                    entry.value[field] == isEqualTo,
+              )
+              .toList()
+            ..sort(
+              (a, b) => (b.value[highestFirstBy] as String).compareTo(
+                a.value[highestFirstBy] as String,
+              ),
+            );
+      return [
+        for (final MapEntry(key: path, value: data) in found.take(limit))
+          (
+            document: (id: path.split('/').last, data: data),
+            isPending: pending.contains(path),
+          ),
+      ];
+    }
+
+    yield now();
+    yield* _changes.stream.map((_) => now());
+  }
 
   Map<String, Map<String, dynamic>> _open(ReadFrom from, String path) {
     reads.add((from, path));

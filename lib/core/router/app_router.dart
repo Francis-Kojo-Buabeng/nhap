@@ -2,14 +2,25 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nhap/core/router/app_routes.dart';
+import 'package:nhap/features/booking/booking_providers.dart';
+import 'package:nhap/features/booking/booking_result_screen.dart';
+import 'package:nhap/features/booking/choose_doctor_screen.dart';
+import 'package:nhap/features/booking/choose_hospital_screen.dart';
+import 'package:nhap/features/booking/choose_time_screen.dart';
+import 'package:nhap/features/booking/confirm_booking_screen.dart';
 import 'package:nhap/features/care/my_care_screen.dart';
 import 'package:nhap/features/coming_soon/coming_soon_screens.dart';
+import 'package:nhap/features/consent/health_consent_screen.dart';
 import 'package:nhap/features/first_aid/guide_screen.dart';
 import 'package:nhap/features/first_aid/library_screen.dart';
 import 'package:nhap/features/home/home_screen.dart';
 import 'package:nhap/features/home/hospital_list_screen.dart';
 import 'package:nhap/features/home/search_screen.dart';
+import 'package:nhap/features/hospital/department_rosters_screen.dart';
+import 'package:nhap/features/hospital/doctor_profile_screen.dart';
 import 'package:nhap/features/hospital/hospital_screen.dart';
+import 'package:nhap/features/hospital/reviews_screen.dart';
+import 'package:nhap/features/hospital/shift_calendar_screen.dart';
 import 'package:nhap/features/onboarding/onboarding_screen.dart';
 import 'package:nhap/features/onboarding/splash_screen.dart';
 import 'package:nhap/features/onboarding/welcome_screen.dart';
@@ -48,24 +59,16 @@ GoRouter _createRouter() {
         builder: (context, state) => const SignInHoldingScreen(),
       ),
       GoRoute(
+        path: AppRoutes.healthConsent,
+        builder: (context, state) => const HealthConsentScreen(),
+      ),
+      GoRoute(
         path: AppRoutes.doctorChat,
         builder: (context, state) => const DoctorChatHoldingScreen(),
       ),
       GoRoute(
         path: AppRoutes.forum,
         builder: (context, state) => const ForumHoldingScreen(),
-      ),
-      GoRoute(
-        path: AppRoutes.book,
-        builder: (context, state) => const BookingHoldingScreen(),
-        routes: [
-          GoRoute(
-            path: ':facilityId',
-            builder: (context, state) => BookingHoldingScreen(
-              facilityId: state.pathParameters['facilityId'],
-            ),
-          ),
-        ],
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => _ShellScaffold(shell: shell),
@@ -81,6 +84,17 @@ GoRouter _createRouter() {
                     builder: (context, state) => const SearchScreen(),
                   ),
                   GoRoute(
+                    path: 'booking-result',
+                    parentNavigatorKey: rootKey, // Covers the tab bar.
+                    // Nothing to show after a restart. My Care has the visit.
+                    redirect: (context, state) =>
+                        state.extra is BookingResult ? null : AppRoutes.home,
+                    builder: (context, state) {
+                      final (:booking, :who) = state.extra! as BookingResult;
+                      return BookingResultScreen(booking: booking, who: who);
+                    },
+                  ),
+                  GoRoute(
                     path: 'hospitals',
                     builder: (context, state) => const HospitalListScreen(),
                   ),
@@ -91,11 +105,70 @@ GoRouter _createRouter() {
                     builder: (context, state) => HospitalScreen(
                       facilityId: state.pathParameters['facilityId']!,
                     ),
+                    routes: [
+                      GoRoute(
+                        path: 'reviews',
+                        builder: (context, state) => ReviewsScreen(
+                          facilityId: state.pathParameters['facilityId']!,
+                        ),
+                      ),
+                      GoRoute(
+                        path: 'shifts',
+                        builder: (context, state) => ShiftCalendarScreen(
+                          facilityId: state.pathParameters['facilityId']!,
+                        ),
+                      ),
+                      GoRoute(
+                        path: 'rosters',
+                        builder: (context, state) => DepartmentRostersScreen(
+                          facilityId: state.pathParameters['facilityId']!,
+                        ),
+                      ),
+                    ],
+                  ),
+                  GoRoute(
+                    path: 'doctors/:clinicianId',
+                    builder: (context, state) => DoctorProfileScreen(
+                      clinicianId: state.pathParameters['clinicianId']!,
+                    ),
                   ),
                   // The same library as in SOS, so Back returns to Home.
                   GoRoute(
                     path: 'guides',
                     builder: (context, state) => const LibraryScreen(),
+                  ),
+                ],
+              ),
+              GoRoute(
+                path: AppRoutes.book,
+                builder: (context, state) => const ChooseHospitalScreen(),
+                routes: [
+                  GoRoute(
+                    path: ':facilityId',
+                    builder: (context, state) => ChooseDoctorScreen(
+                      facilityId: state.pathParameters['facilityId']!,
+                    ),
+                    routes: [
+                      GoRoute(
+                        path: 'date',
+                        parentNavigatorKey: rootKey, // Covers the tab bar.
+                        builder: (context, state) =>
+                            ChooseTimeScreen(_bookingTarget(state)),
+                      ),
+                      GoRoute(
+                        path: 'confirm',
+                        parentNavigatorKey: rootKey,
+                        builder: (context, state) {
+                          final chosen = state.uri.queryParameters;
+                          return ConfirmBookingScreen(
+                            target: _bookingTarget(state),
+                            serviceName: chosen['service'] ?? '',
+                            day: DateTime.parse('${chosen['day']}T00:00:00Z'),
+                            minute: int.parse(chosen['minute']!),
+                          );
+                        },
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -149,6 +222,12 @@ GoRouter _createRouter() {
     ],
   );
 }
+
+BookingTarget _bookingTarget(GoRouterState state) => (
+  facilityId: state.pathParameters['facilityId']!,
+  department: state.uri.queryParameters['department'] ?? '',
+  clinicianId: state.uri.queryParameters['doctor'],
+);
 
 /// Four-tab shell. Wraps the active tab body in SafeArea so content never
 /// sits behind the system status bar or gesture navigation bar.

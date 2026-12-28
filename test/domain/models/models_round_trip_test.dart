@@ -100,6 +100,7 @@ final _appointment = <String, dynamic>{
   'clinicianId': 'clinician1',
   'clinicianName': 'Dr. Faustina Eshun',
   'departmentName': 'General Outpatient Clinic',
+  'serviceName': 'Outpatient clinic',
   'appointmentDate': '2026-11-20',
   'timeSlot': '09:00 AM - 09:30 AM',
   'reason': 'Check-up',
@@ -189,7 +190,13 @@ void main() {
     'Appointment',
     _appointment,
     (map) => Appointment.fromMap(map, id: 'appointment1').toMap(),
-    optional: {'clinicianId', 'clinicianName', 'reason', 'createdAt'},
+    optional: {
+      'serviceName',
+      'clinicianId',
+      'clinicianName',
+      'reason',
+      'createdAt',
+    },
   );
 
   _testModel(
