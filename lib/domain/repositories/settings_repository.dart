@@ -7,4 +7,11 @@ abstract interface class SettingsRepository {
   /// Never throws: a choice that cannot be saved still applies until the app
   /// closes.
   Future<void> saveAudioLanguageCode(String code);
+
+  /// Whether the first-run screens are done. Never throws. True when it cannot
+  /// be read, because a tour must never stand between a person and help.
+  Future<bool> hasSeenWelcome();
+
+  /// Never throws. If it cannot be saved, the tour shows again next time.
+  Future<void> saveWelcomeSeen();
 }

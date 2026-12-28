@@ -42,6 +42,8 @@ The Dr. Mark and "any available doctor" screens are examples of the same booking
 - "None" in a roster means no doctor is on duty that day. It is worked out, not a ninth shift code, and the key must explain it.
 - Task 9 reuses the same consent screen. "I agree" continues what the person was doing. "Not now" sends and saves nothing.
 
+Task 6b left stand-ins to replace: `HospitalScreen` in `lib/features/hospital/` and `BookingHoldingScreen` in `lib/features/coming_soon/`. Keep their routes. Doctor cards (`lib/features/home/doctor_card.dart`) open the hospital page until the doctor profile exists. `RosterRepository` is already implemented.
+
 ## Prompt
 
 Build the unified hospital page with four tabs per the architecture file. Services and Hours grouped by day with real times and status. Doctors and Shifts showing 'On duty today' first, with each person's roleTitle, plus the monthly calendar with the red zero-physician warning and the department rosters. About and Reviews with the full description and written reviews; work out the average rating from the reviews on the device. Build the three-step booking flow: department or doctor, date and slot (dates with zero physicians blocked), confirm with "NHIS covered" or "Not covered by NHIS, estimated cost". A booking is a request: save it as PENDING, show "Waiting to send" while offline, and never say it is confirmed. A month with no roster shows "Roster not published yet". Reason for visit is optional. Ask for consent before the first booking. Put the roster-check logic in a pure Dart class with unit tests for every day type in the seed data.

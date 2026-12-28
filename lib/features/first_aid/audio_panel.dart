@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:nhap/core/device_providers.dart';
 import 'package:nhap/core/theme/app_colors.dart';
 import 'package:nhap/core/widgets/secondary_text.dart';
 import 'package:nhap/domain/models/audio_language.dart';

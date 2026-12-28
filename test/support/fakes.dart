@@ -1,11 +1,13 @@
 import 'dart:async';
 
 import 'package:nhap/data/firebase/document_store.dart';
+import 'package:nhap/domain/models/clinician.dart';
 import 'package:nhap/domain/models/coordinates.dart';
 import 'package:nhap/domain/models/emergency_number.dart';
 import 'package:nhap/domain/models/facility.dart';
 import 'package:nhap/domain/models/facility_review.dart';
 import 'package:nhap/domain/models/knowledge_pack.dart';
+import 'package:nhap/domain/models/month_shift_roster.dart';
 import 'package:nhap/domain/models/operational_status.dart';
 import 'package:nhap/domain/models/service_schedule.dart';
 import 'package:nhap/domain/repositories/clip_player.dart';
@@ -14,6 +16,7 @@ import 'package:nhap/domain/repositories/data_unavailable_exception.dart';
 import 'package:nhap/domain/repositories/emergency_repository.dart';
 import 'package:nhap/domain/repositories/facility_repository.dart';
 import 'package:nhap/domain/repositories/location_repository.dart';
+import 'package:nhap/domain/repositories/roster_repository.dart';
 import 'package:nhap/domain/repositories/settings_repository.dart';
 
 final testDate = DateTime.utc(2026, 12, 26, 12);
@@ -27,6 +30,11 @@ Facility buildFacility(
   DateTime? updatedAt,
   bool has24hrEmergency = true,
   OperationalStatus operationalStatus = OperationalStatus.open,
+  String address = '',
+  bool nhisAccredited = true,
+  double averageRating = 0,
+  int reviewCount = 0,
+  List<OpeningHours> openingHours = const [],
 }) => Facility(
   id: id,
   name: name ?? id,
@@ -35,22 +43,22 @@ Facility buildFacility(
   level: FacilityLevel.chps,
   region: 'Ashanti',
   district: district,
-  address: '',
+  address: address,
   latitude: latitude,
   longitude: longitude,
-  deskPhone: '',
+  deskPhone: '0300000011',
   whatsappPhone: '',
   emergencyPhone: '0300000013',
-  nhisAccredited: true,
+  nhisAccredited: nhisAccredited,
   has24hrEmergency: has24hrEmergency,
   hasAmbulance: false,
   availableBeds: 0,
   operationalStatus: operationalStatus,
-  averageRating: 0,
-  reviewCount: 0,
+  averageRating: averageRating,
+  reviewCount: reviewCount,
   departments: const [],
   capabilities: const [],
-  openingHours: const [],
+  openingHours: openingHours,
   updatedAt: updatedAt ?? testDate,
 );
 
@@ -89,6 +97,72 @@ class FakeFacilityRepository implements FacilityRepository {
   @override
   Future<void> saveReview(String facilityId, FacilityReview review) =>
       throw const DataUnavailableException();
+}
+
+Clinician buildClinician(
+  String id, {
+  String facilityId = 'KNUST',
+  String departmentName = 'Eye care',
+}) => Clinician(
+  id: id,
+  facilityId: facilityId,
+  facilityName: facilityId,
+  departmentName: departmentName,
+  fullName: 'Dr. $id',
+  roleTitle: 'Medical officer',
+  specialty: 'Eye health',
+  bio: '',
+  avatarUrl: '',
+  acceptingTeleconsults: true,
+  updatedAt: testDate,
+);
+
+/// With no [clinicians], a phone that has none saved and no internet.
+class FakeRosterRepository implements RosterRepository {
+  FakeRosterRepository({this.clinicians = const [], this.dailyCodes});
+
+  List<Clinician> clinicians;
+
+  /// Every clinician's shifts, every month. Null means not published.
+  Map<String, ShiftCode>? dailyCodes;
+
+  final searches = <String>[];
+
+  List<Clinician> get _saved =>
+      clinicians.isEmpty ? throw const DataUnavailableException() : clinicians;
+
+  @override
+  Future<List<Clinician>> getClinicians(String facilityId) async =>
+      _saved.where((c) => c.facilityId == facilityId).toList();
+
+  @override
+  Future<List<Clinician>> searchClinicians(
+    String query, {
+    int limit = 20,
+  }) async {
+    searches.add(query);
+    return _saved
+        .where((c) => c.fullName.toLowerCase().contains(query.toLowerCase()))
+        .toList();
+  }
+
+  @override
+  Future<Clinician?> getClinician(String clinicianId) async =>
+      _saved.where((c) => c.id == clinicianId).firstOrNull;
+
+  @override
+  Future<MonthShiftRoster?> getRoster(
+    String clinicianId,
+    String monthKey,
+  ) async => switch (dailyCodes) {
+    final codes? => MonthShiftRoster(
+      clinicianId: clinicianId,
+      monthKey: monthKey,
+      dailyCodes: codes,
+      updatedAt: testDate,
+    ),
+    null => null,
+  };
 }
 
 KnowledgePack buildGuide(
@@ -199,9 +273,10 @@ class FakeLocationRepository implements LocationRepository {
 }
 
 class FakeSettingsRepository implements SettingsRepository {
-  FakeSettingsRepository([this.code]);
+  FakeSettingsRepository([this.code, this.isWelcomeSeen = true]);
 
   String? code;
+  bool isWelcomeSeen;
 
   /// Set this to hold back the saved code.
   Future<void>? delay;
@@ -215,6 +290,12 @@ class FakeSettingsRepository implements SettingsRepository {
 
   @override
   Future<void> saveAudioLanguageCode(String code) async => this.code = code;
+
+  @override
+  Future<bool> hasSeenWelcome() async => isWelcomeSeen;
+
+  @override
+  Future<void> saveWelcomeSeen() async => isWelcomeSeen = true;
 }
 
 class FakeConnectionRepository implements ConnectionRepository {

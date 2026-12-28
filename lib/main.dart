@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nhap/core/router/app_router.dart';
 import 'package:nhap/core/theme/app_theme.dart';
@@ -23,6 +24,15 @@ class NhapApp extends ConsumerWidget {
       title: 'NHAP',
       theme: AppTheme.light,
       routerConfig: ref.watch(appRouterProvider),
+      // Dark status bar icons. The green screens ask for light ones, and
+      // without this they would stay light on every screen after.
+      builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
+        value: const SystemUiOverlayStyle(
+          statusBarIconBrightness: Brightness.dark, // Android
+          statusBarBrightness: Brightness.light, // iOS
+        ),
+        child: child!,
+      ),
       debugShowCheckedModeBanner: false,
     );
   }

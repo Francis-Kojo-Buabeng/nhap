@@ -8,11 +8,13 @@ import 'package:nhap/data/firebase/document_store.dart';
 import 'package:nhap/data/firebase/firestore_connection.dart';
 import 'package:nhap/data/firebase/firestore_emergency_repository.dart';
 import 'package:nhap/data/firebase/firestore_facility_repository.dart';
+import 'package:nhap/data/firebase/firestore_roster_repository.dart';
 import 'package:nhap/domain/repositories/clip_player.dart';
 import 'package:nhap/domain/repositories/connection_repository.dart';
 import 'package:nhap/domain/repositories/emergency_repository.dart';
 import 'package:nhap/domain/repositories/facility_repository.dart';
 import 'package:nhap/domain/repositories/location_repository.dart';
+import 'package:nhap/domain/repositories/roster_repository.dart';
 import 'package:nhap/domain/repositories/settings_repository.dart';
 
 // The one place that joins the domain interfaces to their implementations.
@@ -29,6 +31,10 @@ final facilityRepositoryProvider = Provider<FacilityRepository>(
     store: ref.watch(_documentStoreProvider),
     bundled: ref.watch(_bundledDataProvider),
   ),
+);
+
+final rosterRepositoryProvider = Provider<RosterRepository>(
+  (ref) => FirestoreRosterRepository(store: ref.watch(_documentStoreProvider)),
 );
 
 final emergencyRepositoryProvider = Provider<EmergencyRepository>(

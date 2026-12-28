@@ -98,6 +98,7 @@ Future<List<String>> _openSos(
       child: const NhapApp(),
     ),
   );
+  await tester.pumpAndSettle(); // The splash screen moves on to Home.
   await tester.tap(find.text('SOS'));
   await tester.pumpAndSettle();
   return links;

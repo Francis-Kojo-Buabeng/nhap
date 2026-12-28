@@ -52,6 +52,7 @@ Future<void> _tap(WidgetTester tester, String text) async {
 
 Future<List<String>> _openLibrary(WidgetTester tester) async {
   final links = await _pump(tester, const NhapApp());
+  await tester.pumpAndSettle(); // The splash screen moves on to Home.
   await tester.tap(find.text('SOS'));
   await tester.pumpAndSettle();
   await _tap(tester, 'All guides');

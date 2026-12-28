@@ -44,11 +44,6 @@ class AudioLanguageNotifier extends Notifier<AudioLanguage> {
   }
 }
 
-/// False only when the phone has no connection at all.
-final isConnectedProvider = StreamProvider.autoDispose<bool>(
-  (ref) => ref.watch(connectionRepositoryProvider).watchIsConnected(),
-);
-
 /// The state of one guide's audio in the chosen language.
 class GuideAudio {
   const GuideAudio({
