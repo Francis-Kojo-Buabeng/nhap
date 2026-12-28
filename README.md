@@ -13,13 +13,15 @@ flutter pub get
 flutter run
 ```
 
-This uses only the data bundled in the app. To connect it to the local Firebase emulators, start them (see below) and run:
+This uses only the data bundled in the app, so services, doctors and reviews do not load. To see them, start the local Firebase emulators (see below), [fill them with data](tools/seed/README.md), and run:
 
 ```
+adb reverse tcp:8080 tcp:8080
+adb reverse tcp:9099 tcp:9099
 flutter run --dart-define=FIREBASE_EMULATOR_HOST=localhost
 ```
 
-Firestore needs a signed-in user, so until Task 8 adds guest sign-in the app keeps showing its bundled data there too.
+The `adb reverse` lines let an Android phone, real or virtual, reach the emulators on the laptop. Run them again each time you reconnect the phone. After a hospital's services and the doctors have loaded once, they also work offline.
 
 ## Check your work
 
