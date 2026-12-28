@@ -41,7 +41,10 @@
         "blood",
         "cut"
       ],
-      "audioAssets": {},
+      "audioAssets": {
+        "en": "assets/audio/heavy_bleeding_en.m4a",
+        "tw": "assets/audio/heavy_bleeding_tw.wav"
+      },
       "updatedAt": "2026-12-26T12:00:00Z"
     },
     {

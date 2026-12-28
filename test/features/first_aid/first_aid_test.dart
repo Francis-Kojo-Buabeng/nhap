@@ -26,6 +26,11 @@ Future<List<String>> _pump(WidgetTester tester, Widget app) async {
           FakeEmergencyRepository(guides: _guides.reversed.toList()),
         ),
         locationRepositoryProvider.overrideWithValue(FakeLocationRepository()),
+        settingsRepositoryProvider.overrideWithValue(FakeSettingsRepository()),
+        connectionRepositoryProvider.overrideWithValue(
+          FakeConnectionRepository(),
+        ),
+        clipPlayerFactoryProvider.overrideWithValue(FakeClipPlayer.new),
         linkOpenerProvider.overrideWithValue((link) async {
           links.add('$link');
           return true;
