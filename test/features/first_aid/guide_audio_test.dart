@@ -32,6 +32,7 @@ Future<_Phone> _open(
   String? savedCode,
   bool isConnected = true,
   Set<String> unreadable = const {},
+  int stepCount = 1,
 }) async {
   final phone = _Phone(savedCode: savedCode);
   await tester.pumpWidget(
@@ -40,7 +41,14 @@ Future<_Phone> _open(
       overrides: [
         emergencyRepositoryProvider.overrideWithValue(
           FakeEmergencyRepository(
-            guides: [buildGuide('burns', kind: kind, audioAssets: audio)],
+            guides: [
+              buildGuide(
+                'burns',
+                kind: kind,
+                audioAssets: audio,
+                stepCount: stepCount,
+              ),
+            ],
           ),
         ),
         settingsRepositoryProvider.overrideWithValue(phone.settings),
@@ -226,6 +234,17 @@ void main() {
     expect(phone.player.isDisposed, isTrue);
   });
 
+  testWidgets('scrolling down to the steps does not stop the audio', (
+    tester,
+  ) async {
+    final phone = await _open(tester, stepCount: 20);
+    await _tap(tester, 'Listen in English');
+    await tester.drag(find.text('Pause'), const Offset(0, -5000));
+    await tester.pumpAndSettle();
+    expect(phone.player.isDisposed, isFalse);
+    expect(phone.player.isPlaying, isTrue);
+  });
+
   testWidgets('with no connection it names only what can play', (tester) async {
     await _open(tester);
     expect(find.textContaining('No internet'), findsNothing);
@@ -245,17 +264,17 @@ void main() {
     );
   });
 
-  testWidgets('audio comes after an urgent warning, before the steps', (
+  testWidgets('every guide has the warning, then audio, then the steps', (
     tester,
   ) async {
     double top(Finder finder) => tester.getTopLeft(finder).dy;
     final warning = find.textContaining('Get medical help', findRichText: true);
-    await _open(tester);
-    expect(top(warning), lessThan(top(find.byType(AudioPanel))));
-    expect(top(find.byType(AudioPanel)), lessThan(top(find.text('Press'))));
-    await _open(tester, kind: KnowledgeKind.information);
-    expect(top(find.byType(AudioPanel)), lessThan(top(find.text('Press'))));
-    expect(top(find.text('Press')), lessThan(top(warning)));
+    for (final kind in KnowledgeKind.values) {
+      await _open(tester, kind: kind);
+      final audio = top(find.byType(AudioPanel));
+      expect(top(warning), lessThan(audio), reason: '$kind');
+      expect(audio, lessThan(top(find.text('Press'))), reason: '$kind');
+    }
   });
 
   test('a choice is not undone by a slow read of the saved one', () async {

@@ -233,8 +233,8 @@ B. FLAT 4-TAB MOBILE NAVIGATION (ELIMINATING DEEP SCREEN MAZES):
         never saved or sent.
       - One library screen with two headings: Emergency steps, most urgent first,
         and Health information. One guide screen: the red warning box, with a
-        Call 193 button, is above the steps in emergency guides and below them
-        in information guides. Every guide shows its sources and last updated.
+        Call 193 button, is at the top of every guide, then the audio, then the
+        steps. Every guide shows its sources and last updated.
    3. My Care (Consults, Bookings & Referrals):
       - Clean 3-segment switcher:
         * Appointments: Upcoming & past visits with NHIS cover or cost & status.

@@ -69,30 +69,32 @@ class _Guide extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isEmergency = guide.kind == KnowledgeKind.emergency;
-    final warning = _WarningBox(guide.warningText);
     const sides = EdgeInsets.symmetric(horizontal: 16);
-    return ListView(
+    // Not a ListView: that removes what is scrolled off the screen, and
+    // removing the audio panel would stop the sound.
+    return SingleChildScrollView(
       padding: const EdgeInsets.only(top: 4, bottom: 16),
-      children: [
-        if (isEmergency) Padding(padding: sides, child: warning),
-        AudioPanel(guide),
-        const SizedBox(height: 8),
-        Padding(
-          padding: sides,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              for (final (index, step) in guide.steps.indexed)
-                _StepCard(number: index + 1, step: step),
-              if (!isEmergency) warning,
-              _Sources(guide.sources),
-              const SizedBox(height: 8),
-              LastUpdatedLabel(guide.updatedAt),
-            ],
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(padding: sides, child: _WarningBox(guide.warningText)),
+          AudioPanel(guide),
+          const SizedBox(height: 8),
+          Padding(
+            padding: sides,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final (index, step) in guide.steps.indexed)
+                  _StepCard(number: index + 1, step: step),
+                _Sources(guide.sources),
+                const SizedBox(height: 8),
+                LastUpdatedLabel(guide.updatedAt),
+              ],
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

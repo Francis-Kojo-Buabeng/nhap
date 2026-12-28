@@ -145,8 +145,8 @@ void main() {
     expect(find.byType(NavigationBar), findsNothing);
   });
 
-  for (final (words, isAbove) in [('bleeding', true), ('sprained', false)]) {
-    testWidgets('"$words": warning above the steps is $isAbove', (
+  for (final words in ['bleeding', 'sprained']) {
+    testWidgets('"$words": Call 193 is above the steps and dials', (
       tester,
     ) async {
       final links = await _openSos(tester);
@@ -157,7 +157,7 @@ void main() {
 
       final warning = tester.getTopLeft(find.text('Call 193')).dy;
       final step = tester.getTopLeft(find.text('Press hard.')).dy;
-      expect(warning < step, isAbove);
+      expect(warning, lessThan(step));
       await _tap(tester, find.text('Call 193'));
       expect(links, ['tel:193']);
     });

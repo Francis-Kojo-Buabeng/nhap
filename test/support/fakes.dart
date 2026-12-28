@@ -97,6 +97,7 @@ KnowledgePack buildGuide(
   int sortOrder = 1,
   List<String> keywords = const [],
   Map<String, String> audioAssets = const {},
+  int stepCount = 1,
 }) => KnowledgePack(
   id: id,
   kind: kind,
@@ -104,7 +105,10 @@ KnowledgePack buildGuide(
   category: KnowledgeCategory.injuries,
   title: 'Title of $id',
   summary: '',
-  steps: const [GuideStep(title: 'Press', text: 'Press hard.')],
+  steps: List.filled(
+    stepCount,
+    const GuideStep(title: 'Press', text: 'Press hard.'),
+  ),
   warningText: 'Get medical help if it does not stop.',
   sources: const [],
   keywords: keywords,
